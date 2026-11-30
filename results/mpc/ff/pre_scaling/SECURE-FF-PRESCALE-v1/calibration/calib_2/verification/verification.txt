@@ -1,0 +1,89 @@
+$ /usr/bin/python3 scripts/verify/verify_ff_prescale.py --run-dir results/mpc/ff/pre_scaling/SECURE-FF-PRESCALE-v1/calibration/calib_2/runs --model /home/abdelmonem/graduation-mpc-ff/results/mpc/ff/pre_scaling/SECURE-FF-PRESCALE-v1/audit/ff_model_seed42.json --images /home/abdelmonem/graduation-mpc-ff/results/mpc/ff/pre_scaling/SECURE-FF-PRESCALE-v1/audit/mnist_test_subset_seed42.json --json-out results/mpc/ff/pre_scaling/SECURE-FF-PRESCALE-v1/calibration/calib_2/verification/verification.json --report-only
+test                                                     max_abs/stat       ulp tol(ulp|stat)  result
+P01:v1:all_zero                                              0.00e+00      0.00           4.0  PASS
+P01:v1:single_min_2^-16                                      0.00e+00      0.00           4.0  PASS
+P01:v1:single_2^-9                                           0.00e+00      0.00           4.0  PASS
+P01:v1:single_2^-8                                           0.00e+00      0.00           4.0  PASS
+P01:v1:single_1                                              0.00e+00      0.00           4.0  PASS
+P01:v1:single_max_region_1000                                1.53e-05      1.00           4.0  PASS
+P01:v1:two_2^-9                                              1.45e-05      0.95           4.0  PASS
+P01:v1:three_2^-9                                            3.47e-06      0.23           4.0  PASS
+P01:v1:four_2^-9                                             0.00e+00      0.00           4.0  PASS
+P01:v1:single_2^-10                                          0.00e+00      0.00           4.0  PASS
+P01:v1:near_min_mixed                                        7.19e-07      0.05           4.0  PASS
+P01:v1:around_2^-9_2^-8                                      1.59e-05      1.04           4.0  PASS
+P01:v1:tiny_plus_moderate                                    1.56e-05      1.02           4.0  PASS
+P01:v1:wide_dynamic_range                                    9.82e-06      0.64           4.0  PASS
+P01:v1:relu_like_dense_zero_half                             1.84e-05      1.20           4.0  PASS
+P01:v1:dense_128_uniform_0_1                                 1.71e-05      1.12           4.0  PASS
+P01:v1:dense_128_tiny_all_2^-9                               2.11e-05      1.38           4.0  PASS
+P01:v1:dense_128_small_0_2^-8                                1.33e-05      0.87           4.0  PASS
+P01:v1:dense_128_trained_like_0_0.25                         1.39e-05      0.91           4.0  PASS
+P01:v0_obs:all_zero                                          0.00e+00      0.00           0.0  PASS
+P01:v0_defect:single_min_2^-16                               1.00e+00  65536.00           0.0  PASS
+P01:v0_defect:single_2^-9                                    1.00e+00  65536.00           0.0  PASS
+P01:v0_obs:single_2^-8                                       0.00e+00      0.00           0.0  PASS
+P01:v0_obs:single_1                                          0.00e+00      0.00           0.0  PASS
+P01:v0_obs:single_max_region_1000                                   -         -           0.0  PASS
+P01:v0_obs:two_2^-9                                          7.07e-01  46340.95           0.0  PASS
+P01:v0_obs:three_2^-9                                        7.74e-02   5069.23           0.0  PASS
+P01:v0_obs:four_2^-9                                         0.00e+00      0.00           0.0  PASS
+P01:v0_defect:single_2^-10                                   1.00e+00  65536.00           0.0  PASS
+P01:v0_obs:near_min_mixed                                    7.07e-01  46340.95           0.0  PASS
+P01:v0_obs:around_2^-9_2^-8                                  6.96e-05      4.56           0.0  PASS
+P01:v0_obs:tiny_plus_moderate                                3.00e-05      1.97           0.0  PASS
+P01:v0_obs:wide_dynamic_range                                2.44e-02   1595.90           0.0  PASS
+P01:v0_obs:relu_like_dense_zero_half                         1.35e-05      0.89           0.0  PASS
+P01:v0_obs:dense_128_uniform_0_1                             1.38e-05      0.90           0.0  PASS
+P01:v0_obs:dense_128_tiny_all_2^-9                           2.11e-05      1.38           0.0  PASS
+P01:v0_obs:dense_128_small_0_2^-8                            8.72e-04     57.12           0.0  PASS
+P01:v0_obs:dense_128_trained_like_0_0.25                     1.45e-05      0.95           0.0  PASS
+P02:M.softplus:|u|<=8                                        4.77e-05      3.13           4.0  PASS
+P02x:M.softplus:|u|>8                                        3.01e-05      1.98           0.0  PASS
+P03:M.sigmoid:|u|<=8                                         3.46e-05      2.27           4.0  PASS
+P03x:M.sigmoid:|u|>8                                         1.52e-05      1.00           0.0  PASS
+P04:M.rs_y0:s in [1,128]                                     8.86e-05      5.81           4.0  PASS
+P04x:M.rs_y0:full grid                                       1.25e-03     81.64           0.0  PASS
+P04:M.rs_newton:s in [1,128]                                 1.45e-05      0.95           4.0  PASS
+P04x:M.rs_newton:full grid                                   2.34e-04     15.36           0.0  PASS
+P04:M.rs_invertsqrt:s in [1,128]                             3.60e-03    236.00           4.0  PASS
+P04x:M.rs_invertsqrt:full grid                               9.20e-01  60286.57           0.0  PASS
+P08:argmax                                                   0.00e+00      0.00           0.0  PASS
+P09:mapping                                                  0.00e+00      0.00           0.0  PASS
+P09:mapping_inputs_echo                                      0.00e+00      0.00           0.0  PASS
+P09:never_equal_true                                         0.00e+00      0.00           0.0  PASS
+P09:in_range                                                 0.00e+00      0.00           0.0  PASS
+P10:violations                                               0.00e+00      0.00           0.0  PASS
+P10:in_range                                                 0.00e+00      0.00           0.0  PASS
+P10:rejection_failures                                       0.00e+00      0.00           0.0  PASS
+P10:reference_mapping                                        0.00e+00      0.00           0.0  PASS
+P10:offset_range                                             0.00e+00      0.00           0.0  PASS
+P10:offset_uniform                                           4.97e+00         -          26.1  PASS
+P10:label_offset_independence                                8.35e+01         -         120.1  PASS
+P10:secret_hist_matches_revealed                             0.00e+00      0.00           0.0  PASS
+P10:negative_label_marginal                                  1.32e+01         -          27.9  PASS
+P10:violations                                               0.00e+00      0.00           0.0  PASS
+P10:in_range                                                 0.00e+00      0.00           0.0  PASS
+P10:rejection_failures                                       0.00e+00      0.00           0.0  PASS
+P10:prod_disclosure                                          0.00e+00      0.00           0.0  PASS
+P05:g1                                                       1.36e-04      8.92           4.0  FAIL
+P05:g2                                                       5.94e-05      3.89           4.0  PASS
+P06:norm2                                                    4.22e-05      2.77           4.0  PASS
+P06:norm1_first16                                            5.41e-05      3.55           4.0  PASS
+P06:norm1_unit                                               4.58e-05      3.00           4.0  PASS
+P07:scores:0                                                 1.01e-04      6.59           4.0  FAIL
+P07:scores:1                                                 1.24e-04      8.16           4.0  FAIL
+P07:scores:2                                                 5.27e-05      3.45           4.0  PASS
+P07:scores:3                                                 1.21e-04      7.91           4.0  FAIL
+P07:scores:4                                                 7.71e-05      5.05           4.0  FAIL
+P07:scores:5                                                 1.19e-04      7.77           4.0  FAIL
+P07:scores:6                                                 1.94e-04     12.71           4.0  FAIL
+P07:scores:7                                                 2.63e-04     17.23           4.0  FAIL
+P07:prediction                                               0.00e+00      0.00           0.0  PASS
+P07:prod_prediction_matches_diag                             0.00e+00      0.00           0.0  PASS
+P07:prod_disclosure                                          0.00e+00      0.00           4.0  PASS
+tests=82 failed=8
+
+--- stderr ---
+
+exit_status: 0

@@ -1,0 +1,71 @@
+experiment_id: SECURE-FF-MATCHED-v1
+status: "prepared; the full-size MPC run is performed manually by the repository owner"
+framework:
+  name: MP-SPDZ
+  version: "v0.4.4"
+  commit: "113c4e47dd94bca9ecab029d2f0abe649bea5c52"
+protocol:
+  name: Rep3 Ring
+  parties: 3
+  security_model: semi-honest honest-majority
+  ring_bits: 64
+arithmetic:
+  fixed_point_type: sfix
+  precision_k: 31
+  precision_f: 16
+  truncation: "default probabilistic truncation (unchanged)"
+compiler:
+  command_flags: "-M -E ring"
+program:
+  source: mpc/programs/ff/ff_matched.mpc
+  profiles:
+    full: "5000/1000/1000, batch 128 (+8), 5 epochs per layer  -- the official experiment (no program argument)"
+    mini: "20/10/10, batch 8 (+4), 2 epochs per layer -- rehearsal build only (program argument: mini)"
+model:
+  architecture: "784-128-128"
+  parameter_count: 116992
+  activation: ReLU
+  normalization: l2_normalize_rows_v1
+  goodness: pre_normalization_squared_relu_sum
+  threshold: 2.0
+  local_loss: "mean(softplus(theta-g_pos)) + mean(softplus(g_neg-theta))"
+optimizer:
+  name: per_layer_SGD
+  learning_rate: 0.01
+  batch_size: 128
+  final_batch: 8
+  batches_per_epoch: 40
+  epochs_per_layer: 5
+  updates_per_layer: 200
+  total_updates: 400
+  update_encoding: "(dW' * a) * 2^-s with a in [0.5,1): B=128 -> a=0.64, s=13; B=8 -> a=0.64, s=9"
+negative_sampling:
+  strategy: uniform_random_incorrect_label
+  generation: "inside MPC: fixed-work rejection sampling (10 tries x 8 secret bits), r in 1..9, y_neg=(y+r) mod 10"
+inference:
+  profile: "ten_candidate_all_layers (Benchmark v1)"
+  tie_break: lowest_index
+  chunk_samples: 50
+checkpoint:
+  rule: "layer-2 epoch with the strictly best validation correct count (first epoch always selected), restored before test"
+  evaluations: "validation after each layer-2 epoch; test once"
+data:
+  dataset: MNIST
+  split_policy: "src.baselines.bp.datasets_and_indices (== src.baselines.ff.get_data)"
+  split_seed: 42
+  train_samples: 5000
+  validation_samples: 1000
+  test_samples: 1000
+  ownership: "position modulo three (training: position inside each layer-epoch's DataLoader order)"
+  record_format: "784 pixel floats + 1 integer label"
+ordering:
+  method: "one torch DataLoader(shuffle=True, generator=manual_seed(seed)) iterated 10 times, state continues across layers"
+seeds:
+  primary: 42
+  prepared: [42, 43, 44, 45, 46]
+initialization:
+  method: "FF(128, 2) after random.seed(seed); torch.manual_seed(seed)"
+  layout: "[input, output] row-major (transposed from PyTorch)"
+disclosure:
+  opened: "weighted batch-loss sum per layer-epoch (10), validation correct count per layer-2 epoch (5), selected epoch, test correct count, sampler failure count"
+  never_opened: "labels, offsets, negative labels, one-hot vectors, activations, goodness, candidate scores, gradients, model parameters"

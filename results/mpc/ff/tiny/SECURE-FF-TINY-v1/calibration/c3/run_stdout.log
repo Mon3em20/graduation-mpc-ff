@@ -1,0 +1,56 @@
+Default bit length for compilation: 63
+Default security parameter for compilation: 40
+Compiling file Programs/Source/ff_tiny.mpc
+Writing to Programs/Bytecode/ff_tiny-components-LTZ(8)_32-1.bc
+Writing to Programs/Bytecode/ff_tiny-components-LTZ(17)_32-3.bc
+Writing to Programs/Bytecode/ff_tiny-components-TruncPr(17)_45_14-4.bc
+Writing to Programs/Bytecode/ff_tiny-components-exp2_fx(17)_31_16_True-6.bc
+Writing to Programs/Bytecode/ff_tiny-components-FPDiv(17)_31_16-8.bc
+Writing to Programs/Bytecode/ff_tiny-components-log2_fx(17)_31_16-10.bc
+Writing to Programs/Bytecode/ff_tiny-components-TruncPr(17)_46_15-12.bc
+Writing to Programs/Bytecode/ff_tiny-components-TruncPr(17)_47_16-14.bc
+Writing to Programs/Bytecode/ff_tiny-components-TruncPr(1)_47_16-16.bc
+Writing to Programs/Bytecode/ff_tiny-components-LTZ(6)_32-17.bc
+Writing to Programs/Bytecode/ff_tiny-components-sqrt(6)_31_16-18.bc
+Writing to Programs/Bytecode/ff_tiny-components-FPDiv(6)_31_16-20.bc
+Writing to Programs/Bytecode/ff_tiny-components-TruncPr(6)_47_16-21.bc
+Writing to Programs/Bytecode/ff_tiny-components-TruncPr(6)_32_1-22.bc
+Writing to Programs/Bytecode/ff_tiny-components-TruncPr(3)_47_16-24.bc
+Writing to Programs/Schedules/ff_tiny-components.sch
+Writing to Programs/Bytecode/ff_tiny-components-0.bc
+Hash: 331f95cfa84cef6e4204a54d36bb9ce59ef3c86946f63fd76b9a0cc116e31e49
+Program requires at most:
+           8 integer inputs from player 0
+         266 integer 3-way splits
+          22 integer 3-way split rounds
+       42264 bit triples
+        1155 integer bit2As
+          95 integer bit2A rounds
+        2952 integer triples
+        2934 integer simple multiplications
+         123 integer opens
+          17 integer inputs from player 1
+        1029 integer probabilistic truncations
+          46 integer cut randoms
+         992 bit opens
+          18 integer inputs from player 2
+           6 matrix multiplications (1x3 * 3x1)
+           6 integer dot products
+         390 virtual machine rounds
+Expected communication is 0.153329 MB online and 0 MB offline.
+Trying to run 64-bit computation
+C.relu_in=[-1.5, -0.0625, 0, 0, 0.0625, 0.5, 2.5, 7]
+C.relu_out=[0, 0, 0, 0, 0.0625, 0.5, 2.5, 7]
+C.relu_mask=[0, 0, 0, 0, 1, 1, 1, 1]
+C.sp_in=[-16, -12, -8, -4, -2, -1, -0.5, -0.0625, 0, 0.0625, 0.5, 1, 2, 4, 8, 12, 16]
+C.softplus=[0, 0, 0.0003356934, 0.0181427, 0.1269073, 0.3132477, 0.4740906, 0.6623688, 0.693161, 0.7248993, 0.9740906, 1.313232, 2.126938, 4.018143, 8.000351, 12, 16]
+C.sigmoid=[0, 0, 0.0003356934, 0.01800537, 0.1192017, 0.2689362, 0.3775482, 0.4843903, 0.5, 0.5156097, 0.6224823, 0.7310638, 0.8807983, 0.9820404, 0.9996643, 1, 1.000015]
+C.norm_in=[[0, 0, 0], [3, 4, 0], [0.5, 0, 0], [0.0625, 0.0625, 0.125], [12, 16, 0], [1.5, 0, 2]]
+C.goodness=[0, 25, 0.25, 0.0234375, 400, 6.25]
+C.scale=[0, 0.1999969, 2, 6.532059, 0.05000305, 0.4000092]
+C.norm_out=[[0, 0, 0], [0.5999908, 0.7999878, 0], [1, 0, 0], [0.4082489, 0.4082642, 0.8165131], [0.6000366, 0.8000488, 0], [0.6000061, 0, 0.8000183]]
+The following benchmarks are including preprocessing (offline phase).
+Time = 0.0511089 seconds 
+Data sent = 0.050361 MB in ~619 rounds (party 0 only; use '-v' for more details)
+Global data sent = 0.159467 MB (all parties)
+The computation domain is too small for low-round truncation; it would need to have at least 103 bits.

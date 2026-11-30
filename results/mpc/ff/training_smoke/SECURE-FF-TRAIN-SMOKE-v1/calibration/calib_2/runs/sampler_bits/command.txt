@@ -1,0 +1,8 @@
+date: 2026-11-22T17:53:08Z
+cwd: /home/abdelmonem/MP-SPDZ
+compile_command: env -u DEBUG python3 compile.py -M -E ring ff_train_smoke sampler bits 2000
+run_command: env -u DEBUG prefix='/usr/bin/time -f %M -a -o rss_kb.txt' Scripts/ring.sh ff_train_smoke-sampler-bits-2000 -IF /home/abdelmonem/graduation-mpc-ff/results/mpc/ff/training_smoke/SECURE-FF-TRAIN-SMOKE-v1/calibration/calib_2/inputs/sampler_bits/Input
+source: /home/abdelmonem/graduation-mpc-ff/mpc/programs/ff/ff_train_smoke.mpc
+schedule: ff_train_smoke-sampler-bits-2000
+compile_exit_status: 0
+run_exit_status: 0

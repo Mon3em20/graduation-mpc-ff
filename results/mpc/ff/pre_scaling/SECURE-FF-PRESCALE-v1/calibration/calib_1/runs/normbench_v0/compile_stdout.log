@@ -1,0 +1,29 @@
+Default bit length for compilation: 63
+Default security parameter for compilation: 40
+Compiling file Programs/Source/ff_prescale.mpc
+Writing to Programs/Bytecode/ff_prescale-normbench-v0-TruncPr(19)_47_16-1.bc
+Writing to Programs/Bytecode/ff_prescale-normbench-v0-LTZ(19)_32-3.bc
+Writing to Programs/Bytecode/ff_prescale-normbench-v0-sqrt(19)_31_16-5.bc
+Writing to Programs/Bytecode/ff_prescale-normbench-v0-FPDiv(19)_31_16-7.bc
+Writing to Programs/Bytecode/ff_prescale-normbench-v0-TruncPr(19)_32_1-9.bc
+Writing to Programs/Bytecode/ff_prescale-normbench-v0-TruncPr(2432)_47_16-11.bc
+Writing to Programs/Schedules/ff_prescale-normbench-v0.sch
+Writing to Programs/Bytecode/ff_prescale-normbench-v0-0.bc
+Hash: 42bc3aea7853041826eddcb33e2f7cef40e7cda3ba9f991d4ab38b6fc1e91ab6
+Program requires at most:
+        2432 integer inputs from player 2
+        7182 integer triples
+          19 matrix multiplications (1x128 * 128x1)
+          19 integer dot products
+        3211 integer probabilistic truncations
+         171 integer 3-way splits
+           9 integer 3-way split rounds
+       26486 bit triples
+         779 integer bit2As
+          41 integer bit2A rounds
+        4750 integer simple multiplications
+          38 integer cut randoms
+         496 bit opens
+           1 integer opens
+         175 virtual machine rounds
+Expected communication is 0.266804 MB online and 0 MB offline.

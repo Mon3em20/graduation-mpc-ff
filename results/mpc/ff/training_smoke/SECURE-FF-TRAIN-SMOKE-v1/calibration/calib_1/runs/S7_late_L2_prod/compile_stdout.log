@@ -1,0 +1,51 @@
+Default bit length for compilation: 63
+Default security parameter for compilation: 40
+Compiling file Programs/Source/ff_train_smoke.mpc
+Writing to Programs/Bytecode/ff_train_smoke-train-prod-L2-128-secure-LTZ(3840)_7-1.bc
+Writing to Programs/Bytecode/ff_train_smoke-train-prod-L2-128-secure-LTZ(128)_7-3.bc
+Writing to Programs/Bytecode/ff_train_smoke-train-prod-L2-128-secure-EQZ(2560)_6-4.bc
+Writing to Programs/Bytecode/ff_train_smoke-train-prod-L2-128-secure-TruncPr(32768)_47_16-6.bc
+Writing to Programs/Bytecode/ff_train_smoke-train-prod-L2-128-secure-LTZ(32768)_32-8.bc
+Writing to Programs/Bytecode/ff_train_smoke-train-prod-L2-128-secure-LTZ(16384)_32-10.bc
+Writing to Programs/Bytecode/ff_train_smoke-train-prod-L2-128-secure-LTZ(8192)_32-11.bc
+Writing to Programs/Bytecode/ff_train_smoke-train-prod-L2-128-secure-LTZ(4096)_32-12.bc
+Writing to Programs/Bytecode/ff_train_smoke-train-prod-L2-128-secure-LTZ(2048)_32-13.bc
+Writing to Programs/Bytecode/ff_train_smoke-train-prod-L2-128-secure-LTZ(1024)_32-14.bc
+Writing to Programs/Bytecode/ff_train_smoke-train-prod-L2-128-secure-LTZ(512)_32-15.bc
+Writing to Programs/Bytecode/ff_train_smoke-train-prod-L2-128-secure-LTZ(256)_32-16.bc
+Writing to Programs/Bytecode/ff_train_smoke-train-prod-L2-128-secure-FPDiv(256)_31_16-17.bc
+Writing to Programs/Bytecode/ff_train_smoke-train-prod-L2-128-secure-TruncPr(1)_47_16-19.bc
+Writing to Programs/Bytecode/ff_train_smoke-train-prod-L2-128-secure-sqrt(256)_31_16-20.bc
+Writing to Programs/Bytecode/ff_train_smoke-train-prod-L2-128-secure-TruncPr(256)_47_16-22.bc
+Writing to Programs/Bytecode/ff_train_smoke-train-prod-L2-128-secure-TruncPr(256)_32_1-23.bc
+Writing to Programs/Bytecode/ff_train_smoke-train-prod-L2-128-secure-TruncPr(128)_47_16-25.bc
+Writing to Programs/Bytecode/ff_train_smoke-train-prod-L2-128-secure-TruncPr(256)_45_14-26.bc
+Writing to Programs/Bytecode/ff_train_smoke-train-prod-L2-128-secure-exp2_fx(256)_31_16_True-28.bc
+Writing to Programs/Bytecode/ff_train_smoke-train-prod-L2-128-secure-log2_fx(256)_31_16-30.bc
+Writing to Programs/Bytecode/ff_train_smoke-train-prod-L2-128-secure-TruncPr(256)_46_15-32.bc
+Writing to Programs/Bytecode/ff_train_smoke-train-prod-L2-128-secure-TruncPr(16512)_47_16-34.bc
+Writing to Programs/Bytecode/ff_train_smoke-train-prod-L2-128-secure-TruncPr(16384)_47_16-35.bc
+Writing to Programs/Schedules/ff_train_smoke-train-prod-L2-128-secure.sch
+Writing to Programs/Bytecode/ff_train_smoke-train-prod-L2-128-secure-0.bc
+Hash: 23f390643df541ee85e56367cf6475e0065508562ec1409fb14d69c23ffa71c8
+Program requires at most:
+      116992 integer inputs from player 0
+      100480 integer inputs from player 1
+       10240 integer bits
+         inf integer triples
+         inf integer simple multiplications
+         inf integer 3-way splits
+         inf integer 3-way split rounds
+         inf bit triples
+         inf integer bit2As
+         inf integer bit2A rounds
+           1 matrix multiplications (256x784 * 784x128)
+         inf integer dot products
+         inf integer probabilistic truncations
+         inf integer cut randoms
+         inf bit opens
+         inf matrix multiplications (1x128 * 128x1)
+         inf matrix multiplications (256x128 * 128x128)
+         inf matrix multiplications (128x256 * 256x128)
+         inf integer opens
+         inf virtual machine rounds

@@ -1,0 +1,10 @@
+Trying to run 64-bit computation
+The following benchmarks are including preprocessing (offline phase).
+Time = 0.924578 seconds 
+Time1 = 0.581985 seconds (0 MB, 0 rounds, 0.581988 CPU seconds, 0 communication seconds)
+Time2 = 0.137571 seconds (0 MB, 0 rounds, 0.137582 CPU seconds, 0 communication seconds)
+Time3 = 0.107191 seconds (0 MB, 0 rounds, 0.107203 CPU seconds, 0 communication seconds)
+Time4 = 0.0569645 seconds (0 MB, 0 rounds, 0.0569698 CPU seconds, 0 communication seconds)
+This program might benefit from some protocol options.
+Consider adding the following at the beginning of your code:
+	program.use_trunc_pr = True

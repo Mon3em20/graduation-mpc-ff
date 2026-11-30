@@ -1,0 +1,10 @@
+$ /home/abdelmonem/venvs/mp-spdz-ml/bin/python -m unittest tests.test_ff_train_smoke_reference tests.test_ff_train_smoke_program tests.test_ff_train_smoke_verification
+
+--- stderr ---
+..............................................
+----------------------------------------------------------------------
+Ran 46 tests in 52.432s
+
+OK
+
+exit_status: 0

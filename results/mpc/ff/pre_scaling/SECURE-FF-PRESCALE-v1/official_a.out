@@ -1,0 +1,17 @@
+{
+ "run_dir": "/home/abdelmonem/graduation-mpc-ff/results/mpc/ff/pre_scaling/SECURE-FF-PRESCALE-v1/official/official_20261122_a",
+ "exit": {
+  "norm": 0,
+  "normbench_v0": 0,
+  "normbench_v1": 0,
+  "math": 0,
+  "negative_mapping": 0,
+  "negative_diag": 0,
+  "negative_prod": 0,
+  "forward": 0,
+  "infer": 0,
+  "infer_prod": 0
+ },
+ "verification_failed": [],
+ "player_data_identical": true
+}

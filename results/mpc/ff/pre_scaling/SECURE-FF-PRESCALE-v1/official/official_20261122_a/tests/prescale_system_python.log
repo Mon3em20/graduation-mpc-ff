@@ -1,0 +1,10 @@
+$ /usr/bin/python3 -m unittest tests.test_ff_prescale_reference tests.test_ff_prescale_program tests.test_ff_prescale_verification tests.test_ff_prescale_ranges
+
+--- stderr ---
+...s.s...................................................
+----------------------------------------------------------------------
+Ran 57 tests in 18.280s
+
+OK (skipped=2)
+
+exit_status: 0

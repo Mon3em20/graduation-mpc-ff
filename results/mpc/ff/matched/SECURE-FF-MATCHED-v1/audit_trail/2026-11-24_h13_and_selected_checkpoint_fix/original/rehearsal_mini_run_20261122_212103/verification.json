@@ -1,0 +1,185 @@
+{
+  "checks": [
+    {
+      "kind": "hard",
+      "name": "H01 compile and run exit status 0",
+      "pass": true,
+      "detail": {
+        "compile": 0,
+        "run": 0
+      }
+    },
+    {
+      "kind": "hard",
+      "name": "H02 completion marker FFM.done",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "kind": "hard",
+      "name": "H03 program hash (run) == bundle metadata == repository source",
+      "pass": true,
+      "detail": {
+        "run": "d087d4ac79510f41daba559c847a518e9dec55530d2160c090e8b9a229e368b4",
+        "bundle": "d087d4ac79510f41daba559c847a518e9dec55530d2160c090e8b9a229e368b4"
+      }
+    },
+    {
+      "kind": "hard",
+      "name": "H04 input hashes (run) == bundle metadata",
+      "pass": true,
+      "detail": {
+        "run": {
+          "Input-P0-0": "5baadb2537c2ea619b8603556ba1d6dfb87f94048492bd62348ef16bc94bfc99",
+          "Input-P1-0": "7468c8fd4dda7ccce28726e58cbdb28be02548180ff692844abb9ee4de8beff4",
+          "Input-P2-0": "234dd22b66035a5373f70245825771d6f3985659ee0380b5997f1aa29b7f0450"
+        },
+        "bundle": {
+          "Input-P0-0": "5baadb2537c2ea619b8603556ba1d6dfb87f94048492bd62348ef16bc94bfc99",
+          "Input-P1-0": "7468c8fd4dda7ccce28726e58cbdb28be02548180ff692844abb9ee4de8beff4",
+          "Input-P2-0": "234dd22b66035a5373f70245825771d6f3985659ee0380b5997f1aa29b7f0450"
+        }
+      }
+    },
+    {
+      "kind": "hard",
+      "name": "H05 only approved FFM line types appear",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "kind": "hard",
+      "name": "H06 FFM.config equals the expected profile",
+      "pass": true,
+      "detail": {
+        "expected": {
+          "profile": "mini",
+          "train": 20,
+          "validation": 10,
+          "test": 10,
+          "batch": 8,
+          "epochs": 2,
+          "chunk": 5
+        },
+        "log": {
+          "profile": "mini",
+          "train": "20",
+          "validation": "10",
+          "test": "10",
+          "batch": "8",
+          "final_batch": "4",
+          "epochs": "2",
+          "chunk": "5"
+        }
+      }
+    },
+    {
+      "kind": "hard",
+      "name": "H07 layer-epoch lines in order (layer 1 epochs, then layer 2 epochs)",
+      "pass": true,
+      "detail": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "kind": "hard",
+      "name": "H08 weighted losses finite and positive",
+      "pass": true,
+      "detail": [
+        9.807266,
+        7.694641,
+        10.32414,
+        10.23967
+      ]
+    },
+    {
+      "kind": "hard",
+      "name": "H09 validation lines: layer-2 epochs 1..E, total == validation size",
+      "pass": true,
+      "detail": [
+        [
+          1,
+          2,
+          10
+        ],
+        [
+          2,
+          2,
+          10
+        ]
+      ]
+    },
+    {
+      "kind": "hard",
+      "name": "H10 secret checkpoint selection == strict-improvement rule on the opened counts",
+      "pass": true,
+      "detail": {
+        "log": [
+          1,
+          2
+        ],
+        "rule": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "kind": "hard",
+      "name": "H11 test total == test size and 0 <= correct <= total",
+      "pass": true,
+      "detail": [
+        2,
+        10
+      ]
+    },
+    {
+      "kind": "hard",
+      "name": "H12 sampler failure count == 0",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "kind": "hard",
+      "name": "H13 Player-Data/Input-P*-0 untouched (size and mtime); other changed entries listed",
+      "pass": true,
+      "detail": {
+        "changed_entries_expected_runtime_dumps": [
+          "27276",
+          "6264",
+          "Memory-B-P0",
+          "Memory-B-P1",
+          "Memory-B-P2",
+          "Memory-RR-P0",
+          "Memory-RR-P1",
+          "Memory-RR-P2"
+        ]
+      }
+    }
+  ],
+  "counts": {
+    "hard": [
+      13,
+      13
+    ],
+    "band": [
+      0,
+      0
+    ]
+  }
+}

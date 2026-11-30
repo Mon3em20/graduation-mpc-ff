@@ -1,0 +1,7 @@
+Trying to run 64-bit computation
+S.hist=[959, 1004, 1020, 992, 995, 998, 1006, 1031, 995]
+S.failures=0
+The following benchmarks are including preprocessing (offline phase).
+Time = 0.111341 seconds 
+Data sent = 14.4121 MB in ~176 rounds (party 0 only; use '-v' for more details)
+Global data sent = 43.2362 MB (all parties)

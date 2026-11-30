@@ -1,0 +1,6 @@
+Trying to run 64-bit computation
+The following benchmarks are including preprocessing (offline phase).
+Time = 1.06817 seconds 
+Data sent = 14.015 MB in ~4169 rounds (party 2 only; use '-v' for more details)
+Global data sent = 48.7144 MB (all parties)
+The computation domain is too small for low-round truncation; it would need to have at least 103 bits.

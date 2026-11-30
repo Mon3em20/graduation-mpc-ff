@@ -1,0 +1,274 @@
+{
+  "dataset_equivalence": "data_equivalence_manifest.json",
+  "experiment_id": "SECURE-FF-MATCHED-v1",
+  "trackA_plain_bp_vs_secure_bp": {
+    "experiment_id": "SECURE-BP-MATCHED-v1",
+    "input_bundle": "/home/abdelmonem/secure-bp-runs/SECURE-BP-MATCHED-v1_seed42_corrected",
+    "program": "mpc/programs/bp/bp_matched_matrix.mpc",
+    "program_sha256": "8134dd8d17e4338cab489c79823d1b9138487e7aab599c3c637dd6ee505583fd",
+    "report": "docs/experimental-results/secure-bp-full-run/SECURE_BP_FULL_RUN_REPORT.md",
+    "rows": [
+      {
+        "accuracy_pct": "",
+        "correct": "",
+        "epoch": "1",
+        "loss": "2.27463",
+        "method": "Secure BP",
+        "notes": "Verified from full-run log",
+        "seed": "42",
+        "split": "train",
+        "total": ""
+      },
+      {
+        "accuracy_pct": "",
+        "correct": "",
+        "epoch": "2",
+        "loss": "2.16141",
+        "method": "Secure BP",
+        "notes": "Verified from full-run log",
+        "seed": "42",
+        "split": "train",
+        "total": ""
+      },
+      {
+        "accuracy_pct": "",
+        "correct": "",
+        "epoch": "3",
+        "loss": "1.84132",
+        "method": "Secure BP",
+        "notes": "Verified from full-run log",
+        "seed": "42",
+        "split": "train",
+        "total": ""
+      },
+      {
+        "accuracy_pct": "",
+        "correct": "",
+        "epoch": "4",
+        "loss": "1.30545",
+        "method": "Secure BP",
+        "notes": "Verified from full-run log",
+        "seed": "42",
+        "split": "train",
+        "total": ""
+      },
+      {
+        "accuracy_pct": "",
+        "correct": "",
+        "epoch": "5",
+        "loss": "0.908951",
+        "method": "Secure BP",
+        "notes": "Verified from full-run log",
+        "seed": "42",
+        "split": "train",
+        "total": ""
+      },
+      {
+        "accuracy_pct": "76.7",
+        "correct": "767",
+        "epoch": "5",
+        "loss": "0.787674",
+        "method": "Secure BP",
+        "notes": "Verified from full-run log",
+        "seed": "42",
+        "split": "validation",
+        "total": "1000"
+      },
+      {
+        "accuracy_pct": "77.2",
+        "correct": "772",
+        "epoch": "5",
+        "loss": "0.77771",
+        "method": "Secure BP",
+        "notes": "Verified from full-run log",
+        "seed": "42",
+        "split": "test",
+        "total": "1000"
+      },
+      {
+        "accuracy_pct": "",
+        "correct": "",
+        "epoch": "1",
+        "loss": "2.2747019737243654",
+        "method": "Plain BP",
+        "notes": "Repository-recorded baseline",
+        "seed": "42",
+        "split": "train",
+        "total": ""
+      },
+      {
+        "accuracy_pct": "",
+        "correct": "",
+        "epoch": "2",
+        "loss": "2.161566234970093",
+        "method": "Plain BP",
+        "notes": "Repository-recorded baseline",
+        "seed": "42",
+        "split": "train",
+        "total": ""
+      },
+      {
+        "accuracy_pct": "",
+        "correct": "",
+        "epoch": "3",
+        "loss": "1.8416416954040526",
+        "method": "Plain BP",
+        "notes": "Repository-recorded baseline",
+        "seed": "42",
+        "split": "train",
+        "total": ""
+      },
+      {
+        "accuracy_pct": "",
+        "correct": "",
+        "epoch": "4",
+        "loss": "1.3057574975967408",
+        "method": "Plain BP",
+        "notes": "Repository-recorded baseline",
+        "seed": "42",
+        "split": "train",
+        "total": ""
+      },
+      {
+        "accuracy_pct": "",
+        "correct": "",
+        "epoch": "5",
+        "loss": "0.9091569893836975",
+        "method": "Plain BP",
+        "notes": "Repository-recorded baseline",
+        "seed": "42",
+        "split": "train",
+        "total": ""
+      },
+      {
+        "accuracy_pct": "76.6",
+        "correct": "",
+        "epoch": "5",
+        "loss": "0.7881155166625976",
+        "method": "Plain BP",
+        "notes": "Repository-recorded baseline",
+        "seed": "42",
+        "split": "validation",
+        "total": "1000"
+      },
+      {
+        "accuracy_pct": "77.2",
+        "correct": "772",
+        "epoch": "5",
+        "loss": "0.778144187927246",
+        "method": "Plain BP",
+        "notes": "Repository-recorded baseline",
+        "seed": "42",
+        "split": "test",
+        "total": "1000"
+      }
+    ],
+    "status": "existing evidence, not re-run"
+  },
+  "trackB_plain_ff_vs_secure_ff": {
+    "independent_reference": "results/mpc/ff/matched/SECURE-FF-MATCHED-v1/reference/",
+    "pairing": [
+      "same split and images",
+      "same architecture/hyperparameters/schedule",
+      "same L2-normalisation semantics",
+      "same uniform incorrect-label law",
+      "same ten-candidate all-layer inference and validation checkpoint rule",
+      "NOT bit-identical negatives (protocol randomness)"
+    ],
+    "plain_ff_recorded_baseline_seed42": {
+      "best_validation_accuracy_pct": "62.0",
+      "final_test_all_layers_pct": "62.7",
+      "selected_inference_variant": "all_layers",
+      "selected_layer2_epoch": "1",
+      "threshold": "2.0",
+      "trainable_parameters": "116992"
+    },
+    "secure_ff_expected_bands": "results/mpc/ff/matched/SECURE-FF-MATCHED-v1/reference/tolerance_bands_seed42.json",
+    "status": "Secure FF run pending (manual)"
+  },
+  "trackC_secure_bp_vs_secure_ff": {
+    "common": [
+      "MNIST 5000/1000/1000 split",
+      "MP-SPDZ v0.4.4 113c4e47",
+      "Rep3 Ring, 3 parties",
+      "semi-honest honest majority",
+      "64-bit ring",
+      "sfix(16,31)",
+      "same host and network (localhost) when the owner runs both on the same machine"
+    ],
+    "differences": {
+      "batch": {
+        "bp": "128 (+8)",
+        "ff": "128 (+8)"
+      },
+      "hidden_backbone": {
+        "bp": "784-128-128",
+        "ff": "784-128-128"
+      },
+      "learning_rule": {
+        "bp": "global backpropagation",
+        "ff": "layer-local FF"
+      },
+      "optimizer": {
+        "bp": "SGD lr 0.05",
+        "ff": "per-layer SGD lr 0.01"
+      },
+      "output_mechanism": {
+        "bp": "10-class output head",
+        "ff": "10-candidate goodness"
+      },
+      "parameters": {
+        "bp": 118282,
+        "ff": 116992
+      },
+      "schedule": {
+        "bp": "5 network epochs",
+        "ff": "5 epochs per hidden layer (10 layer-epochs)"
+      }
+    },
+    "reporting_rules": [
+      "report total cost under each method's complete baseline schedule",
+      "report cost per training sample presentation, per update and per epoch/layer-epoch",
+      "report time and communication to a matched accuracy target only if both learning curves reach it; otherwise report `not_reached`",
+      "never describe the budgets as equal work because both use the number five",
+      "keep input, preprocessing, negative generation, training, validation and test inference boundaries separate"
+    ],
+    "secure_ff_measured": {
+      "note": "filled by verify_secure_ff_matched.py after the owner's manual run",
+      "status": "not_measured"
+    },
+    "work": {
+      "kind": "analytic counts from the configured schedules, not measurements",
+      "plain_and_secure_bp": {
+        "epochs": 5,
+        "evaluation_forward_rows": 2000,
+        "evaluation_note": "one network forward per validation/test sample",
+        "negative_presentations": 0,
+        "network_backward_row_passes_training": 25000,
+        "network_forward_row_passes_training": 25000,
+        "positive_presentations": 25000,
+        "training_sample_presentations": 25000,
+        "updates": 200
+      },
+      "plain_and_secure_ff": {
+        "inference_candidate_rows_test": 10000,
+        "inference_candidate_rows_validation": 50000,
+        "inference_note": "each candidate row = layer-1 forward + normalization + layer-2 forward",
+        "layer1_row_forwards_phase1_trained": 50000,
+        "layer1_row_forwards_phase2_frozen": 50000,
+        "layer1_row_forwards_training": 100000,
+        "layer2_row_forwards_training": 50000,
+        "layer_epochs": 10,
+        "negative_presentations": 50000,
+        "normalization_row_operations_training": 50000,
+        "positive_presentations": 50000,
+        "secure_negative_label_generations": 50000,
+        "test_evaluations": 1,
+        "training_sample_presentations": 100000,
+        "updates": 400,
+        "updates_per_layer": 200,
+        "validation_evaluations": 5
+      }
+    }
+  }
+}

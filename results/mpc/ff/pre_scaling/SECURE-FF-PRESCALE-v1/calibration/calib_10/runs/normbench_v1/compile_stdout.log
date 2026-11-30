@@ -1,0 +1,37 @@
+Default bit length for compilation: 63
+Default security parameter for compilation: 40
+Compiling file Programs/Source/ff_prescale.mpc
+Writing to Programs/Bytecode/ff_prescale-normbench-v1-LTZ(2432)_32-1.bc
+Writing to Programs/Bytecode/ff_prescale-normbench-v1-LTZ(1216)_32-3.bc
+Writing to Programs/Bytecode/ff_prescale-normbench-v1-LTZ(608)_32-4.bc
+Writing to Programs/Bytecode/ff_prescale-normbench-v1-LTZ(304)_32-5.bc
+Writing to Programs/Bytecode/ff_prescale-normbench-v1-LTZ(152)_32-6.bc
+Writing to Programs/Bytecode/ff_prescale-normbench-v1-LTZ(76)_32-7.bc
+Writing to Programs/Bytecode/ff_prescale-normbench-v1-LTZ(38)_32-8.bc
+Writing to Programs/Bytecode/ff_prescale-normbench-v1-LTZ(19)_32-9.bc
+Writing to Programs/Bytecode/ff_prescale-normbench-v1-FPDiv(19)_31_16-10.bc
+Writing to Programs/Bytecode/ff_prescale-normbench-v1-TruncPr(2432)_47_16-12.bc
+Writing to Programs/Bytecode/ff_prescale-normbench-v1-TruncPr(1)_47_16-14.bc
+Writing to Programs/Bytecode/ff_prescale-normbench-v1-sqrt(19)_31_16-15.bc
+Writing to Programs/Bytecode/ff_prescale-normbench-v1-TruncPr(19)_47_16-17.bc
+Writing to Programs/Bytecode/ff_prescale-normbench-v1-TruncPr(19)_32_1-18.bc
+Writing to Programs/Bytecode/ff_prescale-normbench-v1-TruncPr(128)_47_16-20.bc
+Writing to Programs/Schedules/ff_prescale-normbench-v1.sch
+Writing to Programs/Bytecode/ff_prescale-normbench-v1-0.bc
+Hash: 683ae358b47c60d64cc917847ebc182e27229518006a88f581bde6c4ded7d1bf
+Program requires at most:
+        2432 integer inputs from player 2
+         inf integer 3-way splits
+         inf integer 3-way split rounds
+         inf bit triples
+         inf integer bit2As
+         inf integer bit2A rounds
+         inf integer triples
+         inf integer simple multiplications
+         inf integer cut randoms
+         inf bit opens
+         inf integer probabilistic truncations
+         inf matrix multiplications (1x128 * 128x1)
+         inf integer dot products
+         inf integer opens
+         inf virtual machine rounds

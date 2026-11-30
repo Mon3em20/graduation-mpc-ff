@@ -1,0 +1,6 @@
+date: 2026-11-22T16:02:01Z
+cwd: /home/abdelmonem/MP-SPDZ
+command: env -u DEBUG python3 Scripts/compile-run.py -M -E ring ff_tiny train prod -- -IF /tmp/claude-1000/-home-abdelmonem-graduation-mpc-ff/c08603d8-42ec-49f3-aee2-49c6bc9c8674/scratchpad/train/Input
+source: /home/abdelmonem/graduation-mpc-ff/mpc/programs/ff/ff_tiny.mpc
+schedule: ff_tiny-train-prod
+exit_status: 0

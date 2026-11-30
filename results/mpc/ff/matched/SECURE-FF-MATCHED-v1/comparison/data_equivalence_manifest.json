@@ -1,0 +1,182 @@
+{
+  "all_pass": true,
+  "checks": {
+    "indices_plain_bp_eq_plain_ff": true,
+    "indices_plain_bp_eq_secure_ff_bundle": true,
+    "parameter_counts_118282_116992_diff_1290": true,
+    "secure_bp_and_secure_ff_epoch1_records_identical": true,
+    "secure_bp_bundle_input_sha256_eq_integrity_manifest": true,
+    "secure_bp_bundle_test_records_eq_dataset": true,
+    "secure_bp_bundle_train_epoch1_records_eq_dataset": true,
+    "secure_bp_bundle_validation_records_eq_dataset": true,
+    "secure_bp_epochs_1_5_order_hashes_eq_secure_ff_layer1_epochs_1_5": true,
+    "secure_bp_program_sha256_eq_integrity_manifest": true,
+    "secure_ff_bundle_test_records_eq_dataset": true,
+    "secure_ff_bundle_train_epoch1_records_eq_dataset": true,
+    "secure_ff_bundle_validation_records_eq_dataset": true,
+    "train_val_test_disjoint_and_sizes": true
+  },
+  "dataset": {
+    "name": "MNIST",
+    "raw_file_sha256": {
+      "t10k-images-idx3-ubyte": "0fa7898d509279e482958e8ce81c8e77db3f2f8254e26661ceb7762c4d494ce7",
+      "t10k-labels-idx1-ubyte": "ff7bcfd416de33731a308c3f266cc351222c34898ecbeaf847f06e48f7ec33f2",
+      "train-images-idx3-ubyte": "ba891046e6505d7aadcbbe25680a0738ad16aec93bde7f9b65e87a2fc25776db",
+      "train-labels-idx1-ubyte": "65a50cbbf4e906d70832878ad85ccda5333a97f0f4c3dd2ef09a8a9eef7101c5"
+    },
+    "second_download": false,
+    "source": "torchvision.datasets.MNIST, download=False, root ~/datasets",
+    "torch": "2.14.1+cpu",
+    "torchvision": "0.29.1+cpu",
+    "transform": "ToTensor (float32 k/255), flatten 784"
+  },
+  "hashes": {
+    "dataset_epoch1_order": {
+      "image_sha256_float32": "50db55e28cd34891a10289069b0bac10c800adc3a34b9b62f0f8f4616baa456d",
+      "label_sha256_uint8": "832762ea48b9f863bba5dac2f74c665bd6748eebff9f39dcf23649e3529208b7"
+    },
+    "dataset_split_order": {
+      "test": {
+        "image_sha256_float32": "0f46e5222596a49a8fb1b3eadff5dc576a44e5808485b7cf806265e7d7d2f6a5",
+        "label_sha256_uint8": "8e2399d6ccee4992886c5eebbdfb09fe71fa8932e90799b3d9142f02b24dc7e4"
+      },
+      "train": {
+        "image_sha256_float32": "0c6f32186098b092de019a24314df93a311cbc7c9630a0aab995445473b8867f",
+        "label_sha256_uint8": "21ffb338a8c348c893de8176083a217a8d17c731cbf8a75c869135470ea5ee11"
+      },
+      "validation": {
+        "image_sha256_float32": "99481feb9f422924f5a4e30841f35501ad1106abf5d7a378dd4d17b6083a6e91",
+        "label_sha256_uint8": "47e273e9bd6ec27a09f33f57d90e25b9b87da85a62aabdbcd8b8364c6857e484"
+      }
+    },
+    "hash_rule": "sha256 over concatenated float32 little-endian pixels / uint8 labels in the stated order",
+    "secure_bp_bundle": {
+      "all_tokens_consumed": true,
+      "available": true,
+      "bundle": "/home/abdelmonem/secure-bp-runs/SECURE-BP-MATCHED-v1_seed42_corrected",
+      "epoch_order_hashes_metadata": [
+        "1559ce365875e881cdaa2732762708ad4434017ee7ee728018a2c59bee41e9bc",
+        "a4d1a5bd9529aa53ff400e969ec24a25e9f0d68735038f207889d815e1f40a1a",
+        "a4b637cff59f820578ebc730a47f2906e7067a5c5713450198d8e72644ad282c",
+        "005bd0e2f3bf61d30ecc70967000f68e427dafb3b6ae1f8fbf56ed37536b5dbf",
+        "5da4aae57bc689e1db0d793d3dc57718f84445bc3306eeea3e0b5eebe96accde"
+      ],
+      "experiment_id": "SECURE-BP-MATCHED-v1",
+      "input_sha256_current": {
+        "Input-P0-0": "fde787c8020d23e6def405f7d4bf25768b96ce28b1b619a50447705f11fbbaf4",
+        "Input-P1-0": "acc6fed99ad532899e20348587ab3f7c895e0d7e2a8683380d390534d9cf2080",
+        "Input-P2-0": "c201ace19761080c0d555fbb43d21749f9742fb930b70dd0ce00aca547e47262"
+      },
+      "record_hashes": {
+        "test": {
+          "image_sha256_float32": "0f46e5222596a49a8fb1b3eadff5dc576a44e5808485b7cf806265e7d7d2f6a5",
+          "label_sha256_uint8": "8e2399d6ccee4992886c5eebbdfb09fe71fa8932e90799b3d9142f02b24dc7e4"
+        },
+        "train_E1": {
+          "image_sha256_float32": "50db55e28cd34891a10289069b0bac10c800adc3a34b9b62f0f8f4616baa456d",
+          "label_sha256_uint8": "832762ea48b9f863bba5dac2f74c665bd6748eebff9f39dcf23649e3529208b7"
+        },
+        "validation": {
+          "image_sha256_float32": "99481feb9f422924f5a4e30841f35501ad1106abf5d7a378dd4d17b6083a6e91",
+          "label_sha256_uint8": "47e273e9bd6ec27a09f33f57d90e25b9b87da85a62aabdbcd8b8364c6857e484"
+        }
+      }
+    },
+    "secure_ff_bundle": {
+      "test": {
+        "image_sha256_float32": "0f46e5222596a49a8fb1b3eadff5dc576a44e5808485b7cf806265e7d7d2f6a5",
+        "label_sha256_uint8": "8e2399d6ccee4992886c5eebbdfb09fe71fa8932e90799b3d9142f02b24dc7e4"
+      },
+      "train_L1E1": {
+        "image_sha256_float32": "50db55e28cd34891a10289069b0bac10c800adc3a34b9b62f0f8f4616baa456d",
+        "label_sha256_uint8": "832762ea48b9f863bba5dac2f74c665bd6748eebff9f39dcf23649e3529208b7"
+      },
+      "validation": {
+        "image_sha256_float32": "99481feb9f422924f5a4e30841f35501ad1106abf5d7a378dd4d17b6083a6e91",
+        "label_sha256_uint8": "47e273e9bd6ec27a09f33f57d90e25b9b87da85a62aabdbcd8b8364c6857e484"
+      }
+    }
+  },
+  "hidden_initialization": {
+    "identical_per_seed": {
+      "42": true,
+      "43": true,
+      "44": true,
+      "45": true,
+      "46": true
+    },
+    "note": "make_model() and FF(128, 2) create the two 128-unit Linear layers first in the same order, so torch.manual_seed(seed) gives identical hidden-layer weights and biases; the BP output layer is drawn afterwards and has no FF counterpart"
+  },
+  "kind": "data equivalence between Plain BP, Plain FF, Secure BP bundle and Secure FF bundle",
+  "parameter_counts": {
+    "bp_784_128_128_10": 118282,
+    "difference": 1290,
+    "difference_explained": "BP output layer 128*10+10 = 1290",
+    "ff_784_128_128": 116992
+  },
+  "split": {
+    "per_source": {
+      "plain_bp": {
+        "test": {
+          "indices_sha256": "56eccc3e1c835188b159f3e80eede2b290356315c9d095644326cbce50c59bf6",
+          "n": 1000
+        },
+        "train": {
+          "indices_sha256": "972e15e6f77bf67bef40415afef7b37af2adabd7d66700143dd27ab054e54a74",
+          "n": 5000
+        },
+        "validation": {
+          "indices_sha256": "69864ee0bdfa9add31c2c6686443df7eea3a1c1f2b584e0db8a5cc52d458c326",
+          "n": 1000
+        }
+      },
+      "plain_ff": {
+        "test": {
+          "indices_sha256": "56eccc3e1c835188b159f3e80eede2b290356315c9d095644326cbce50c59bf6",
+          "n": 1000
+        },
+        "train": {
+          "indices_sha256": "972e15e6f77bf67bef40415afef7b37af2adabd7d66700143dd27ab054e54a74",
+          "n": 5000
+        },
+        "validation": {
+          "indices_sha256": "69864ee0bdfa9add31c2c6686443df7eea3a1c1f2b584e0db8a5cc52d458c326",
+          "n": 1000
+        }
+      },
+      "secure_ff_bundle": {
+        "test": {
+          "indices_sha256": "56eccc3e1c835188b159f3e80eede2b290356315c9d095644326cbce50c59bf6",
+          "n": 1000
+        },
+        "train": {
+          "indices_sha256": "972e15e6f77bf67bef40415afef7b37af2adabd7d66700143dd27ab054e54a74",
+          "n": 5000
+        },
+        "validation": {
+          "indices_sha256": "69864ee0bdfa9add31c2c6686443df7eea3a1c1f2b584e0db8a5cc52d458c326",
+          "n": 1000
+        }
+      }
+    },
+    "policy": "src.baselines.bp.datasets_and_indices; src.baselines.ff.get_data is identical",
+    "split_seed": 42,
+    "test_positions": "official-test permutation positions 1000:2000"
+  },
+  "training_order": {
+    "secure_ff_layer_epoch_hashes": [
+      "1559ce365875e881cdaa2732762708ad4434017ee7ee728018a2c59bee41e9bc",
+      "a4d1a5bd9529aa53ff400e969ec24a25e9f0d68735038f207889d815e1f40a1a",
+      "a4b637cff59f820578ebc730a47f2906e7067a5c5713450198d8e72644ad282c",
+      "005bd0e2f3bf61d30ecc70967000f68e427dafb3b6ae1f8fbf56ed37536b5dbf",
+      "5da4aae57bc689e1db0d793d3dc57718f84445bc3306eeea3e0b5eebe96accde",
+      "eea989ddc587a8ecfc9f12852928f4d64281cc2ed839680ef4141a9949258854",
+      "8c2c12f7bd1d07b48521b162b01cbc9621a500d6f4819a8d31cdc90fd0d7b314",
+      "b5468a9d28a1190f23cba1602fcdbc5b76bf5c97145896b77d4093e70fcd508c",
+      "a06f270f902469d3b4e047cc0c2bcff208c2f8c860323693db7fd5da3043a6c5",
+      "e8a11944c90c4b1c201220a8e60d07a87a475c2d2b1c87915ef5f8b5e4a68527"
+    ],
+    "shared_seed": 42,
+    "statement": "Secure BP epochs 1-5 and Secure FF layer-1 epochs 1-5 use the same DataLoader construction and seed, so their epoch orders coincide; Secure FF layer-2 epochs 6-10 continue the same generator (no restart)"
+  }
+}

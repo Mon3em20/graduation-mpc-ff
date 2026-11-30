@@ -1,0 +1,20 @@
+{
+  "experiment_id": "SECURE-FF-TRAIN-SMOKE-v1",
+  "mode": "embed_prod_nines",
+  "program_args": [
+    "embed",
+    "prod",
+    "90"
+  ],
+  "scenario": null,
+  "sha256": {
+    "Input-P0-0": "9d6b6240134296a51f21cc3967232781845188a96087071ca709b1a908f390f8",
+    "Input-P1-0": "2e3efad16389143220926aa445422dd691d4d8de64305bc372ac02ffd1327655",
+    "Input-P2-0": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "token_counts": [
+    90,
+    70560,
+    0
+  ]
+}

@@ -1,0 +1,58 @@
+Default bit length for compilation: 63
+Default security parameter for compilation: 40
+Compiling file Programs/Source/ff_tiny.mpc
+Writing to Programs/Bytecode/ff_tiny-train-prod-TruncPr(12)_47_16-1.bc
+Writing to Programs/Bytecode/ff_tiny-train-prod-LTZ(12)_32-3.bc
+Writing to Programs/Bytecode/ff_tiny-train-prod-TruncPr(1)_47_16-5.bc
+Writing to Programs/Bytecode/ff_tiny-train-prod-LTZ(4)_32-6.bc
+Writing to Programs/Bytecode/ff_tiny-train-prod-TruncPr(4)_45_14-7.bc
+Writing to Programs/Bytecode/ff_tiny-train-prod-exp2_fx(4)_31_16_True-9.bc
+Writing to Programs/Bytecode/ff_tiny-train-prod-FPDiv(4)_31_16-11.bc
+Writing to Programs/Bytecode/ff_tiny-train-prod-log2_fx(4)_31_16-13.bc
+Writing to Programs/Bytecode/ff_tiny-train-prod-TruncPr(4)_46_15-15.bc
+Writing to Programs/Bytecode/ff_tiny-train-prod-TruncPr(4)_47_16-17.bc
+Writing to Programs/Bytecode/ff_tiny-train-prod-TruncPr(2)_47_16-18.bc
+Writing to Programs/Bytecode/ff_tiny-train-prod-TruncPr(3)_47_16-19.bc
+Writing to Programs/Bytecode/ff_tiny-train-prod-TruncPr(6)_47_16-20.bc
+Writing to Programs/Bytecode/ff_tiny-train-prod-sqrt(4)_31_16-21.bc
+Writing to Programs/Bytecode/ff_tiny-train-prod-TruncPr(4)_32_1-23.bc
+Writing to Programs/Bytecode/ff_tiny-train-prod-TruncPr(8)_47_16-25.bc
+Writing to Programs/Bytecode/ff_tiny-train-prod-LTZ(8)_32-26.bc
+Writing to Programs/Bytecode/ff_tiny-train-prod-LTZ(2)_32-27.bc
+Writing to Programs/Schedules/ff_tiny-train-prod.sch
+Writing to Programs/Bytecode/ff_tiny-train-prod-0.bc
+Hash: 0d9818165cd39d41733080a8b582f979db871b217a411396d38cfd718e034846
+Program requires at most:
+          17 integer inputs from player 0
+           4 integer inputs from player 1
+           4 integer inputs from player 2
+        4528 integer triples
+           4 matrix multiplications (4x2 * 2x3)
+         136 integer dot products
+        1630 integer probabilistic truncations
+         418 integer 3-way splits
+          93 integer 3-way split rounds
+       62774 bit triples
+        1586 integer bit2As
+         385 integer bit2A rounds
+        4160 integer simple multiplications
+          16 matrix multiplications (1x3 * 3x1)
+          64 integer cut randoms
+        3968 bit opens
+           2 matrix multiplications (2x4 * 4x3)
+           4 matrix multiplications (4x3 * 3x2)
+          16 matrix multiplications (1x2 * 2x1)
+           2 matrix multiplications (3x4 * 4x2)
+           3 integer opens
+        1713 virtual machine rounds
+Expected communication is 0.229044 MB online and 0 MB offline.
+Trying to run 64-bit computation
+AGG.layer1_loss=0.9072876
+AGG.layer2_loss=1.150803
+AGG.pos_wins=2
+The following benchmarks are including preprocessing (offline phase).
+Time = 0.225858 seconds 
+Data sent = 0.072487 MB in ~2638 rounds (party 0 only; use '-v' for more details)
+Global data sent = 0.230293 MB (all parties)
+Communication time accounts for more than 95 percent of total time (0.217679 seconds). This might be because of the computation and the network setting, but it could also be product of the optimization trade-off during compilation. See https://mp-spdz.readthedocs.io/en/latest/troubleshooting.html#high-number-of-rounds-or-slow-wan-execution
+The computation domain is too small for low-round truncation; it would need to have at least 103 bits.

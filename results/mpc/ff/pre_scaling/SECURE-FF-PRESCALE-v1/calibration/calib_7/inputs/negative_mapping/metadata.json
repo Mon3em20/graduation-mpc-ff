@@ -1,0 +1,19 @@
+{
+  "experiment_id": "SECURE-FF-PRESCALE-v1",
+  "mode": "negative_mapping",
+  "program_args": [
+    "negative",
+    "mapping",
+    "90"
+  ],
+  "sha256": {
+    "Input-P0-0": "4ed4f8286bb82ca23cf36a87956988fde949a84432954c35c0aa26679b48b63a",
+    "Input-P1-0": "0f30079b9e9f3c0abbe4f1733b403bfa92127b2c9ad967774d7588939a034c1e",
+    "Input-P2-0": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "token_counts": [
+    90,
+    90,
+    0
+  ]
+}

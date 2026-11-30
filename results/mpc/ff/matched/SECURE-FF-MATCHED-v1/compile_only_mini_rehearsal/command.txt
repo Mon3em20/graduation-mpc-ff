@@ -1,0 +1,6 @@
+date: 2026-11-22T19:38:14Z
+cwd: /home/abdelmonem/MP-SPDZ
+compile_command: env -u DEBUG python3 compile.py -M -E ring ff_matched mini
+source: /home/abdelmonem/graduation-mpc-ff/mpc/programs/ff/ff_matched.mpc
+source_sha256: d087d4ac79510f41daba559c847a518e9dec55530d2160c090e8b9a229e368b4
+compile_exit_status: 0

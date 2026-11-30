@@ -1,0 +1,20 @@
+{
+  "experiment_id": "SECURE-FF-TRAIN-SMOKE-v1",
+  "mode": "sampler_det",
+  "program_args": [
+    "sampler",
+    "det",
+    "429"
+  ],
+  "scenario": null,
+  "sha256": {
+    "Input-P0-0": "3074c73a103929ca3343f85befbfd5f92d0e418d3dcf831bb85217b83ec766ba",
+    "Input-P1-0": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Input-P2-0": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "token_counts": [
+    34320,
+    0,
+    0
+  ]
+}

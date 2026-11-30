@@ -1,0 +1,36 @@
+Default bit length for compilation: 63
+Default security parameter for compilation: 40
+Compiling file Programs/Source/ff_prescale.mpc
+Writing to Programs/Bytecode/ff_prescale-math-diag-LTZ(75)_32-1.bc
+Writing to Programs/Bytecode/ff_prescale-math-diag-TruncPr(75)_45_14-3.bc
+Writing to Programs/Bytecode/ff_prescale-math-diag-exp2_fx(75)_31_16_True-5.bc
+Writing to Programs/Bytecode/ff_prescale-math-diag-FPDiv(75)_31_16-7.bc
+Writing to Programs/Bytecode/ff_prescale-math-diag-log2_fx(75)_31_16-9.bc
+Writing to Programs/Bytecode/ff_prescale-math-diag-TruncPr(75)_46_15-11.bc
+Writing to Programs/Bytecode/ff_prescale-math-diag-TruncPr(75)_47_16-13.bc
+Writing to Programs/Bytecode/ff_prescale-math-diag-sqrt(28)_31_16-15.bc
+Writing to Programs/Bytecode/ff_prescale-math-diag-FPDiv(28)_31_16-17.bc
+Writing to Programs/Bytecode/ff_prescale-math-diag-TruncPr(28)_47_16-18.bc
+Writing to Programs/Bytecode/ff_prescale-math-diag-TruncPr(28)_32_1-19.bc
+Writing to Programs/Bytecode/ff_prescale-math-diag-InvertSqrt(28)_31_16-21.bc
+Writing to Programs/Bytecode/ff_prescale-math-diag-LTZ(8)_32-23.bc
+Writing to Programs/Schedules/ff_prescale-math-diag.sch
+Writing to Programs/Bytecode/ff_prescale-math-diag-0.bc
+Hash: f1f18a73c8bfc8a189efca88c3c7a0ef69ccbb3d31982518448b823e00d51843
+Program requires at most:
+          75 integer inputs from player 0
+        1308 integer 3-way splits
+          33 integer 3-way split rounds
+      211432 bit triples
+        5475 integer bit2As
+         113 integer bit2A rounds
+       13244 integer triples
+       13244 integer simple multiplications
+        4607 integer probabilistic truncations
+         262 integer cut randoms
+        1856 bit opens
+         425 integer opens
+          28 integer inputs from player 1
+          80 integer inputs from player 2
+         449 virtual machine rounds
+Expected communication is 0.693199 MB online and 0 MB offline.

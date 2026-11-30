@@ -1,0 +1,46 @@
+# Secure FF Tiny prototype (SECURE-FF-TINY-v1).  Synthetic correctness fixture,
+# NOT an MNIST benchmark.  The authoritative copy of the fixture values is
+# scripts/reference/ff_tiny_reference.py (FIXTURE / COMPONENT_FIXTURE);
+# tests/test_ff_tiny_reference.py asserts this file agrees with it.
+experiment_id: SECURE-FF-TINY-v1
+stage: C-tiny-prototype            # does NOT complete Stage C
+mpc:                               # unchanged from configs/mpc.yaml
+  framework: MP-SPDZ
+  version: v0.4.4
+  commit: 113c4e47dd94bca9ecab029d2f0abe649bea5c52
+  protocol: Rep3 Ring (replicated-ring-party.x)
+  parties: 3
+  security_model: semi-honest
+  majority_assumption: honest majority
+  ring_bits: 64
+  fixed_point: sfix(16,31)
+  compile_flags: "-M -E ring"
+  truncation: "runtime default (probabilistic truncation); not changed"
+architecture: [2, 3, 2]
+batch_size: 2                      # per branch; 2 positive + 2 negative rows
+threshold: 2.0                     # same as configs/ff.yaml
+learning_rate: 0.05                # tiny-fixture choice; plaintext baseline uses 0.01
+updates_per_layer: 2
+epsilon: 1.0e-06                   # F.normalize eps; see docs for sfix(16,31) argument
+loss: "mean(softplus(theta - g_pos)) + mean(softplus(g_neg - theta))"
+goodness: pre_normalization_squared_relu_sum
+negative_sampling: "SUPPLIED by party 2 (synthetic); secure negative generation NOT implemented"
+inputs:
+  ownership:
+    party0: [W1, b1, W2, b2]
+    party1: [x_pos]
+    party2: [x_neg]
+  weights_layout: "[input, output], row-major"
+fixture:
+  W1: [[1.0, -1.0, 0.5], [0.5, 1.5, -1.0]]
+  b1: [0.5, 0.5, 0.25]
+  W2: [[1.0, -0.5], [0.5, 1.0], [-1.0, 0.5]]
+  b2: [0.25, -0.25]
+  x_pos: [[1.0, 0.5], [0.5, 1.5]]
+  x_neg: [[-0.5, 0.5], [0.5, 0.0]]
+programs:
+  source: mpc/programs/ff/ff_tiny.mpc
+  modes: ["components", "train diag", "train prod"]
+tolerances:
+  unit: ulp                        # 1 ulp = 2^-16
+  rule: "max(4, ceil(2 x worst error over 10 real MPC runs per test class)); see scripts/verify/verify_ff_tiny.py"

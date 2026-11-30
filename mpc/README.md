@@ -23,10 +23,39 @@ Set `MP_SPDZ_ROOT` to a pinned MP-SPDZ v0.4.4 checkout at commit
   count. Generate its full-size input streams with
   `scripts/prepare_secure_bp_matched.py`; do not overwrite the bounded
   experiment's inputs or logs.
+- `programs/bp/bp_matched_matrix.mpc` is the batched-matrix implementation of
+  the same `SECURE-BP-MATCHED-v1` experiment that was actually executed (one
+  full seed-42 run; evidence in
+  `docs/experimental-results/secure-bp-full-run/`). `bp_matched.mpc` is the
+  verified-but-infeasible scalar reference
+  (`docs/reports/secure_bp_matched_matrix_v1.md`).
 - Both future profiles are rendered from
   `programs/bp/bp_secure_template.mpc.in` with
   `scripts/generate_secure_bp_program.py`. The historical `bp_train.mpc`
   remains an immutable compatibility snapshot.
+
+### Secure Forward-Forward programs (`programs/ff/`)
+
+Each file is an isolated stage; earlier stages' sources and evidence are not
+modified by later ones.
+
+- `ff_tiny.mpc` (`SECURE-FF-TINY-v1`): `2-3-2` synthetic correctness fixture.
+- `ff_prescale.mpc` (`SECURE-FF-PRESCALE-v1`): stable L2 normalization, secure
+  negative-label generation, ten-candidate inference smoke.
+- `ff_train_smoke.mpc` (`SECURE-FF-TRAIN-SMOKE-v1`): secret one-hot negative
+  embedding, audited rejection sampler, one `784-128-128` batch-128 step.
+- `ff_matched.mpc` (`SECURE-FF-MATCHED-v1`): full-size Benchmark-v1 Secure FF
+  training and evaluation. Compile-time profile `full` (default; the official
+  5,000/1,000/1,000 experiment) or `mini` (20/10/10 rehearsal). It opens only
+  per-epoch aggregate losses, validation correct counts, the selected epoch, the
+  test correct count and the sampler failure count. It was executed manually on
+  2026-11-22 (mini and full, seed 42; single runs).
+
+Run Secure FF only through `scripts/run_secure_ff_matched.sh` (`preflight`,
+`compile`, or the guarded `run`, see
+`docs/reports/secure_ff_manual_run.md`): it passes inputs with `-IF` and never
+touches `Player-Data/Input-P*-0`. Input bundles come from
+`scripts/prepare_secure_ff_matched.py`.
 
 All programs use the three-party semi-honest honest-majority Rep3 Ring
 protocol, a 64-bit ring, and `sfix(16,31)`. The full training run uses the

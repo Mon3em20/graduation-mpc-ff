@@ -1,0 +1,23 @@
+Default bit length for compilation: 63
+Default security parameter for compilation: 40
+Compiling file Programs/Source/ff_train_smoke.mpc
+Writing to Programs/Bytecode/ff_train_smoke-embed-rand-90-LTZ(2700)_7-1.bc
+Writing to Programs/Bytecode/ff_train_smoke-embed-rand-90-LTZ(90)_7-3.bc
+Writing to Programs/Bytecode/ff_train_smoke-embed-rand-90-EQZ(1800)_6-4.bc
+Writing to Programs/Schedules/ff_train_smoke-embed-rand-90.sch
+Writing to Programs/Bytecode/ff_train_smoke-embed-rand-90-0.bc
+Hash: ac1203a00bde2f296ad1fedc0ad429bf1e0585596e98c3da0b83ce9858b30014
+Program requires at most:
+          90 integer inputs from player 0
+       70560 integer inputs from player 1
+        7200 integer bits
+        6300 integer triples
+        6300 integer simple multiplications
+        4590 integer 3-way splits
+           3 integer 3-way split rounds
+       85434 bit triples
+        4590 integer bit2As
+           3 integer bit2A rounds
+      142380 integer opens
+         108 virtual machine rounds
+Expected communication is 4.44852 MB online and 0 MB offline.

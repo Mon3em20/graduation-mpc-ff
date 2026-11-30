@@ -1,0 +1,44 @@
+Default bit length for compilation: 63
+Default security parameter for compilation: 40
+Compiling file Programs/Source/ff_train_smoke.mpc
+Compiled 100000 lines at Sun Nov 22 18:54:05 2026
+Compiled 200000 lines at Sun Nov 22 18:54:06 2026
+Writing to Programs/Bytecode/ff_train_smoke-train-diag-L1-128-fixed-LTZ(128)_7-1.bc
+Writing to Programs/Bytecode/ff_train_smoke-train-diag-L1-128-fixed-EQZ(2560)_6-3.bc
+Writing to Programs/Bytecode/ff_train_smoke-train-diag-L1-128-fixed-TruncPr(32768)_47_16-5.bc
+Writing to Programs/Bytecode/ff_train_smoke-train-diag-L1-128-fixed-LTZ(32768)_32-7.bc
+Writing to Programs/Bytecode/ff_train_smoke-train-diag-L1-128-fixed-TruncPr(1)_47_16-9.bc
+Writing to Programs/Bytecode/ff_train_smoke-train-diag-L1-128-fixed-LTZ(256)_32-10.bc
+Writing to Programs/Bytecode/ff_train_smoke-train-diag-L1-128-fixed-TruncPr(256)_45_14-11.bc
+Writing to Programs/Bytecode/ff_train_smoke-train-diag-L1-128-fixed-exp2_fx(256)_31_16_True-13.bc
+Writing to Programs/Bytecode/ff_train_smoke-train-diag-L1-128-fixed-FPDiv(256)_31_16-15.bc
+Writing to Programs/Bytecode/ff_train_smoke-train-diag-L1-128-fixed-log2_fx(256)_31_16-17.bc
+Writing to Programs/Bytecode/ff_train_smoke-train-diag-L1-128-fixed-TruncPr(256)_46_15-19.bc
+Writing to Programs/Bytecode/ff_train_smoke-train-diag-L1-128-fixed-TruncPr(256)_47_16-21.bc
+Writing to Programs/Bytecode/ff_train_smoke-train-diag-L1-128-fixed-TruncPr(128)_47_16-22.bc
+Writing to Programs/Bytecode/ff_train_smoke-train-diag-L1-128-fixed-TruncPr(100480)_47_16-23.bc
+Writing to Programs/Bytecode/ff_train_smoke-train-diag-L1-128-fixed-TruncPr(100352)_47_16-24.bc
+Writing to Programs/Schedules/ff_train_smoke-train-diag-L1-128-fixed.sch
+Writing to Programs/Bytecode/ff_train_smoke-train-diag-L1-128-fixed-0.bc
+Hash: 8082c323305471fbd49dadbf2262542b9a512c76e1f37d9bc6b4fcc0b20dce5b
+Program requires at most:
+      116992 integer inputs from player 0
+      100480 integer inputs from player 1
+         128 integer inputs from player 2
+       38528 integer 3-way splits
+          15 integer 3-way split rounds
+     4318336 bit triples
+       49024 integer bit2As
+          56 integer bit2A rounds
+    51511296 integer triples
+           1 matrix multiplications (256x784 * 784x128)
+      133376 integer dot products
+      378625 integer probabilistic truncations
+       98304 integer simple multiplications
+         256 matrix multiplications (1x128 * 128x1)
+         512 integer cut randoms
+        1984 bit opens
+           1 matrix multiplications (784x256 * 256x128)
+      101635 integer opens
+        1970 virtual machine rounds
+Expected communication is 24.6583 MB online and 0 MB offline.

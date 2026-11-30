@@ -1,0 +1,10 @@
+$ /usr/bin/python3 -m unittest tests.test_ff_tiny_reference tests.test_ff_tiny_program tests.test_ff_tiny_verification
+
+--- stderr ---
+..........s.............................
+----------------------------------------------------------------------
+Ran 40 tests in 7.190s
+
+OK (skipped=1)
+
+exit_status: 0

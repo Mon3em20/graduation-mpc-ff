@@ -1,0 +1,32 @@
+SECURE-FF-MATCHED-v1 post-run verification of results/mpc/ff/matched/SECURE-FF-MATCHED-v1/seed42_run_20261122_212319
+[PASS] H01 compile and run exit status 0
+[PASS] H02 completion marker FFM.done
+[PASS] H03 program hash (run) == bundle metadata == repository source
+[PASS] H04 input hashes (run) == bundle metadata
+[PASS] H05 only approved FFM line types appear
+[PASS] H06 FFM.config equals the expected profile
+[PASS] H07 layer-epoch lines in order (layer 1 epochs, then layer 2 epochs)
+[PASS] H08 weighted losses finite and positive
+[PASS] H09 validation lines: layer-2 epochs 1..E, total == validation size
+[PASS] H10 secret checkpoint selection == strict-improvement rule on the opened counts
+[PASS] H11 test total == test size and 0 <= correct <= total
+[PASS] H12 sampler failure count == 0
+[PASS] H13 Player-Data/Input-P*-0 untouched (existence, size, mtime); other changes listed
+[PASS] B train_L1E1 within pre-registered band
+[PASS] B train_L1E2 within pre-registered band
+[PASS] B train_L1E3 within pre-registered band
+[PASS] B train_L1E4 within pre-registered band
+[PASS] B train_L1E5 within pre-registered band
+[PASS] B train_L2E1 within pre-registered band
+[PASS] B train_L2E2 within pre-registered band
+[PASS] B train_L2E3 within pre-registered band
+[PASS] B train_L2E4 within pre-registered band
+[PASS] B train_L2E5 within pre-registered band
+[PASS] B val_E1 within pre-registered band
+[PASS] B val_E2 within pre-registered band
+[PASS] B val_E3 within pre-registered band
+[PASS] B val_E4 within pre-registered band
+[PASS] B val_E5 within pre-registered band
+[PASS] B best_val_correct within pre-registered band
+[PASS] B test_correct within pre-registered band
+hard checks 13/13; band checks 17/17

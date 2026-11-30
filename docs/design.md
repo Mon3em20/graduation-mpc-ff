@@ -67,9 +67,12 @@ A0/A1 evidence.
 
 ### Secure FF - Stage C
 
-Secure FF is not implemented. It must provide positive and negative forward
-passes, a layer-local goodness objective, secure negative-data generation,
-normalization, layer-wise updates, and inference under the common setting.
+Secure FF is implemented in stages: the Tiny prototype (`SECURE-FF-TINY-v1`), the pre-scaling validation (`SECURE-FF-PRESCALE-v1`), the one-batch training
+integration gate (`SECURE-FF-TRAIN-SMOKE-v1`) and the full-size program `SECURE-FF-MATCHED-v1`
+(`mpc/programs/ff/ff_matched.mpc`). It provides positive and negative forward passes, a layer-local goodness objective, secure negative-data generation,
+stable normalization, layer-wise updates, ten-candidate all-layer inference and validation checkpoint selection under the common setting. A mini rehearsal
+and one full seed-42 run were executed manually on 2026-11-22 (single run; see `docs/reports/secure_ff_implementation_readiness.md`). Stage C is **not**
+declared complete: other seeds, repeated measurements and the BP-versus-FF analysis are outstanding.
 
 ### Profiling - Stage D
 

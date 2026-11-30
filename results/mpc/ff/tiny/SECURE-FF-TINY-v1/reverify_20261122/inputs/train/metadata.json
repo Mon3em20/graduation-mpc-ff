@@ -1,0 +1,20 @@
+{
+  "experiment_id": "SECURE-FF-TINY-v1",
+  "fixture_sha256": "dd64a4b7dff4a9fa0aae07271824017494e032a62a7605d4cbacf256376b8246",
+  "mode": "train",
+  "ownership": {
+    "0": "model parameters",
+    "1": "positive batch",
+    "2": "negative batch"
+  },
+  "sha256": {
+    "Input-P0-0": "e955b424e91ecf229136638fc7f55deb4279d9686d7b1fdb86310d02688e7f5b",
+    "Input-P1-0": "2935ebda79be9e3075dff57a3020286e1f49795729f16db87ca55cd0525044bf",
+    "Input-P2-0": "3135b65944a566ce762041b18232b12591ce866cfaf713c7d03578deb9168521"
+  },
+  "token_counts": [
+    17,
+    4,
+    4
+  ]
+}

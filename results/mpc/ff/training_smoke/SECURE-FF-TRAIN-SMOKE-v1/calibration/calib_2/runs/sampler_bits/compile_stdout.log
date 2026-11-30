@@ -1,0 +1,20 @@
+Default bit length for compilation: 63
+Default security parameter for compilation: 40
+Compiling file Programs/Source/ff_train_smoke.mpc
+Compiled 100000 lines at Sun Nov 22 18:53:09 2026
+Compiled 200000 lines at Sun Nov 22 18:53:09 2026
+Compiled 300000 lines at Sun Nov 22 18:53:11 2026
+Compiled 400000 lines at Sun Nov 22 18:53:12 2026
+Compiled 500000 lines at Sun Nov 22 18:53:12 2026
+Compiled 600000 lines at Sun Nov 22 18:53:13 2026
+Compiled 700000 lines at Sun Nov 22 18:53:13 2026
+Compiled 800000 lines at Sun Nov 22 18:53:14 2026
+Merging 160000 asm_open in round 1/1
+Writing to Programs/Schedules/ff_train_smoke-sampler-bits-2000.sch
+Writing to Programs/Bytecode/ff_train_smoke-sampler-bits-2000-0.bc
+Hash: b58cedec9b1db5551e4527e74a9d4b8eb9a052784e3b45740ffae1422a83fe7c
+Program requires at most:
+      160000 integer bits
+      160000 integer opens
+           1 virtual machine rounds
+Expected communication is 7.68 MB online and 0 MB offline.

@@ -1,0 +1,5 @@
+Trying to run 64-bit computation
+The following benchmarks are including preprocessing (offline phase).
+Time = 0.115686 seconds 
+Data sent = 14.8521 MB in ~113 rounds (party 1 only; use '-v' for more details)
+Global data sent = 44.6283 MB (all parties)

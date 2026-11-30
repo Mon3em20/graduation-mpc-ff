@@ -1,0 +1,4 @@
+Running program...
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 0 ff_tiny-components -IF /home/abdelmonem/graduation-mpc-ff/results/mpc/ff/tiny/SECURE-FF-TINY-v1/official_20261122_a/inputs/components/Input -pn 13456 -h localhost
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 1 ff_tiny-components -IF /home/abdelmonem/graduation-mpc-ff/results/mpc/ff/tiny/SECURE-FF-TINY-v1/official_20261122_a/inputs/components/Input -pn 13456 -h localhost
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 2 ff_tiny-components -IF /home/abdelmonem/graduation-mpc-ff/results/mpc/ff/tiny/SECURE-FF-TINY-v1/official_20261122_a/inputs/components/Input -pn 13456 -h localhost

@@ -1,0 +1,8 @@
+date: 2026-11-22T17:59:48Z
+cwd: /home/abdelmonem/MP-SPDZ
+compile_command: env -u DEBUG python3 compile.py -M -E ring ff_train_smoke embed det 90
+run_command: env -u DEBUG prefix='/usr/bin/time -f %M -a -o rss_kb.txt' Scripts/ring.sh ff_train_smoke-embed-det-90 -IF /home/abdelmonem/graduation-mpc-ff/results/mpc/ff/training_smoke/SECURE-FF-TRAIN-SMOKE-v1/official/official_20261123_a/inputs/embed_det/Input
+source: /home/abdelmonem/graduation-mpc-ff/mpc/programs/ff/ff_train_smoke.mpc
+schedule: ff_train_smoke-embed-det-90
+compile_exit_status: 0
+run_exit_status: 0

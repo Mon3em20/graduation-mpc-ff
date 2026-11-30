@@ -1,0 +1,20 @@
+Default bit length for compilation: 63
+Default security parameter for compilation: 40
+Compiling file Programs/Source/ff_train_smoke.mpc
+Writing to Programs/Bytecode/ff_train_smoke-sampler-dist-9000-LTZ(270000)_7-1.bc
+Writing to Programs/Bytecode/ff_train_smoke-sampler-dist-9000-EQZ(81000)_6-3.bc
+Writing to Programs/Schedules/ff_train_smoke-sampler-dist-9000.sch
+Writing to Programs/Bytecode/ff_train_smoke-sampler-dist-9000-0.bc
+Hash: 5a82a19a35116078d24153aa69bcb0f0f5a3baf5b0e4bc7c0e6710f4a98e9a02
+Program requires at most:
+      720000 integer bits
+      630000 integer triples
+      630000 integer simple multiplications
+      351000 integer 3-way splits
+           2 integer 3-way split rounds
+     6210752 bit triples
+      351000 integer bit2As
+           2 integer bit2A rounds
+          10 integer opens
+          30 virtual machine rounds
+Expected communication is 43.1533 MB online and 0 MB offline.

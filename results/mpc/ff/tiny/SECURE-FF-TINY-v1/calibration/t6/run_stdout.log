@@ -1,0 +1,128 @@
+Default bit length for compilation: 63
+Default security parameter for compilation: 40
+Compiling file Programs/Source/ff_tiny.mpc
+Writing to Programs/Bytecode/ff_tiny-train-diag-TruncPr(12)_47_16-1.bc
+Writing to Programs/Bytecode/ff_tiny-train-diag-LTZ(12)_32-3.bc
+Writing to Programs/Bytecode/ff_tiny-train-diag-TruncPr(1)_47_16-5.bc
+Writing to Programs/Bytecode/ff_tiny-train-diag-LTZ(4)_32-6.bc
+Writing to Programs/Bytecode/ff_tiny-train-diag-TruncPr(4)_45_14-7.bc
+Writing to Programs/Bytecode/ff_tiny-train-diag-exp2_fx(4)_31_16_True-9.bc
+Writing to Programs/Bytecode/ff_tiny-train-diag-FPDiv(4)_31_16-11.bc
+Writing to Programs/Bytecode/ff_tiny-train-diag-log2_fx(4)_31_16-13.bc
+Writing to Programs/Bytecode/ff_tiny-train-diag-TruncPr(4)_46_15-15.bc
+Writing to Programs/Bytecode/ff_tiny-train-diag-TruncPr(4)_47_16-17.bc
+Writing to Programs/Bytecode/ff_tiny-train-diag-TruncPr(2)_47_16-18.bc
+Writing to Programs/Bytecode/ff_tiny-train-diag-TruncPr(3)_47_16-19.bc
+Writing to Programs/Bytecode/ff_tiny-train-diag-TruncPr(6)_47_16-20.bc
+Writing to Programs/Bytecode/ff_tiny-train-diag-sqrt(4)_31_16-21.bc
+Writing to Programs/Bytecode/ff_tiny-train-diag-TruncPr(4)_32_1-23.bc
+Writing to Programs/Bytecode/ff_tiny-train-diag-TruncPr(8)_47_16-25.bc
+Writing to Programs/Bytecode/ff_tiny-train-diag-LTZ(8)_32-26.bc
+Writing to Programs/Bytecode/ff_tiny-train-diag-LTZ(2)_32-27.bc
+Writing to Programs/Schedules/ff_tiny-train-diag.sch
+Writing to Programs/Bytecode/ff_tiny-train-diag-0.bc
+Hash: a88bcc8d904a3b29a07793559e22a7737bbb783b694bd3f6eac73d78910f7522
+Program requires at most:
+          17 integer inputs from player 0
+           4 integer inputs from player 1
+           4 integer inputs from player 2
+        4528 integer triples
+           4 matrix multiplications (4x2 * 2x3)
+         136 integer dot products
+        1630 integer probabilistic truncations
+         418 integer 3-way splits
+          93 integer 3-way split rounds
+       62774 bit triples
+        1586 integer bit2As
+         385 integer bit2A rounds
+        4160 integer simple multiplications
+          16 matrix multiplications (1x3 * 3x1)
+          64 integer cut randoms
+        3968 bit opens
+           2 matrix multiplications (2x4 * 4x3)
+         418 integer opens
+           4 matrix multiplications (4x3 * 3x2)
+          16 matrix multiplications (1x2 * 2x1)
+           2 matrix multiplications (3x4 * 4x2)
+        1725 virtual machine rounds
+Expected communication is 0.239004 MB online and 0 MB offline.
+Trying to run 64-bit computation
+L1U1.z=[[1.75, 0.25, 0.25], [1.75, 2.25, -1], [0.25, 1.75, -0.5], [1, 0, 0.5]]
+L1U1.mask=[[1, 1, 1], [1, 1, 0], [1, 1, 0], [1, 0, 1]]
+L1U1.h=[[1.75, 0.25, 0.25], [1.75, 2.25, 0], [0.25, 1.75, 0], [1, 0, 0.5]]
+L1U1.g=[3.1875, 8.125, 3.125, 1.25]
+L1U1.u=[-1.1875, -6.125, 1.125, -0.75]
+L1U1.softplus=[0.2661896, 0.002197266, 1.406143, 0.3868561]
+L1U1.sigmoid=[0.2337189, 0.002197266, 0.7549286, 0.3208313]
+L1U1.dz=[[-0.4090118, -0.0584259, -0.0584259], [-0.003845215, -0.004943848, 0], [0.188736, 1.321121, 0], [0.3208313, 0, 0.1604156]]
+L1U1.dW=[[-0.3448792, -0.7214661, 0.02177429], [-0.1159058, 0.6239319, -0.02922058]]
+L1U1.db=[0.09671021, 1.257751, 0.1019897]
+L1U1.W_new=[[1.017242, -0.9639282, 0.4989166], [0.5057983, 1.468796, -0.9985352]]
+L1U1.b_new=[0.495163, 0.4371033, 0.2449036]
+L1U1.loss=1.030701
+L1U2.z=[[1.765305, 0.2075806, 0.2445526], [1.762482, 2.15834, -1.003433], [0.2394409, 1.653458, -0.50383], [1.003784, -0.04486084, 0.4943695]]
+L1U2.mask=[[1, 1, 1], [1, 1, 0], [1, 1, 0], [1, 0, 1]]
+L1U2.h=[[1.765305, 0.2075806, 0.2445526], [1.762482, 2.15834, 0], [0.2394409, 1.653458, 0], [1.003784, 0, 0.4943695]]
+L1U2.g=[3.219208, 7.764786, 2.79126, 1.251984]
+L1U2.u=[-1.219208, -5.764786, 0.7912598, -0.7480164]
+L1U2.softplus=[0.2588806, 0.003097534, 1.16507, 0.3874817]
+L1U2.sigmoid=[0.2280884, 0.003128052, 0.6880951, 0.3212585]
+L1U2.dz=[[-0.4026489, -0.04734802, -0.05578613], [-0.005523682, -0.006744385, 0], [0.1647644, 1.137726, 0], [0.3224792, 0, 0.1588287]]
+L1U2.dW=[[-0.3265533, -0.6195831, 0.02362061], [-0.1272278, 0.5350647, -0.02789307]]
+L1U2.db=[0.07907104, 1.083633, 0.1030426]
+L1U2.W_new=[[1.033569, -0.9329376, 0.4977417], [0.5121613, 1.442047, -0.9971466]]
+L1U2.b_new=[0.4912109, 0.3829041, 0.2397614]
+L1U2.loss=0.9072723
+L1.final_h=[[1.780853, 0.17099, 0.2389374], [1.776245, 2.079498, 0], [0.2304993, 1.570404, 0], [1.007996, 0, 0.4886322]]
+L1.final_g=[3.257767, 7.47937, 2.519287, 1.254807]
+L1.norm=[[0.9866791, 0.09472656, 0.13237], [0.6494751, 0.7603607, 0], [0.1452179, 0.9893799, 0], [0.8998566, 0, 0.4362183]]
+L2U1.z=[[1.151672, -0.582428], [1.279663, 0.1856232], [0.8899078, 0.6667633], [0.7136383, -0.4818268]]
+L2U1.mask=[[1, 0], [1, 1], [1, 1], [1, 0]]
+L2U1.h=[[1.151672, 0], [1.279663, 0.1856232], [0.8899078, 0.6667633], [0.7136383, 0]]
+L2U1.g=[1.32634, 1.671982, 1.236511, 0.5092926]
+L2U1.u=[0.6736603, 0.3280182, -0.7634888, -1.490707]
+L2U1.softplus=[1.085632, 0.8705292, 0.3825531, 0.2031097]
+L2U1.sigmoid=[0.6623077, 0.5812836, 0.3178864, 0.1838379]
+L2U1.dz=[[-0.7627563, 0], [-0.7438354, -0.1078949], [0.2828979, 0.2119446], [0.1311951, 0]]
+L2U1.dW=[[-1.076553, -0.03930664], [-0.3579407, 0.127655], [-0.04373169, 0]]
+L2U1.db=[-1.092499, 0.1040497]
+L2U1.W_new=[[1.053818, -0.4980316], [0.5178986, 0.9936218], [-0.997818, 0.5]]
+L2U1.b_new=[0.3046265, -0.2552032]
+L2U1.loss=1.270905
+L2U2.z=[[1.261383, -0.5862885], [1.382843, 0.1768494], [0.9700623, 0.6555328], [0.8176422, -0.4852448]]
+L2U2.mask=[[1, 0], [1, 1], [1, 1], [1, 0]]
+L2U2.h=[[1.261383, 0], [1.382843, 0.1768494], [0.9700623, 0.6555328], [0.8176422, 0]]
+L2U2.g=[1.59108, 1.943527, 1.370743, 0.6685333]
+L2U2.u=[0.4089203, 0.05647278, -0.6292572, -1.331467]
+L2U2.softplus=[0.9183655, 0.7217865, 0.4272156, 0.234375]
+L2U2.sigmoid=[0.6008301, 0.5141144, 0.3476715, 0.2089233]
+L2U2.dz=[[-0.7578735, 0], [-0.7109375, -0.09092712], [0.337265, 0.2279205], [0.1708221, 0]]
+L2U2.dW=[[-1.006821, -0.0259552], [-0.2786865, 0.1563721], [-0.02580261, 0]]
+L2U2.db=[-0.9607239, 0.1369934]
+L2U2.W_new=[[1.104156, -0.4967346], [0.5318298, 0.9857941], [-0.996521, 0.5]]
+L2U2.b_new=[0.3526611, -0.2620392]
+L2U2.loss=1.150879
+L2.final_h=[[1.36058, 0], [1.474167, 0.1649017], [1.039185, 0.6411438], [0.9115448, 0]]
+L2.final_g=[1.851181, 2.200363, 1.490967, 0.8309174]
+L2.norm=[[1.000015, 0], [0.9937744, 0.1111603], [0.851059, 0.5250702], [1, 0]]
+L1.W_final=[[1.033569, -0.9329376, 0.4977417], [0.5121613, 1.442047, -0.9971466]]
+L1.b_final=[0.4912109, 0.3829041, 0.2397614]
+L2.W_final=[[1.104156, -0.4967346], [0.5318298, 0.9857941], [-0.996521, 0.5]]
+L2.b_final=[0.3526611, -0.2620392]
+INF1.final_h=[[1.780869, 0.17099, 0.2389374], [1.77623, 2.079514, 0], [0.2304993, 1.570389, 0], [1.007996, 0, 0.4886322]]
+INF1.final_g=[3.257828, 7.47937, 2.519241, 1.254807]
+INF1.norm=[[0.9866486, 0.09472656, 0.13237], [0.6494751, 0.7603607, 0], [0.1452179, 0.9893799, 0], [0.8998566, 0, 0.4362183]]
+INF2.final_h=[[1.36055, 0], [1.474167, 0.1649017], [1.039185, 0.6411591], [0.9115448, 0]]
+INF2.final_g=[1.851105, 2.200363, 1.490997, 0.8309174]
+INF2.norm=[[0.9999847, 0], [0.9938049, 0.1111755], [0.8510437, 0.5250702], [1, 0]]
+INF.score=[5.108932, 9.679733, 4.010239, 2.085724]
+INF.pos_wins=[1, 1]
+AGG.layer1_loss=0.9072723
+AGG.layer2_loss=1.150879
+AGG.pos_wins=2
+The following benchmarks are including preprocessing (offline phase).
+Time = 0.235558 seconds 
+Data sent = 0.075807 MB in ~2650 rounds (party 0 only; use '-v' for more details)
+Global data sent = 0.240253 MB (all parties)
+Communication time accounts for more than 95 percent of total time (0.225529 seconds). This might be because of the computation and the network setting, but it could also be product of the optimization trade-off during compilation. See https://mp-spdz.readthedocs.io/en/latest/troubleshooting.html#high-number-of-rounds-or-slow-wan-execution
+The computation domain is too small for low-round truncation; it would need to have at least 103 bits.

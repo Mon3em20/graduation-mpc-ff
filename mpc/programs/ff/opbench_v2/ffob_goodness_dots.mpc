@@ -1,0 +1,207 @@
+"""FF-OPBENCH-v2 group program `goodness_dots` (MP-SPDZ v0.4.4, Rep3 Ring, sfix(16,31)) -- GENERATED, do not edit.
+
+NOT a training program.  SYNTHETIC inputs only (sfix.get_random / sint.get_random_bit / jointly-seeded public randomness):
+no dataset, no model, no private input bundle, no persistent party-data file is read or written.  Compile with an explicit mode:
+    compile.py -M -E ring goodness_dots op      (operator executed)
+    compile.py -M -E ring goodness_dots null    (same program, operator NOT executed -- the subtraction baseline)
+Group: goodness_dots.  Real-program counterpart: goodness `h.dot(h)` per row (train_layer, evaluate)
+Helpers between the VERBATIM markers are byte-copies from ff_matched.mpc (SHA-256 d087d4ac79510f41daba559c847a518e9dec55530d2160c090e8b9a229e368b4).
+"""
+import math
+from Compiler.library import print_ln, print_str, start_timer, stop_timer
+from Compiler.mpc_math import log_fx, exp2_fx, sqrt
+
+program.unlimited_compilation()
+sfix.set_precision(16, 31)
+print_float_precision(7)
+
+MODE = program.args[1] if len(program.args) > 1 else 'op'
+assert MODE in ('op', 'null'), 'mode must be op or null'
+GROUP = 'goodness_dots'
+
+LOG2E = math.log(math.e, 2)
+C = 128                  # hidden width
+THETA = 2.0
+IMG_PIXELS = 784
+B = 128                  # batch
+ROWS = 2 * B             # positive + negative rows
+CAND_ROWS = 500       # one inference chunk: 10 candidates x 50 samples
+FIXED_SCALE = 0.7071067811865476    # c = 1/sqrt(theta), public
+N = ROWS * C             # activations of one layer-batch
+
+# ===== VERBATIM from ff_matched.mpc =====
+def rsqrt_newton(s):
+    """1/sqrt(s) for s > 0: MP-SPDZ sqrt + division, then one Newton step."""
+    y0 = 1 / sqrt(s)
+    return y0 * (1.5 - 0.5 * ((s * y0) * y0))
+
+
+def rows_max_abs(H, rows, cols):
+    """max_j |H[i][j]| for every row i at once (secret comparisons only, nothing opened).
+
+    Batched on purpose: the matrix is transposed so a binary tree over the `cols`
+    columns compares whole `rows`-wide vectors; the number of communication rounds is
+    then independent of `rows` (log2(cols) comparison layers)."""
+    assert cols & (cols - 1) == 0
+    v = H.get_vector()
+    A = sfix.Matrix(rows, cols)
+    A.assign_vector((v < 0).if_else(-v, v))
+    T = A.transpose()                              # T[j] = column j of A, rows wide
+    n = cols
+    while n > 1:
+        half = n // 2
+        x = T.get_vector(0, half * rows)
+        y = T.get_vector(half * rows, half * rows)
+        T.assign_vector((x > y).if_else(x, y), 0)
+        n = half
+    return T.get_vector(0, rows)
+
+
+def l2_normalize_rows_v1(H, rows, cols):
+    """Stable max-scaled L2 normalisation (PRESCALE-v1) of every row of H.
+
+      m = max|h|  (secret);  nz = (m > 0)
+      c = 2^8 if m < 2^-8 else 1      exact power-of-two prescale (m*c in [2^-8, 2^14))
+      u = (h c) * (1/(m c))           components of u in [-1, 1], max |u| ~ 1
+      s = u.u in [~1, cols]           no loss of the squared norm
+      out = u / sqrt(s)               (zero vector when m == 0)
+
+    1/(m c) <= 2^8 never overflows sfix(16,31) (|x| < 2^14).  Its relative error (up to
+    a few percent for m > 1000, where 1/m is only a few ulp) scales u uniformly and
+    cancels in u / ||u||.  Nothing is opened; only secret selects (if_else) and secret
+    arithmetic are used.  Returns a new rows x cols sfix Matrix."""
+    m = rows_max_abs(H, rows, cols)
+    nz = m > 0
+    small = m < 2.0 ** -8
+    c = 1 + 255 * small                           # sint 1 or 256
+    ms = nz.if_else(m * c, 1)                     # avoid 1/0 for all-zero rows
+    factor = (1 / ms) * c
+    F = sfix.Matrix(rows, cols)
+    for r in range(rows):
+        F.assign_vector(factor[r].expand_to_vector(cols), r * cols)
+    U = sfix.Matrix(rows, cols)
+    U.assign_vector(H.get_vector() * F.get_vector())
+    S = sfix.Array(rows)
+    for r in range(rows):
+        u = U.get_vector(r * cols, cols)
+        S[r] = u.dot(u)                           # one truncation per row, s >= ~1
+    y = rsqrt_newton(nz.if_else(S.get_vector(), 1))
+    N = sfix.Matrix(rows, cols)
+    for r in range(rows):
+        N.assign_vector(U.get_vector(r * cols, cols) * y[r].expand_to_vector(cols), r * cols)
+    return N
+
+
+def softplus_and_sigmoid(u):
+    pos = u > 0
+    a = pos.if_else(u, -u)
+    e = exp2_fx(-a * LOG2E, True)          # e^{-|u|}; positional arg: sfix_cisc function
+    d = 1 + e
+    inv = 1 / d
+    return pos.if_else(u, 0) + log_fx(d, math.e), pos.if_else(inv, e * inv)
+
+
+def negative_from_offset(y, r, n):
+    """(y + r) mod 10 for secret y in 0..9, r in 1..9."""
+    s = y + r
+    return s - 10 * (1 - s.less_than(10, 6))
+
+def affine_relu(X, W, b, rows, cols):
+    """Z = X W + b ; H = relu(Z) with strict > 0 (PyTorch ReLU) ; returns H."""
+    Z = sfix.Matrix(rows, cols)
+    Z.assign_vector(X.direct_mul(W))
+    for r in range(rows):
+        Z.assign_vector(Z.get_vector(r * cols, cols) + b.get_vector(), r * cols)
+    H = sfix.Matrix(rows, cols)
+    z = Z.get_vector()
+    H.assign_vector(z * (z > 0))
+    return H
+
+N_BITS, TRIES = 8, 10
+MOD9_WEIGHTS = [pow(2, i, 9) for i in range(N_BITS)]     # 2^i mod 9
+
+
+def candidate_from_bits(b):
+    """One rejection-sampling candidate from 8 secret bits b[0..7] (LSB first), u = sum b_i 2^i.
+    accept = [u < 252]   (252 = 9 * 28; u >= 252 iff bits 2..7 are all one)
+    r      = 1 + (u mod 9)   (meaningful when accepted), via sum_i (2^i mod 9) b_i <= 30
+             and three secret `<9 / <18 / <27` selects.  Every try always runs: same
+             instructions, same communication, whatever the bits are."""
+    accept = 1 - b[2] * b[3] * b[4] * b[5] * b[6] * b[7]
+    w = sum(MOD9_WEIGHTS[i] * b[i] for i in range(N_BITS))
+    w = w - 9 * (1 - w.less_than(9, 6)) - 9 * (1 - w.less_than(18, 6)) \
+        - 9 * (1 - w.less_than(27, 6))
+    return accept, w + 1
+
+
+def select_first_accepted(candidates, n):
+    """Secret selection of the first accepted candidate among TRIES (all of them always
+    evaluated).  Returns (r, fail) where fail = 1 iff every candidate was rejected
+    (probability (4/256)^10 = 8.7e-19 per label); then r = 1 (still != y, bias <= 7.7e-19)."""
+    none_yet = sint(1).expand_to_vector(n)
+    result = sint(0).expand_to_vector(n)
+    for accept, r in candidates:
+        first = accept * none_yet
+        result = result + first * r
+        none_yet = none_yet - first
+    return result + none_yet, none_yet
+
+
+def secure_offsets(n):
+    """n secret offsets uniform on {1..9}.  Fresh sint.get_random_bit() for every (label, try, bit):
+    BIT instruction; Rep3 Ring: XOR of bits input by 2 of the 3 parties from OS-seeded PRNGs
+    (Protocols/ReplicatedPrep.hpp: buffer_bits_from_players / buffer_ring_bits_without_check)."""
+    cands = [candidate_from_bits([sint.get_random_bit(size=n) for _ in range(N_BITS)])
+             for _ in range(TRIES)]
+    return select_first_accepted(cands, n)
+
+
+def onehot(label):
+    """Secret one-hot of a secret label vector: list of 10 secret 0/1 vectors, e_j = [label == j]."""
+    return [label.equal(j, bit_length=6) for j in range(10)]
+
+
+def sigmoid_only(u):
+    """CANDIDATE A (not in ff_matched.mpc): sigma(u) for secret u, same stable form as softplus_and_sigmoid but WITHOUT log."""
+    pos = u > 0
+    a = pos.if_else(u, -u)
+    e = exp2_fx(-a * LOG2E, True)
+    inv = 1 / (1 + e)
+    return pos.if_else(inv, e * inv)
+
+
+def neg_onehot_public_shift(OH, R, n):
+    """CANDIDATE C (not in ff_matched.mpc): negative one-hot = positive one-hot re-indexed by the PUBLIC per-row offset R[i] in 1..9:
+    out[i][j] = OH[i][(j - R[i]) mod 10]  <=>  label_neg = (y + R[i]) mod 10.  Only public-address loads/stores: no communication."""
+    OUT = sint.Matrix(n, 10)
+    for i in range(n):
+        r = R[i]
+        for j in range(10):
+            idx = j - r
+            idx = idx + 10 * (idx < 0)
+            OUT[i][j] = OH[i][idx]
+    return OUT
+
+# ===== end VERBATIM =====
+
+H = sfix.Matrix(ROWS, C)
+H.assign_vector(sfix.get_random(0, 1, size=N))
+
+if MODE == 'op':
+    print_ln('FFOB.config group=goodness_dots mode=op')
+    start_timer(1)
+    G = sfix.Array(ROWS)
+    for i in range(ROWS):
+        h = H.get_vector(i * C, C)
+        G[i] = h.dot(h)
+    RES = G.get_vector()
+    stop_timer(1)
+else:
+    print_ln('FFOB.config group=goodness_dots mode=null')
+    RES = sfix.Array(ROWS).get_vector()
+
+# ---- sanity check on the synthetic result: identical shape/cost in both modes; two scalars are opened ----
+RV = RES if not hasattr(RES, 'get_vector') else RES.get_vector()
+SQ = RV.dot(RV)
+print_ln('FFOB.check group=goodness_dots mode=' + MODE + ' n=%s sum=%s sumsq=%s', ROWS, RV.sum().reveal(), SQ.reveal())
+print_ln('FFOB.done group=goodness_dots mode=' + MODE)

@@ -1,0 +1,10 @@
+$ /home/abdelmonem/venvs/mp-spdz-ml/bin/python -m unittest tests.test_ff_prescale_reference tests.test_ff_prescale_program tests.test_ff_prescale_verification tests.test_ff_prescale_ranges
+
+--- stderr ---
+.........................................................
+----------------------------------------------------------------------
+Ran 57 tests in 21.441s
+
+OK
+
+exit_status: 0

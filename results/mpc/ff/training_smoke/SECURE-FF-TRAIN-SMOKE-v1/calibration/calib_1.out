@@ -1,0 +1,35 @@
+{
+ "run_dir": "results/mpc/ff/training_smoke/SECURE-FF-TRAIN-SMOKE-v1/calibration/calib_1",
+ "exit": {
+  "sampler_det": 0,
+  "sampler_bits": 0,
+  "sampler_dist": 0,
+  "embed_det": 0,
+  "embed_rand": 0,
+  "embed_prod_zeros": 0,
+  "embed_prod_nines": 0,
+  "embed_prod_mixed": 0,
+  "S1_init_L12": 0,
+  "S2_late_L1": 0,
+  "S3_early_L2": 0,
+  "S4_late_L2": 0,
+  "S5_init_L12_secure": 0,
+  "S6_init_L12_prod": 0,
+  "S7_late_L2_prod": 0,
+  "S8_init_L12_prod_fixed": 0
+ },
+ "verification_failed": [
+  "C03:S1_init_L12:L1:goodness",
+  "C04:S1_init_L12:L1:softplus",
+  "C03:S1_init_L12:L2:goodness",
+  "C04:S1_init_L12:L2:softplus",
+  "C03:S2_late_L1:L1:goodness",
+  "C04:S3_early_L2:L2:softplus",
+  "C03:S4_late_L2:L2:goodness",
+  "C04:S4_late_L2:L2:softplus",
+  "C03:S5_init_L12_secure:L1:goodness",
+  "C04:S5_init_L12_secure:L1:softplus",
+  "C04:S5_init_L12_secure:L2:softplus"
+ ],
+ "player_data_identical": true
+}

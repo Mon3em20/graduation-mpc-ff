@@ -1,0 +1,23 @@
+Default bit length for compilation: 63
+Default security parameter for compilation: 40
+Compiling file Programs/Source/ff_prescale.mpc
+Writing to Programs/Bytecode/ff_prescale-negative-prod-9000-LTZ(270000)_7-1.bc
+Writing to Programs/Bytecode/ff_prescale-negative-prod-9000-LTZ(9000)_7-3.bc
+Writing to Programs/Bytecode/ff_prescale-negative-prod-9000-LTZ(18000)_7-4.bc
+Writing to Programs/Bytecode/ff_prescale-negative-prod-9000-EQZ(90000)_6-5.bc
+Writing to Programs/Schedules/ff_prescale-negative-prod-9000.sch
+Writing to Programs/Bytecode/ff_prescale-negative-prod-9000-0.bc
+Hash: c5d10cc0080c99903f7834c14cb0555bf00533f7dac00b4f00f1d82f26a461c2
+Program requires at most:
+      720000 integer bits
+      639000 integer triples
+      639000 integer simple multiplications
+      387000 integer 3-way splits
+           4 integer 3-way split rounds
+     6851456 bit triples
+      387000 integer bit2As
+           4 integer bit2A rounds
+           3 integer opens
+        9000 integer inputs from player 0
+          50 virtual machine rounds
+Expected communication is 44.5454 MB online and 0 MB offline.

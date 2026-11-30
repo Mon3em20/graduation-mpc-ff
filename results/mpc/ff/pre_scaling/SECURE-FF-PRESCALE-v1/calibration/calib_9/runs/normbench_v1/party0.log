@@ -1,0 +1,7 @@
+Trying to run 64-bit computation
+AGG.checksum=63.07899
+The following benchmarks are including preprocessing (offline phase).
+Time = 0.0488116 seconds 
+Data sent = 0.267304 MB in ~521 rounds (party 0 only; use '-v' for more details)
+Global data sent = 0.86788 MB (all parties)
+The computation domain is too small for low-round truncation; it would need to have at least 103 bits.
