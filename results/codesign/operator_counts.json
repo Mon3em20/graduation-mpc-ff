@@ -1,0 +1,523 @@
+{
+ "baseline_SECURE-FF-MATCHED-v1": {
+  "variant": {
+   "norm": "l2",
+   "loss": "threshold",
+   "neg": "baseline"
+  },
+  "phases": {
+   "layer1_training": {
+    "cmp": 7225000,
+    "mul": 14750000,
+    "dots": 50000,
+    "trunc_const": 40192000,
+    "exp2": 50000,
+    "div": 50000,
+    "log": 50000,
+    "sqrt": 0,
+    "eq6": 500000,
+    "rand_bits": 2000000,
+    "macs": 10035200000,
+    "matmul_out": 26470400
+   },
+   "layer2_training": {
+    "cmp": 26475000,
+    "mul": 46850000,
+    "dots": 100000,
+    "trunc_const": 6604800,
+    "exp2": 50000,
+    "div": 150000,
+    "log": 50000,
+    "sqrt": 50000,
+    "eq6": 500000,
+    "rand_bits": 2000000,
+    "macs": 6656000000,
+    "matmul_out": 16076800
+   },
+   "inference_val+test": {
+    "cmp": 30834000,
+    "mul": 46200000,
+    "dots": 180000,
+    "trunc_const": 0,
+    "exp2": 0,
+    "div": 120000,
+    "log": 0,
+    "sqrt": 60000,
+    "eq6": 6000,
+    "rand_bits": 0,
+    "macs": 7004160000,
+    "matmul_out": 15360000
+   }
+  },
+  "total": {
+   "cmp": 64534000,
+   "mul": 107800000,
+   "dots": 330000,
+   "trunc_const": 46796800,
+   "exp2": 100000,
+   "div": 320000,
+   "log": 100000,
+   "sqrt": 110000,
+   "eq6": 1006000,
+   "rand_bits": 4000000,
+   "macs": 23695360000,
+   "matmul_out": 57907200
+  },
+  "relative_to_baseline": {
+   "cmp": 1.0,
+   "mul": 1.0,
+   "dots": 1.0,
+   "trunc_const": 1.0,
+   "exp2": 1.0,
+   "div": 1.0,
+   "log": 1.0,
+   "sqrt": 1.0,
+   "eq6": 1.0,
+   "rand_bits": 1.0,
+   "macs": 1.0,
+   "matmul_out": 1.0
+  }
+ },
+ "A_symba": {
+  "variant": {
+   "norm": "l2",
+   "loss": "symba",
+   "neg": "baseline"
+  },
+  "phases": {
+   "layer1_training": {
+    "cmp": 7200000,
+    "mul": 14650000,
+    "dots": 50000,
+    "trunc_const": 40192000,
+    "exp2": 25000,
+    "div": 25000,
+    "log": 0,
+    "sqrt": 0,
+    "eq6": 500000,
+    "rand_bits": 2000000,
+    "macs": 10035200000,
+    "matmul_out": 26470400
+   },
+   "layer2_training": {
+    "cmp": 26450000,
+    "mul": 46750000,
+    "dots": 100000,
+    "trunc_const": 6604800,
+    "exp2": 25000,
+    "div": 125000,
+    "log": 0,
+    "sqrt": 50000,
+    "eq6": 500000,
+    "rand_bits": 2000000,
+    "macs": 6656000000,
+    "matmul_out": 16076800
+   },
+   "inference_val+test": {
+    "cmp": 30834000,
+    "mul": 46200000,
+    "dots": 180000,
+    "trunc_const": 0,
+    "exp2": 0,
+    "div": 120000,
+    "log": 0,
+    "sqrt": 60000,
+    "eq6": 6000,
+    "rand_bits": 0,
+    "macs": 7004160000,
+    "matmul_out": 15360000
+   }
+  },
+  "total": {
+   "cmp": 64484000,
+   "mul": 107600000,
+   "dots": 330000,
+   "trunc_const": 46796800,
+   "exp2": 50000,
+   "div": 270000,
+   "log": 0,
+   "sqrt": 110000,
+   "eq6": 1006000,
+   "rand_bits": 4000000,
+   "macs": 23695360000,
+   "matmul_out": 57907200
+  },
+  "relative_to_baseline": {
+   "cmp": 0.9992252146155515,
+   "mul": 0.9981447124304267,
+   "dots": 1.0,
+   "trunc_const": 1.0,
+   "exp2": 0.5,
+   "div": 0.84375,
+   "log": 0.0,
+   "sqrt": 1.0,
+   "eq6": 1.0,
+   "rand_bits": 1.0,
+   "macs": 1.0,
+   "matmul_out": 1.0
+  }
+ },
+ "B_fixed_scale_norm": {
+  "variant": {
+   "norm": "fixed",
+   "loss": "threshold",
+   "neg": "baseline"
+  },
+  "phases": {
+   "layer1_training": {
+    "cmp": 7225000,
+    "mul": 14750000,
+    "dots": 50000,
+    "trunc_const": 40192000,
+    "exp2": 50000,
+    "div": 50000,
+    "log": 50000,
+    "sqrt": 0,
+    "eq6": 500000,
+    "rand_bits": 2000000,
+    "macs": 10035200000,
+    "matmul_out": 26470400
+   },
+   "layer2_training": {
+    "cmp": 13625000,
+    "mul": 21150000,
+    "dots": 50000,
+    "trunc_const": 6604800,
+    "exp2": 50000,
+    "div": 50000,
+    "log": 50000,
+    "sqrt": 0,
+    "eq6": 500000,
+    "rand_bits": 2000000,
+    "macs": 6656000000,
+    "matmul_out": 16076800
+   },
+   "inference_val+test": {
+    "cmp": 15414000,
+    "mul": 15360000,
+    "dots": 120000,
+    "trunc_const": 0,
+    "exp2": 0,
+    "div": 0,
+    "log": 0,
+    "sqrt": 0,
+    "eq6": 6000,
+    "rand_bits": 0,
+    "macs": 7004160000,
+    "matmul_out": 15360000
+   }
+  },
+  "total": {
+   "cmp": 36264000,
+   "mul": 51260000,
+   "dots": 220000,
+   "trunc_const": 46796800,
+   "exp2": 100000,
+   "div": 100000,
+   "log": 100000,
+   "sqrt": 0,
+   "eq6": 1006000,
+   "rand_bits": 4000000,
+   "macs": 23695360000,
+   "matmul_out": 57907200
+  },
+  "relative_to_baseline": {
+   "cmp": 0.5619363436328138,
+   "mul": 0.47551020408163264,
+   "dots": 0.6666666666666666,
+   "trunc_const": 1.0,
+   "exp2": 1.0,
+   "div": 0.3125,
+   "log": 1.0,
+   "sqrt": 0.0,
+   "eq6": 1.0,
+   "rand_bits": 1.0,
+   "macs": 1.0,
+   "matmul_out": 1.0
+  }
+ },
+ "C_public_offset_negatives": {
+  "variant": {
+   "norm": "l2",
+   "loss": "threshold",
+   "neg": "public_offset"
+  },
+  "phases": {
+   "layer1_training": {
+    "cmp": 6450000,
+    "mul": 13000000,
+    "dots": 50000,
+    "trunc_const": 40192000,
+    "exp2": 50000,
+    "div": 50000,
+    "log": 50000,
+    "sqrt": 0,
+    "eq6": 250000,
+    "rand_bits": 0,
+    "macs": 10035200000,
+    "matmul_out": 26470400
+   },
+   "layer2_training": {
+    "cmp": 25700000,
+    "mul": 45100000,
+    "dots": 100000,
+    "trunc_const": 6604800,
+    "exp2": 50000,
+    "div": 150000,
+    "log": 50000,
+    "sqrt": 50000,
+    "eq6": 250000,
+    "rand_bits": 0,
+    "macs": 6656000000,
+    "matmul_out": 16076800
+   },
+   "inference_val+test": {
+    "cmp": 30834000,
+    "mul": 46200000,
+    "dots": 180000,
+    "trunc_const": 0,
+    "exp2": 0,
+    "div": 120000,
+    "log": 0,
+    "sqrt": 60000,
+    "eq6": 6000,
+    "rand_bits": 0,
+    "macs": 7004160000,
+    "matmul_out": 15360000
+   }
+  },
+  "total": {
+   "cmp": 62984000,
+   "mul": 104300000,
+   "dots": 330000,
+   "trunc_const": 46796800,
+   "exp2": 100000,
+   "div": 320000,
+   "log": 100000,
+   "sqrt": 110000,
+   "eq6": 506000,
+   "rand_bits": 0,
+   "macs": 23695360000,
+   "matmul_out": 57907200
+  },
+  "relative_to_baseline": {
+   "cmp": 0.9759816530820963,
+   "mul": 0.9675324675324676,
+   "dots": 1.0,
+   "trunc_const": 1.0,
+   "exp2": 1.0,
+   "div": 1.0,
+   "log": 1.0,
+   "sqrt": 1.0,
+   "eq6": 0.5029821073558648,
+   "rand_bits": 0.0,
+   "macs": 1.0,
+   "matmul_out": 1.0
+  }
+ },
+ "A+B": {
+  "variant": {
+   "norm": "fixed",
+   "loss": "symba",
+   "neg": "baseline"
+  },
+  "phases": {
+   "layer1_training": {
+    "cmp": 7200000,
+    "mul": 14650000,
+    "dots": 50000,
+    "trunc_const": 40192000,
+    "exp2": 25000,
+    "div": 25000,
+    "log": 0,
+    "sqrt": 0,
+    "eq6": 500000,
+    "rand_bits": 2000000,
+    "macs": 10035200000,
+    "matmul_out": 26470400
+   },
+   "layer2_training": {
+    "cmp": 13600000,
+    "mul": 21050000,
+    "dots": 50000,
+    "trunc_const": 6604800,
+    "exp2": 25000,
+    "div": 25000,
+    "log": 0,
+    "sqrt": 0,
+    "eq6": 500000,
+    "rand_bits": 2000000,
+    "macs": 6656000000,
+    "matmul_out": 16076800
+   },
+   "inference_val+test": {
+    "cmp": 15414000,
+    "mul": 15360000,
+    "dots": 120000,
+    "trunc_const": 0,
+    "exp2": 0,
+    "div": 0,
+    "log": 0,
+    "sqrt": 0,
+    "eq6": 6000,
+    "rand_bits": 0,
+    "macs": 7004160000,
+    "matmul_out": 15360000
+   }
+  },
+  "total": {
+   "cmp": 36214000,
+   "mul": 51060000,
+   "dots": 220000,
+   "trunc_const": 46796800,
+   "exp2": 50000,
+   "div": 50000,
+   "log": 0,
+   "sqrt": 0,
+   "eq6": 1006000,
+   "rand_bits": 4000000,
+   "macs": 23695360000,
+   "matmul_out": 57907200
+  },
+  "relative_to_baseline": {
+   "cmp": 0.5611615582483652,
+   "mul": 0.4736549165120594,
+   "dots": 0.6666666666666666,
+   "trunc_const": 1.0,
+   "exp2": 0.5,
+   "div": 0.15625,
+   "log": 0.0,
+   "sqrt": 0.0,
+   "eq6": 1.0,
+   "rand_bits": 1.0,
+   "macs": 1.0,
+   "matmul_out": 1.0
+  }
+ },
+ "A+B+C": {
+  "variant": {
+   "norm": "fixed",
+   "loss": "symba",
+   "neg": "public_offset"
+  },
+  "phases": {
+   "layer1_training": {
+    "cmp": 6425000,
+    "mul": 12900000,
+    "dots": 50000,
+    "trunc_const": 40192000,
+    "exp2": 25000,
+    "div": 25000,
+    "log": 0,
+    "sqrt": 0,
+    "eq6": 250000,
+    "rand_bits": 0,
+    "macs": 10035200000,
+    "matmul_out": 26470400
+   },
+   "layer2_training": {
+    "cmp": 12825000,
+    "mul": 19300000,
+    "dots": 50000,
+    "trunc_const": 6604800,
+    "exp2": 25000,
+    "div": 25000,
+    "log": 0,
+    "sqrt": 0,
+    "eq6": 250000,
+    "rand_bits": 0,
+    "macs": 6656000000,
+    "matmul_out": 16076800
+   },
+   "inference_val+test": {
+    "cmp": 15414000,
+    "mul": 15360000,
+    "dots": 120000,
+    "trunc_const": 0,
+    "exp2": 0,
+    "div": 0,
+    "log": 0,
+    "sqrt": 0,
+    "eq6": 6000,
+    "rand_bits": 0,
+    "macs": 7004160000,
+    "matmul_out": 15360000
+   }
+  },
+  "total": {
+   "cmp": 34664000,
+   "mul": 47560000,
+   "dots": 220000,
+   "trunc_const": 46796800,
+   "exp2": 50000,
+   "div": 50000,
+   "log": 0,
+   "sqrt": 0,
+   "eq6": 506000,
+   "rand_bits": 0,
+   "macs": 23695360000,
+   "matmul_out": 57907200
+  },
+  "relative_to_baseline": {
+   "cmp": 0.5371432113304615,
+   "mul": 0.4411873840445269,
+   "dots": 0.6666666666666666,
+   "trunc_const": 1.0,
+   "exp2": 0.5,
+   "div": 0.15625,
+   "log": 0.0,
+   "sqrt": 0.0,
+   "eq6": 0.5029821073558648,
+   "rand_bits": 0.0,
+   "macs": 1.0,
+   "matmul_out": 1.0
+  }
+ },
+ "one_hidden_layer_only(L1 training; inference still 2-layer shown as is)": {
+  "phases": {
+   "layer1_training": {
+    "cmp": 7225000,
+    "mul": 14750000,
+    "dots": 50000,
+    "trunc_const": 40192000,
+    "exp2": 50000,
+    "div": 50000,
+    "log": 50000,
+    "sqrt": 0,
+    "eq6": 500000,
+    "rand_bits": 2000000,
+    "macs": 10035200000,
+    "matmul_out": 26470400
+   },
+   "inference_val+test": {
+    "cmp": 30834000,
+    "mul": 46200000,
+    "dots": 180000,
+    "trunc_const": 0,
+    "exp2": 0,
+    "div": 120000,
+    "log": 0,
+    "sqrt": 60000,
+    "eq6": 6000,
+    "rand_bits": 0,
+    "macs": 7004160000,
+    "matmul_out": 15360000
+   }
+  },
+  "total": {
+   "cmp": 38059000,
+   "mul": 60950000,
+   "dots": 230000,
+   "trunc_const": 40192000,
+   "exp2": 50000,
+   "div": 170000,
+   "log": 50000,
+   "sqrt": 60000,
+   "eq6": 506000,
+   "rand_bits": 2000000,
+   "macs": 17039360000,
+   "matmul_out": 41830400
+  },
+  "note": "illustrative only"
+ }
+}

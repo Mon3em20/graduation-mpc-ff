@@ -1,0 +1,237 @@
+{
+  "config_sha256": {
+    "configs/ff.yaml": "a671de2298484adcc384514dede45726f4f6ebb868a915c3f73082ce83a194c9",
+    "configs/ff_tiny.yaml": "6055549baf68ef7c28fdaca5afa1cca16d7d1ff748dc0e2a3c9b88ac8423c198",
+    "configs/mpc.yaml": "45a77d796923e4e5e65b1cc368d0569ffd4ce6eb76965df3bbe1cb7cef1435f9"
+  },
+  "date_utc": "2026-11-22T16:06:18.088841+00:00",
+  "experiment_id": "SECURE-FF-TINY-v1",
+  "git": {
+    "branch": "feature/secure-ff-tiny",
+    "dirty_files": [
+      "?? configs/ff_tiny.yaml",
+      "?? mpc/programs/ff/",
+      "?? scripts/ff_tiny_experiment.py",
+      "?? scripts/prepare_ff_tiny.py",
+      "?? scripts/reference/ff_tiny_reference.py",
+      "?? scripts/run_ff_tiny.sh",
+      "?? scripts/verify/verify_ff_tiny.py",
+      "?? tests/test_ff_tiny_program.py",
+      "?? tests/test_ff_tiny_reference.py",
+      "?? tests/test_ff_tiny_verification.py"
+    ],
+    "head": "ef00de17b88a98f5babeb1d8778c240565f1cdf5"
+  },
+  "inputs": {
+    "components": {
+      "experiment_id": "SECURE-FF-TINY-v1",
+      "fixture_sha256": "dd64a4b7dff4a9fa0aae07271824017494e032a62a7605d4cbacf256376b8246",
+      "mode": "components",
+      "ownership": {
+        "0": "relu vector",
+        "1": "softplus grid",
+        "2": "norm rows"
+      },
+      "sha256": {
+        "Input-P0-0": "cc7c5fabefb1210528fc1e3e011452ddcf0a3b44435bf59564ea280e433def2d",
+        "Input-P1-0": "a799d3cfd9cba6ea0b631f288d7151fc8f369972f6c71dd3514e703e27ac7d07",
+        "Input-P2-0": "dba7352e622ccfaf4c1d4548c52323658d56592c41c98e68cf2f7d1dc076f7a4"
+      },
+      "token_counts": [
+        8,
+        17,
+        18
+      ]
+    },
+    "train": {
+      "experiment_id": "SECURE-FF-TINY-v1",
+      "fixture_sha256": "dd64a4b7dff4a9fa0aae07271824017494e032a62a7605d4cbacf256376b8246",
+      "mode": "train",
+      "ownership": {
+        "0": "model parameters",
+        "1": "positive batch",
+        "2": "negative batch"
+      },
+      "sha256": {
+        "Input-P0-0": "e955b424e91ecf229136638fc7f55deb4279d9686d7b1fdb86310d02688e7f5b",
+        "Input-P1-0": "2935ebda79be9e3075dff57a3020286e1f49795729f16db87ca55cd0525044bf",
+        "Input-P2-0": "3135b65944a566ce762041b18232b12591ce866cfaf713c7d03578deb9168521"
+      },
+      "token_counts": [
+        17,
+        4,
+        4
+      ]
+    }
+  },
+  "player_data_unmodified": {
+    "after": {
+      "Input-P0-0": "d1d058c3d59476d09f607db5dade309e8048d3d87c0a0e89c363a13accf698a8",
+      "Input-P1-0": "5cf5580c9cedbee3e4b11da7d11a3fffe1066e9085fdc938878b3f0e751b19c1",
+      "Input-P2-0": "88453d10f03dc67c845778bddc278f892cfa50aab453d09f00a7cb384d2351cd"
+    },
+    "before": {
+      "Input-P0-0": "d1d058c3d59476d09f607db5dade309e8048d3d87c0a0e89c363a13accf698a8",
+      "Input-P1-0": "5cf5580c9cedbee3e4b11da7d11a3fffe1066e9085fdc938878b3f0e751b19c1",
+      "Input-P2-0": "88453d10f03dc67c845778bddc278f892cfa50aab453d09f00a7cb384d2351cd"
+    },
+    "identical": true
+  },
+  "protocol": {
+    "compile_flags": "-M -E ring",
+    "fixed_point": "sfix(16,31)",
+    "name": "Rep3 Ring",
+    "parties": 3,
+    "ring_bits": 64,
+    "security": "semi-honest"
+  },
+  "run_id": "official_20261122_a",
+  "runs": {
+    "components": {
+      "command": "command: env -u DEBUG python3 Scripts/compile-run.py -M -E ring ff_tiny components -- -IF /home/abdelmonem/graduation-mpc-ff/results/mpc/ff/tiny/SECURE-FF-TINY-v1/official_20261122_a/inputs/components/Input",
+      "command_file": "results/mpc/ff/tiny/SECURE-FF-TINY-v1/official_20261122_a/runs/components/command.txt",
+      "dir": "results/mpc/ff/tiny/SECURE-FF-TINY-v1/official_20261122_a/runs/components",
+      "exit_status": 0,
+      "input_hashes_match_metadata": true,
+      "input_token_counts": [
+        8,
+        17,
+        18
+      ],
+      "party_logs": [
+        "results/mpc/ff/tiny/SECURE-FF-TINY-v1/official_20261122_a/runs/components/party0.log",
+        "results/mpc/ff/tiny/SECURE-FF-TINY-v1/official_20261122_a/runs/components/party1.log",
+        "results/mpc/ff/tiny/SECURE-FF-TINY-v1/official_20261122_a/runs/components/party2.log"
+      ],
+      "source_input_same_experiment": true,
+      "stats": {
+        "bytecode_hash": "331f95cfa84cef6e4204a54d36bb9ce59ef3c86946f63fd76b9a0cc116e31e49",
+        "compiler_expected_communication": "Expected communication is 0.153329 MB online and 0 MB offline.",
+        "compiler_vm_rounds": 390,
+        "global_data_sent_mb": 0.159467,
+        "party0_data_sent_mb": 0.050361,
+        "party0_rounds": 619,
+        "time_seconds": 0.0511851
+      },
+      "stderr_log": "results/mpc/ff/tiny/SECURE-FF-TINY-v1/official_20261122_a/runs/components/run_stderr.log",
+      "stdout_log": "results/mpc/ff/tiny/SECURE-FF-TINY-v1/official_20261122_a/runs/components/run_stdout.log"
+    },
+    "train_diag": {
+      "command": "command: env -u DEBUG python3 Scripts/compile-run.py -M -E ring ff_tiny train diag -- -IF /home/abdelmonem/graduation-mpc-ff/results/mpc/ff/tiny/SECURE-FF-TINY-v1/official_20261122_a/inputs/train/Input",
+      "command_file": "results/mpc/ff/tiny/SECURE-FF-TINY-v1/official_20261122_a/runs/train_diag/command.txt",
+      "dir": "results/mpc/ff/tiny/SECURE-FF-TINY-v1/official_20261122_a/runs/train_diag",
+      "exit_status": 0,
+      "input_hashes_match_metadata": true,
+      "input_token_counts": [
+        17,
+        4,
+        4
+      ],
+      "party_logs": [
+        "results/mpc/ff/tiny/SECURE-FF-TINY-v1/official_20261122_a/runs/train_diag/party0.log",
+        "results/mpc/ff/tiny/SECURE-FF-TINY-v1/official_20261122_a/runs/train_diag/party1.log",
+        "results/mpc/ff/tiny/SECURE-FF-TINY-v1/official_20261122_a/runs/train_diag/party2.log"
+      ],
+      "source_input_same_experiment": true,
+      "stats": {
+        "bytecode_hash": "a88bcc8d904a3b29a07793559e22a7737bbb783b694bd3f6eac73d78910f7522",
+        "compiler_expected_communication": "Expected communication is 0.239004 MB online and 0 MB offline.",
+        "compiler_vm_rounds": 1725,
+        "global_data_sent_mb": 0.240253,
+        "party0_data_sent_mb": 0.075807,
+        "party0_rounds": 2650,
+        "time_seconds": 0.241883
+      },
+      "stderr_log": "results/mpc/ff/tiny/SECURE-FF-TINY-v1/official_20261122_a/runs/train_diag/run_stderr.log",
+      "stdout_log": "results/mpc/ff/tiny/SECURE-FF-TINY-v1/official_20261122_a/runs/train_diag/run_stdout.log"
+    },
+    "train_prod": {
+      "command": "command: env -u DEBUG python3 Scripts/compile-run.py -M -E ring ff_tiny train prod -- -IF /home/abdelmonem/graduation-mpc-ff/results/mpc/ff/tiny/SECURE-FF-TINY-v1/official_20261122_a/inputs/train/Input",
+      "command_file": "results/mpc/ff/tiny/SECURE-FF-TINY-v1/official_20261122_a/runs/train_prod/command.txt",
+      "dir": "results/mpc/ff/tiny/SECURE-FF-TINY-v1/official_20261122_a/runs/train_prod",
+      "exit_status": 0,
+      "input_hashes_match_metadata": true,
+      "input_token_counts": [
+        17,
+        4,
+        4
+      ],
+      "party_logs": [
+        "results/mpc/ff/tiny/SECURE-FF-TINY-v1/official_20261122_a/runs/train_prod/party0.log",
+        "results/mpc/ff/tiny/SECURE-FF-TINY-v1/official_20261122_a/runs/train_prod/party1.log",
+        "results/mpc/ff/tiny/SECURE-FF-TINY-v1/official_20261122_a/runs/train_prod/party2.log"
+      ],
+      "source_input_same_experiment": true,
+      "stats": {
+        "bytecode_hash": "0d9818165cd39d41733080a8b582f979db871b217a411396d38cfd718e034846",
+        "compiler_expected_communication": "Expected communication is 0.229044 MB online and 0 MB offline.",
+        "compiler_vm_rounds": 1713,
+        "global_data_sent_mb": 0.230293,
+        "party0_data_sent_mb": 0.072487,
+        "party0_rounds": 2638,
+        "time_seconds": 0.233793
+      },
+      "stderr_log": "results/mpc/ff/tiny/SECURE-FF-TINY-v1/official_20261122_a/runs/train_prod/run_stderr.log",
+      "stdout_log": "results/mpc/ff/tiny/SECURE-FF-TINY-v1/official_20261122_a/runs/train_prod/run_stdout.log"
+    }
+  },
+  "scope_note": "synthetic tiny correctness fixture; negatives supplied by party 2; NOT Stage C completion",
+  "software": {
+    "cpus": 8,
+    "machine": "x86_64",
+    "mp_spdz_commit": "113c4e47dd94bca9ecab029d2f0abe649bea5c52",
+    "mp_spdz_tag": "v0.4.4",
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "python": "3.14.4",
+    "replicated_ring_party_sha256": "74bd334759b89aa1a9e69b31d6572b9f11bf755835c0f49674289fd8057588b4"
+  },
+  "source_sha256": {
+    "mpc/programs/ff/ff_tiny.mpc": "1e5fde6e0f9ee34e19abd1319b113676b7fdbf310868c6c31db37bc9c566c409",
+    "scripts/ff_tiny_experiment.py": "55ba6542e44f590dab18857bab48fab5170f0a1ff5c581930090c1f6a249e902",
+    "scripts/prepare_ff_tiny.py": "2893eeb0937d4f87226b9bb46b24fcb1f53867a512a0d296feb44cd926175664",
+    "scripts/reference/ff_tiny_reference.py": "ea8819df1faeaf1475dbd82736bbc0ed86da7c595fbde7bf6bb251854dc01f1a",
+    "scripts/run_ff_tiny.sh": "088745902b5fd2de319b952e9662e7c16576ee5a0d443dd519d37e743e610352",
+    "scripts/verify/verify_ff_tiny.py": "9d5737ebbba608ce0163f88377fc6a31e28dfbbdabcf6f77897a02876bfde284",
+    "src/baselines/ff.py": "54dbd56dbc541adf7f1a413337720673f4b10baff40b9c90ae8a899d56021ea4",
+    "tests/test_ff_tiny_program.py": "50edc4813269ffd04cbef8a4ecd8f113d8829aa7cf85a56cc752552f1aa1081e",
+    "tests/test_ff_tiny_reference.py": "65fd099be4ca68f6557d132c31240daa3dc0dc7960f5a3a736583b34935c540c",
+    "tests/test_ff_tiny_verification.py": "e845a03bd36e550c80b5ad47dcd04e53f64766674a042be0d227e1452afc07e9"
+  },
+  "tests": {
+    "full_suite_torch_venv": {
+      "command": "/home/abdelmonem/venvs/mp-spdz-ml/bin/python -m unittest discover -s tests",
+      "exit_status": 0,
+      "log": "results/mpc/ff/tiny/SECURE-FF-TINY-v1/official_20261122_a/tests/full_suite_torch_venv.log",
+      "summary": [
+        "Ran 108 tests in 14.586s",
+        "OK (skipped=1)"
+      ]
+    },
+    "tiny_system_python": {
+      "command": "/usr/bin/python3 -m unittest tests.test_ff_tiny_reference tests.test_ff_tiny_program tests.test_ff_tiny_verification",
+      "exit_status": 0,
+      "log": "results/mpc/ff/tiny/SECURE-FF-TINY-v1/official_20261122_a/tests/tiny_system_python.log",
+      "summary": [
+        "Ran 40 tests in 7.190s",
+        "OK (skipped=1)"
+      ]
+    },
+    "tiny_torch_venv": {
+      "command": "/home/abdelmonem/venvs/mp-spdz-ml/bin/python -m unittest tests.test_ff_tiny_reference tests.test_ff_tiny_program tests.test_ff_tiny_verification",
+      "exit_status": 0,
+      "log": "results/mpc/ff/tiny/SECURE-FF-TINY-v1/official_20261122_a/tests/tiny_torch_venv.log",
+      "summary": [
+        "Ran 40 tests in 8.442s",
+        "OK (skipped=1)"
+      ]
+    }
+  },
+  "verification": {
+    "command": "/usr/bin/python3 scripts/verify/verify_ff_tiny.py --train-log /home/abdelmonem/graduation-mpc-ff/results/mpc/ff/tiny/SECURE-FF-TINY-v1/official_20261122_a/runs/train_diag/run_stdout.log --components-log /home/abdelmonem/graduation-mpc-ff/results/mpc/ff/tiny/SECURE-FF-TINY-v1/official_20261122_a/runs/components/run_stdout.log --prod-log /home/abdelmonem/graduation-mpc-ff/results/mpc/ff/tiny/SECURE-FF-TINY-v1/official_20261122_a/runs/train_prod/run_stdout.log --json-out /home/abdelmonem/graduation-mpc-ff/results/mpc/ff/tiny/SECURE-FF-TINY-v1/official_20261122_a/verification/verification.json",
+    "exit_status": 0,
+    "failed": [],
+    "report": "results/mpc/ff/tiny/SECURE-FF-TINY-v1/official_20261122_a/verification/verification.json",
+    "table": "results/mpc/ff/tiny/SECURE-FF-TINY-v1/official_20261122_a/verification/verification.txt",
+    "tests": 69
+  }
+}

@@ -1,0 +1,8 @@
+Trying to run 64-bit computation
+AGG.violations=0
+AGG.in_range=9000
+AGG.failures=0
+The following benchmarks are including preprocessing (offline phase).
+Time = 0.113757 seconds 
+Data sent = 14.9241 MB in ~198 rounds (party 0 only; use '-v' for more details)
+Global data sent = 44.6283 MB (all parties)

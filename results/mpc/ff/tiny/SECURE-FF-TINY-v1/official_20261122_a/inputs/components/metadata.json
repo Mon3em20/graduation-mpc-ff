@@ -1,0 +1,20 @@
+{
+  "experiment_id": "SECURE-FF-TINY-v1",
+  "fixture_sha256": "dd64a4b7dff4a9fa0aae07271824017494e032a62a7605d4cbacf256376b8246",
+  "mode": "components",
+  "ownership": {
+    "0": "relu vector",
+    "1": "softplus grid",
+    "2": "norm rows"
+  },
+  "sha256": {
+    "Input-P0-0": "cc7c5fabefb1210528fc1e3e011452ddcf0a3b44435bf59564ea280e433def2d",
+    "Input-P1-0": "a799d3cfd9cba6ea0b631f288d7151fc8f369972f6c71dd3514e703e27ac7d07",
+    "Input-P2-0": "dba7352e622ccfaf4c1d4548c52323658d56592c41c98e68cf2f7d1dc076f7a4"
+  },
+  "token_counts": [
+    8,
+    17,
+    18
+  ]
+}

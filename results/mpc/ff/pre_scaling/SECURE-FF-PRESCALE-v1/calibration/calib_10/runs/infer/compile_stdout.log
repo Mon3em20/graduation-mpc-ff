@@ -1,0 +1,41 @@
+Default bit length for compilation: 63
+Default security parameter for compilation: 40
+Compiling file Programs/Source/ff_prescale.mpc
+Writing to Programs/Bytecode/ff_prescale-infer-diag-8-TruncPr(10240)_47_16-1.bc
+Writing to Programs/Bytecode/ff_prescale-infer-diag-8-LTZ(10240)_32-3.bc
+Writing to Programs/Bytecode/ff_prescale-infer-diag-8-TruncPr(1)_47_16-5.bc
+Writing to Programs/Bytecode/ff_prescale-infer-diag-8-LTZ(5120)_32-6.bc
+Writing to Programs/Bytecode/ff_prescale-infer-diag-8-LTZ(2560)_32-7.bc
+Writing to Programs/Bytecode/ff_prescale-infer-diag-8-LTZ(1280)_32-8.bc
+Writing to Programs/Bytecode/ff_prescale-infer-diag-8-LTZ(640)_32-9.bc
+Writing to Programs/Bytecode/ff_prescale-infer-diag-8-LTZ(320)_32-10.bc
+Writing to Programs/Bytecode/ff_prescale-infer-diag-8-LTZ(160)_32-11.bc
+Writing to Programs/Bytecode/ff_prescale-infer-diag-8-LTZ(80)_32-12.bc
+Writing to Programs/Bytecode/ff_prescale-infer-diag-8-FPDiv(80)_31_16-13.bc
+Writing to Programs/Bytecode/ff_prescale-infer-diag-8-sqrt(80)_31_16-15.bc
+Writing to Programs/Bytecode/ff_prescale-infer-diag-8-TruncPr(80)_47_16-17.bc
+Writing to Programs/Bytecode/ff_prescale-infer-diag-8-TruncPr(80)_32_1-18.bc
+Writing to Programs/Bytecode/ff_prescale-infer-diag-8-TruncPr(128)_47_16-20.bc
+Writing to Programs/Bytecode/ff_prescale-infer-diag-8-LTZ(8)_32-21.bc
+Writing to Programs/Schedules/ff_prescale-infer-diag-8.sch
+Writing to Programs/Bytecode/ff_prescale-infer-diag-8-0.bc
+Hash: 387e96e556248193708f123fc67c623d041fc6d8c31b63b9bfad4acd8b5f4e60
+Program requires at most:
+      116992 integer inputs from player 0
+        6272 integer inputs from player 1
+         inf integer triples
+           1 matrix multiplications (80x784 * 784x128)
+         inf integer dot products
+         inf integer probabilistic truncations
+         inf integer 3-way splits
+         inf integer 3-way split rounds
+         inf bit triples
+         inf integer bit2As
+         inf integer bit2A rounds
+         inf integer simple multiplications
+         inf matrix multiplications (1x128 * 128x1)
+         inf integer cut randoms
+         inf bit opens
+         inf matrix multiplications (80x128 * 128x128)
+         inf integer opens
+         inf virtual machine rounds

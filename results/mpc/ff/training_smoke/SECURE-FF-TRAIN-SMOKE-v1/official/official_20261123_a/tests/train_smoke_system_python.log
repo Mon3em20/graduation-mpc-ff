@@ -1,0 +1,10 @@
+$ /usr/bin/python3 -m unittest tests.test_ff_train_smoke_reference tests.test_ff_train_smoke_program tests.test_ff_train_smoke_verification
+
+--- stderr ---
+.....s......sssssss..............sssssssssssss
+----------------------------------------------------------------------
+Ran 46 tests in 19.793s
+
+OK (skipped=21)
+
+exit_status: 0

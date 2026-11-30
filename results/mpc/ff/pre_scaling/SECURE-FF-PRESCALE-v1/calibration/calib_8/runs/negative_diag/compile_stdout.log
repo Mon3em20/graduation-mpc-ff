@@ -1,0 +1,25 @@
+Default bit length for compilation: 63
+Default security parameter for compilation: 40
+Compiling file Programs/Source/ff_prescale.mpc
+Compiled 100000 lines at Sun Nov 22 18:14:47 2026
+Merging 27012 asm_open in round 22/22
+Writing to Programs/Bytecode/ff_prescale-negative-diag-9000-LTZ(270000)_7-1.bc
+Writing to Programs/Bytecode/ff_prescale-negative-diag-9000-LTZ(9000)_7-3.bc
+Writing to Programs/Bytecode/ff_prescale-negative-diag-9000-LTZ(18000)_7-4.bc
+Writing to Programs/Bytecode/ff_prescale-negative-diag-9000-EQZ(90000)_6-5.bc
+Writing to Programs/Schedules/ff_prescale-negative-diag-9000.sch
+Writing to Programs/Bytecode/ff_prescale-negative-diag-9000-0.bc
+Hash: 4bee2d4e0b4a4865adbb4d28c6771a2ff069804a7d477b787dca1fc6fcdbf10b
+Program requires at most:
+      720000 integer bits
+      639000 integer triples
+      639000 integer simple multiplications
+      387000 integer 3-way splits
+           4 integer 3-way split rounds
+     6851456 bit triples
+      387000 integer bit2As
+           4 integer bit2A rounds
+       27012 integer opens
+        9000 integer inputs from player 0
+          50 virtual machine rounds
+Expected communication is 45.1936 MB online and 0 MB offline.

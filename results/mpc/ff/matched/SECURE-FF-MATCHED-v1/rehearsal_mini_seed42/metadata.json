@@ -1,0 +1,208 @@
+{
+  "architecture": "784-128-128",
+  "batch_sizes_per_epoch": [
+    8,
+    8,
+    4
+  ],
+  "batches_per_epoch": 3,
+  "created": "2026-11-22T20:46:46+01:00",
+  "data_order": "One DataLoader(index dataset, batch_size, shuffle=True, generator=torch.Generator().manual_seed(seed), num_workers=0) iterated 4 times (layer 1 epochs 1..2, then layer 2 epochs); the generator state is NOT restarted at the layer boundary. Positions are mapped to MNIST indices through the training subset; verified equal to the baseline loader DataLoader(Subset(...)).",
+  "dataset": "MNIST (torchvision, local copy ~/datasets, download=False)",
+  "epoch_order_hash_rule": "sha256 over UTF-8 text: each MNIST index as a decimal integer followed by a newline, in training order for one layer-epoch",
+  "epochs_per_layer": 2,
+  "experiment_id": "SECURE-FF-MATCHED-v1",
+  "git": {
+    "branch": "feature/secure-ff-tiny",
+    "dirty_paths": [
+      "?? configs/ff_prescale.yaml",
+      "?? configs/ff_secure_matched.yaml",
+      "?? configs/ff_tiny.yaml",
+      "?? configs/ff_train_smoke.yaml",
+      "?? mpc/programs/ff/",
+      "?? results/mpc/ff/",
+      "?? scripts/build_ff_comparison_manifest.py",
+      "?? scripts/build_secure_ff_comparison_table.py",
+      "?? scripts/ff_matched_emulation_check.py",
+      "?? scripts/ff_matched_reference_check.py",
+      "?? scripts/ff_prescale_audit.py",
+      "?? scripts/ff_prescale_experiment.py",
+      "?? scripts/ff_prescale_negative_repeat.py",
+      "?? scripts/ff_tiny_experiment.py",
+      "?? scripts/ff_train_smoke_calibrate.py",
+      "?? scripts/ff_train_smoke_experiment.py",
+      "?? scripts/ff_train_smoke_fixtures.py",
+      "?? scripts/ff_train_smoke_noise_study.py",
+      "?? scripts/ff_train_smoke_sampler_repeat.py",
+      "?? scripts/prepare_ff_prescale.py",
+      "?? scripts/prepare_ff_tiny.py",
+      "?? scripts/prepare_ff_train_smoke.py",
+      "?? scripts/prepare_secure_ff_matched.py",
+      "?? scripts/reference/ff_matched_reference.py",
+      "?? scripts/reference/ff_prescale_reference.py",
+      "?? scripts/reference/ff_tiny_reference.py",
+      "?? scripts/reference/ff_train_smoke_reference.py",
+      "?? scripts/run_ff_prescale.sh",
+      "?? scripts/run_ff_tiny.sh",
+      "?? scripts/run_ff_train_smoke.sh",
+      "?? scripts/run_secure_ff_matched.sh",
+      "?? scripts/verify/verify_ff_prescale.py",
+      "?? scripts/verify/verify_ff_tiny.py",
+      "?? scripts/verify/verify_ff_train_smoke.py",
+      "?? scripts/verify/verify_secure_ff_matched.py",
+      "?? scripts/verify/verify_secure_ff_matched_inputs.py"
+    ],
+    "head": "ef00de17b88a98f5babeb1d8778c240565f1cdf5"
+  },
+  "hyperparameters": {
+    "batch_size": 8,
+    "checkpoint": "layer-2 epoch with strictly best validation correct count",
+    "inference": "ten-candidate all-layer goodness (Benchmark v1)",
+    "learning_rate": 0.01,
+    "negatives": "uniform incorrect label, generated inside MPC",
+    "normalization": "l2_normalize_rows_v1",
+    "optimizer": "per-layer SGD",
+    "threshold": 2.0
+  },
+  "initialization_seed": 42,
+  "input_token_counts": {
+    "Input-P0-0": 145252,
+    "Input-P1-0": 26690,
+    "Input-P2-0": 23550
+  },
+  "layer_epoch_order_mnist_index_sha256": [
+    "90cfb37c228e43ff3ae9cc426a22c4e2792eb7320688057159e29603ef17d898",
+    "f939e7551afa3fd9a54faa599b13284aeae445cb13cce7fe4ff2f0f459def84a",
+    "151508852fb10059da8e9b81c5354552b0b9624440ec5c738884f0186aa9b5a3",
+    "fb49aac4ba2fb2bd694c1ee6ea3c5deeddf0c3e36e729c779c39e14a08ddd4e2"
+  ],
+  "layer_epoch_order_position_sha256": [
+    "440fb9c9491a3a4f21b06570abba21b2fb4121859a8cf4ef981a7525ae820398",
+    "df1d97ac7169ffcd5bc0f0124623b1dccdcb22c890bc951004aadace6d6480a0",
+    "da4d88e02622ddb843d1dbb8d4ea8d036262b48b41dd42f9d8e0697374516adc",
+    "aa74e0e80245cd183054fec8a5b68e928997e3948cba3a327e30e7067c06b0ec"
+  ],
+  "owner_counts_per_phase": {
+    "test": [
+      4,
+      3,
+      3
+    ],
+    "train_L1E1": [
+      7,
+      7,
+      6
+    ],
+    "train_L1E2": [
+      7,
+      7,
+      6
+    ],
+    "train_L2E1": [
+      7,
+      7,
+      6
+    ],
+    "train_L2E2": [
+      7,
+      7,
+      6
+    ],
+    "validation": [
+      4,
+      3,
+      3
+    ]
+  },
+  "ownership": "owner = position mod 3 (training: position within the layer-epoch's DataLoader order; validation/test: sample position)",
+  "parameter_count": 116992,
+  "party0_parameters": {
+    "layout": "[input, output] row-major",
+    "order": [
+      "W1",
+      "b1",
+      "W2",
+      "b2"
+    ],
+    "per_tensor_sha256": {
+      "W1": "240e4279e4d90c99c0d14ae9582c9a09ac20e0178d19dd2438c24faf7f007202",
+      "W2": "4079905584af1bd8ef71034acca2b80d513b13e74fcb12a72062c9649a6ddcb0",
+      "b1": "3a40560f74dc8bac6571263d74a10e007a4eddf8b3438a01e9689e66554c6d1a",
+      "b2": "a9401448ba1a69f51d0957c49ad54d455b36b87a4ae1a5018002891e76bd6396"
+    },
+    "sha256_float64_le": "3eab0ea5551187ad06c8f13c7cbc5ef2702e9f29476312c924fbf1d4ce901d8d"
+  },
+  "profile": "mini",
+  "protocol": {
+    "fixed_point": "sfix(16,31), default probabilistic truncation, compile -M -E ring",
+    "framework": "MP-SPDZ v0.4.4 (113c4e47dd94bca9ecab029d2f0abe649bea5c52)",
+    "protocol": "Rep3 Ring, 3 parties, semi-honest honest majority, 64-bit ring"
+  },
+  "record_format": "784 pixel floats (str(float(float32))) then one integer label; one-hot and negatives are built inside MPC",
+  "sha256": {
+    "Input-P0-0": "5baadb2537c2ea619b8603556ba1d6dfb87f94048492bd62348ef16bc94bfc99",
+    "Input-P1-0": "7468c8fd4dda7ccce28726e58cbdb28be02548180ff692844abb9ee4de8beff4",
+    "Input-P2-0": "234dd22b66035a5373f70245825771d6f3985659ee0380b5997f1aa29b7f0450"
+  },
+  "source_sha256": {
+    "config": "3ee977da7205e1750f0dcee9928ee586b180470890fbcde440fa1850828f7b05",
+    "generator": "7f5ef1730f35da44922ff5427d13bdb700901c9006aa14062ac29cb13a3370f2",
+    "program": "d087d4ac79510f41daba559c847a518e9dec55530d2160c090e8b9a229e368b4",
+    "reference": "4e7c484fbf400c7f63fb72a4c69db4e7f5b00165560fd586d980d8b5c8c47d3c"
+  },
+  "split_policy": "src.baselines.bp.datasets_and_indices (identical to src.baselines.ff.get_data; asserted equal by scripts/build_ff_comparison_manifest.py)",
+  "split_seed": 42,
+  "test_indices": "seeded official-test permutation positions 1000:2000 (profile mini: first 10)",
+  "test_mnist_indices": [
+    4204,
+    7969,
+    3421,
+    9125,
+    1563,
+    3141,
+    8722,
+    1983,
+    3974,
+    6686
+  ],
+  "test_samples": 10,
+  "total_updates": 12,
+  "train_mnist_indices": [
+    37542,
+    43087,
+    2992,
+    25810,
+    39634,
+    6425,
+    55768,
+    11034,
+    44310,
+    44384,
+    23068,
+    47752,
+    37118,
+    26420,
+    46483,
+    45982,
+    57971,
+    42205,
+    1203,
+    10258
+  ],
+  "train_samples": 20,
+  "updates_per_layer": 6,
+  "utility_seed": 42,
+  "validation_mnist_indices": [
+    16706,
+    24771,
+    26296,
+    41244,
+    22231,
+    34787,
+    14214,
+    31044,
+    26735,
+    20727
+  ],
+  "validation_samples": 10
+}

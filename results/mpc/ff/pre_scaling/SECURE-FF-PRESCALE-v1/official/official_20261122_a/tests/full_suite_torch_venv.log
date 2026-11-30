@@ -1,0 +1,22 @@
+$ /home/abdelmonem/venvs/mp-spdz-ml/bin/python -m unittest discover -s tests
+z1: max_abs_error=0.00000000 PASS
+h1: max_abs_error=0.00000000 PASS
+y_hat: max_abs_error=0.00000000 PASS
+loss: max_abs_error=0.00000000 PASS
+d_w2: max_abs_error=0.00000000 PASS
+d_b2: max_abs_error=0.00000000 PASS
+d_w1: max_abs_error=0.00000000 PASS
+d_b1: max_abs_error=0.00000000 PASS
+new_w2: max_abs_error=0.00001500 PASS
+new_b2: max_abs_error=0.00000300 PASS
+new_w1: max_abs_error=0.00001220 PASS
+new_b1: max_abs_error=0.00000300 PASS
+
+--- stderr ---
+.....................................................................................................s...............................................................
+----------------------------------------------------------------------
+Ran 165 tests in 38.889s
+
+OK (skipped=1)
+
+exit_status: 0

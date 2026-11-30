@@ -1,0 +1,98 @@
+{
+ "S1_init_L12": {
+  "model": "model_init.json",
+  "batch_size": 128,
+  "program_args": [
+   "train",
+   "diag",
+   "L12",
+   "128",
+   "fixed"
+  ],
+  "stage": "init, layers 1 then 2"
+ },
+ "S2_late_L1": {
+  "model": "model_after_layer1.json",
+  "batch_size": 128,
+  "program_args": [
+   "train",
+   "diag",
+   "L1",
+   "128",
+   "fixed"
+  ],
+  "stage": "layer 1 after 5 epochs"
+ },
+ "S3_early_L2": {
+  "model": "model_after_layer1.json",
+  "batch_size": 128,
+  "program_args": [
+   "train",
+   "diag",
+   "L2",
+   "128",
+   "fixed"
+  ],
+  "stage": "layer 2 at initialisation"
+ },
+ "S4_late_L2": {
+  "model": "model_after_layer2.json",
+  "batch_size": 128,
+  "program_args": [
+   "train",
+   "diag",
+   "L2",
+   "128",
+   "fixed"
+  ],
+  "stage": "layer 2 after 5 epochs"
+ },
+ "S5_init_L12_secure": {
+  "model": "model_init.json",
+  "batch_size": 128,
+  "program_args": [
+   "train",
+   "diag",
+   "L12",
+   "128",
+   "secure"
+  ],
+  "stage": "init, secure random negatives (offsets opened in diag)"
+ },
+ "S6_init_L12_prod": {
+  "model": "model_init.json",
+  "batch_size": 128,
+  "program_args": [
+   "train",
+   "prod",
+   "L12",
+   "128",
+   "secure"
+  ],
+  "stage": "production-style openings"
+ },
+ "S8_init_L12_prod_fixed": {
+  "model": "model_init.json",
+  "batch_size": 128,
+  "program_args": [
+   "train",
+   "prod",
+   "L12",
+   "128",
+   "fixed"
+  ],
+  "stage": "production-style openings, supplied offsets (exactly comparable)"
+ },
+ "S7_late_L2_prod": {
+  "model": "model_after_layer2.json",
+  "batch_size": 128,
+  "program_args": [
+   "train",
+   "prod",
+   "L2",
+   "128",
+   "secure"
+  ],
+  "stage": "production-style openings"
+ }
+}

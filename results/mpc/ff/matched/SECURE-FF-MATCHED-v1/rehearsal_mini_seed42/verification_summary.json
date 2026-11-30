@@ -1,0 +1,49 @@
+{
+  "all_pass": true,
+  "bundle": "results/mpc/ff/matched/SECURE-FF-MATCHED-v1/rehearsal_mini_seed42",
+  "checks": {
+    "all_tokens_consumed_exactly": true,
+    "epoch_order_hashes_match_metadata": true,
+    "info_bp_ff_hidden_init_identical": true,
+    "initial_parameters_transposed_layout": true,
+    "input_sha256_match_metadata": true,
+    "metadata_indices_match_split": true,
+    "no_negative_or_onehot_plaintext_files": true,
+    "ownership_plan_rows_and_owners": true,
+    "parameter_tokens_equal_116992": true,
+    "split_ff_equals_bp": true,
+    "test_order_content_ownership": true,
+    "token_counts": {
+      "actual": [
+        145252,
+        26690,
+        23550
+      ],
+      "expected": [
+        145252,
+        26690,
+        23550
+      ],
+      "metadata": [
+        145252,
+        26690,
+        23550
+      ],
+      "pass": true
+    },
+    "train_batch_sizes_and_epoch_length": true,
+    "train_ten_layer_epochs_content_and_ownership": true,
+    "validation_order_content_ownership": true
+  },
+  "experiment_id": "SECURE-FF-MATCHED-v1",
+  "info_checks": [
+    "info_bp_ff_hidden_init_identical"
+  ],
+  "profile": "mini",
+  "records_per_party": [
+    36,
+    34,
+    30
+  ],
+  "seed": 42
+}

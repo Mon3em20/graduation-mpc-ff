@@ -1,0 +1,18 @@
+{
+  "experiment_id": "SECURE-FF-PRESCALE-v1",
+  "mode": "math",
+  "program_args": [
+    "math",
+    "diag"
+  ],
+  "sha256": {
+    "Input-P0-0": "c6a3d2e65234f5fc226dac77e1ae41a6c9d2fded4d000ed603be67c01c72010a",
+    "Input-P1-0": "285add414fa6d81fb39eabd465d1686dd8f90816bd51460c90c31ab09f9a2c96",
+    "Input-P2-0": "88a6f4f7c9684b58c6d3e6d4964bf69dd93bbe03ebd7920c2d08aad3aa34096e"
+  },
+  "token_counts": [
+    75,
+    28,
+    80
+  ]
+}

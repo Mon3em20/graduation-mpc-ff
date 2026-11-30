@@ -1,0 +1,56 @@
+[
+ [
+  "SGD 0.01 (baseline)",
+  5,
+  60,
+  "8 ep / 1.99 GB",
+  "19 ep / 4.72 GB",
+  "34 ep / 8.44 GB",
+  "not reached"
+ ],
+ [
+  "SGD 0.03",
+  5,
+  20,
+  "3 ep / 0.74 GB",
+  "8 ep / 1.99 GB",
+  "12 ep / 2.98 GB",
+  "not reached"
+ ],
+ [
+  "SGD 0.05",
+  5,
+  20,
+  "3 ep / 0.74 GB",
+  "5 ep / 1.24 GB",
+  "11 ep / 2.73 GB",
+  "not reached"
+ ],
+ [
+  "SymBa a=4 SGD0.01",
+  5,
+  20,
+  "2 ep / 0.50 GB",
+  "5 ep / 1.24 GB",
+  "9 ep / 2.23 GB",
+  "not reached"
+ ],
+ [
+  "SGD+mom 0.9 lr0.003",
+  5,
+  20,
+  "3 ep / 0.74 GB",
+  "7 ep / 1.74 GB",
+  "12 ep / 2.98 GB",
+  "not reached"
+ ],
+ [
+  "Adam 0.001",
+  5,
+  20,
+  "1 ep / 0.25 GB",
+  "2 ep / 0.50 GB",
+  "3 ep / 0.74 GB",
+  "5 ep / 1.24 GB"
+ ]
+]

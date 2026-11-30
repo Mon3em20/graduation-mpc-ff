@@ -1,0 +1,19 @@
+{
+  "exit": 0,
+  "profile": "mini",
+  "source_sha256": "d087d4ac79510f41daba559c847a518e9dec55530d2160c090e8b9a229e368b4",
+  "lines": [
+    "FFM.config profile=mini train=20 validation=10 test=10 batch=8 final_batch=4 epochs=2 chunk=5",
+    "FFM.config loss_units_per_sample=1/4",
+    "FFM.train layer=1 epoch=1 weighted_loss=9.725098",
+    "FFM.train layer=1 epoch=2 weighted_loss=7.646866",
+    "FFM.train layer=2 epoch=1 weighted_loss=10.32875",
+    "FFM.val epoch=1 correct=1 total=10",
+    "FFM.train layer=2 epoch=2 weighted_loss=10.24312",
+    "FFM.val epoch=2 correct=1 total=10",
+    "FFM.best epoch=1 val_correct=1",
+    "FFM.test correct=0 total=10",
+    "FFM.failures count=0",
+    "FFM.done"
+  ]
+}

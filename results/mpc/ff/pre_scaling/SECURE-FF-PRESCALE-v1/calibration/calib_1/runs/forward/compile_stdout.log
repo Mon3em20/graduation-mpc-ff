@@ -1,0 +1,41 @@
+Default bit length for compilation: 63
+Default security parameter for compilation: 40
+Compiling file Programs/Source/ff_prescale.mpc
+Writing to Programs/Bytecode/ff_prescale-forward-diag-TruncPr(512)_47_16-1.bc
+Writing to Programs/Bytecode/ff_prescale-forward-diag-LTZ(512)_32-3.bc
+Writing to Programs/Bytecode/ff_prescale-forward-diag-TruncPr(1)_47_16-5.bc
+Writing to Programs/Bytecode/ff_prescale-forward-diag-LTZ(256)_32-6.bc
+Writing to Programs/Bytecode/ff_prescale-forward-diag-LTZ(128)_32-7.bc
+Writing to Programs/Bytecode/ff_prescale-forward-diag-LTZ(64)_32-8.bc
+Writing to Programs/Bytecode/ff_prescale-forward-diag-LTZ(32)_32-9.bc
+Writing to Programs/Bytecode/ff_prescale-forward-diag-LTZ(16)_32-10.bc
+Writing to Programs/Bytecode/ff_prescale-forward-diag-LTZ(8)_32-11.bc
+Writing to Programs/Bytecode/ff_prescale-forward-diag-LTZ(4)_32-12.bc
+Writing to Programs/Bytecode/ff_prescale-forward-diag-FPDiv(4)_31_16-13.bc
+Writing to Programs/Bytecode/ff_prescale-forward-diag-sqrt(4)_31_16-15.bc
+Writing to Programs/Bytecode/ff_prescale-forward-diag-TruncPr(4)_47_16-17.bc
+Writing to Programs/Bytecode/ff_prescale-forward-diag-TruncPr(4)_32_1-18.bc
+Writing to Programs/Bytecode/ff_prescale-forward-diag-TruncPr(128)_47_16-20.bc
+Writing to Programs/Schedules/ff_prescale-forward-diag.sch
+Writing to Programs/Bytecode/ff_prescale-forward-diag-0.bc
+Hash: 94d8c5c61798f3a81fcac42ffc2832105da826a37b88c0e5d30856fad8e1cb19
+Program requires at most:
+      116992 integer inputs from player 0
+        3136 integer inputs from player 1
+      475704 integer triples
+           1 matrix multiplications (4x784 * 784x128)
+        1044 integer dot products
+        3484 integer probabilistic truncations
+        3168 integer 3-way splits
+          42 integer 3-way split rounds
+      368632 bit triples
+        3432 integer bit2As
+         108 integer bit2A rounds
+        6200 integer simple multiplications
+          20 matrix multiplications (1x128 * 128x1)
+          24 integer cut randoms
+        1488 bit opens
+           1 matrix multiplications (4x128 * 128x128)
+         540 integer opens
+         783 virtual machine rounds
+Expected communication is 1.4844 MB online and 0 MB offline.

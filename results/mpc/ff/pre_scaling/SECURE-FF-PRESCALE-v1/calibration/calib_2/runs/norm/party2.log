@@ -1,0 +1,7 @@
+Trying to run 64-bit computation
+The following benchmarks are including preprocessing (offline phase).
+Time = 0.555067 seconds 
+Data sent = 0.409112 MB in ~5085 rounds (party 2 only; use '-v' for more details)
+Global data sent = 1.26062 MB (all parties)
+The computation domain is too small for low-round truncation; it would need to have at least 103 bits.
+Outputs of 'NaN' might be related to exceeding the sfix range. 1.52588e-05 is the smallest non-zero number in a used fixed-point representation. See https://mp-spdz.readthedocs.io/en/latest/Compiler.html#Compiler.types.sfix for details

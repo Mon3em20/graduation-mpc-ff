@@ -1,0 +1,42 @@
+Default bit length for compilation: 63
+Default security parameter for compilation: 40
+Compiling file Programs/Source/ff_prescale.mpc
+Writing to Programs/Bytecode/ff_prescale-norm-diag-TruncPr(1)_47_16-1.bc
+Writing to Programs/Bytecode/ff_prescale-norm-diag-LTZ(1)_32-3.bc
+Compiled 100000 lines at Sun Nov 22 18:12:33 2026
+Writing to Programs/Bytecode/ff_prescale-norm-diag-sqrt(1)_31_16-5.bc
+Writing to Programs/Bytecode/ff_prescale-norm-diag-FPDiv(1)_31_16-7.bc
+Writing to Programs/Bytecode/ff_prescale-norm-diag-TruncPr(1)_32_1-9.bc
+Writing to Programs/Bytecode/ff_prescale-norm-diag-TruncPr(128)_47_16-11.bc
+Writing to Programs/Bytecode/ff_prescale-norm-diag-LTZ(2432)_32-12.bc
+Writing to Programs/Bytecode/ff_prescale-norm-diag-LTZ(1216)_32-13.bc
+Writing to Programs/Bytecode/ff_prescale-norm-diag-LTZ(608)_32-14.bc
+Writing to Programs/Bytecode/ff_prescale-norm-diag-LTZ(304)_32-15.bc
+Writing to Programs/Bytecode/ff_prescale-norm-diag-LTZ(152)_32-16.bc
+Writing to Programs/Bytecode/ff_prescale-norm-diag-LTZ(76)_32-17.bc
+Writing to Programs/Bytecode/ff_prescale-norm-diag-LTZ(38)_32-18.bc
+Writing to Programs/Bytecode/ff_prescale-norm-diag-LTZ(19)_32-19.bc
+Writing to Programs/Bytecode/ff_prescale-norm-diag-FPDiv(19)_31_16-20.bc
+Writing to Programs/Bytecode/ff_prescale-norm-diag-TruncPr(2432)_47_16-21.bc
+Writing to Programs/Bytecode/ff_prescale-norm-diag-sqrt(19)_31_16-22.bc
+Writing to Programs/Bytecode/ff_prescale-norm-diag-TruncPr(19)_47_16-23.bc
+Writing to Programs/Bytecode/ff_prescale-norm-diag-TruncPr(19)_32_1-24.bc
+Writing to Programs/Schedules/ff_prescale-norm-diag.sch
+Writing to Programs/Bytecode/ff_prescale-norm-diag-0.bc
+Hash: d66e60ea5988df6f7dd3edd450b929e6e4ba9459348f4d207f8ffa972feb0325
+Program requires at most:
+        2432 integer inputs from player 2
+         inf integer triples
+         inf matrix multiplications (1x128 * 128x1)
+         inf integer dot products
+         inf integer probabilistic truncations
+         inf integer 3-way splits
+         inf integer 3-way split rounds
+         inf bit triples
+         inf integer bit2As
+         inf integer bit2A rounds
+         inf integer simple multiplications
+         inf integer cut randoms
+         inf bit opens
+         inf integer opens
+         inf virtual machine rounds

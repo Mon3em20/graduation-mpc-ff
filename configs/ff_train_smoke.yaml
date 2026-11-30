@@ -1,0 +1,40 @@
+# SECURE-FF-TRAIN-SMOKE-v1: pre-full-training gate (one-batch layer-wise Secure FF updates).
+experiment_id: SECURE-FF-TRAIN-SMOKE-v1
+stage: C-pre-full-training-gate        # does NOT complete Stage C
+mpc:                                   # unchanged from configs/mpc.yaml
+  framework: MP-SPDZ
+  version: v0.4.4
+  commit: 113c4e47dd94bca9ecab029d2f0abe649bea5c52
+  protocol: Rep3 Ring (replicated-ring-party.x)
+  parties: 3
+  security_model: semi-honest
+  majority_assumption: honest majority
+  ring_bits: 64
+  fixed_point: sfix(16,31)
+  compile_flags: "-M -E ring"
+  truncation: "runtime default (probabilistic); unchanged"
+program: mpc/programs/ff/ff_train_smoke.mpc
+architecture: "784-128-128"
+training_step:
+  batch_size: 128                      # per branch (128 positive + 128 negative rows)
+  learning_rate: 0.01                  # configs/ff.yaml
+  threshold: 2.0
+  sgd_scaling: "W -= (dW' * a) * 2^-13, a = 0.64 (= lr/B * 2^13), dW' = X^T dZ' without the 1/B"
+  negatives: "secure: y- = (y+r) mod 10, r secret uniform 1..9; secret one-hot embedded in the first 10 features"
+  normalisation: l2_normalize_rows_v1  # copied verbatim from ff_prescale.mpc
+sampler:
+  random_bits: "sint.get_random_bit (BIT; Rep3 Ring: XOR of bits from 2 parties' OS-seeded PRNGs)"
+  rejection: {bits: 8, tries: 10, accept_below: 252, failure_probability_per_label: 8.7e-19, fallback_offset: 1}
+  work: "fixed: all 10 tries always evaluated, secret selection, no secret-dependent control flow"
+scenarios:                             # see fixtures/scenarios.json
+  S1_init_L12: "init checkpoint, layer 1 then layer 2, supplied offsets, 10 repeats"
+  S2_late_L1: "layer 1 after 5 epochs, 10 repeats"
+  S3_early_L2: "layer 2 at initialisation, 10 repeats"
+  S4_late_L2: "layer 2 after 5 epochs, 10 repeats"
+  S5_init_L12_secure: "secure random negatives, offsets opened (diag), replayed by the reference"
+  S6_init_L12_prod: "production openings, secure negatives"
+  S7_late_L2_prod: "production openings, secure negatives"
+  S8_init_L12_prod_fixed: "production openings, supplied offsets (exactly comparable)"
+tolerances:
+  unit: ulp                            # 1 ulp = 2^-16
+  rule: "max(4, ceil(2 x worst error over 10 real full runs per class)); statistical tests chi-square / z at p = 0.001"

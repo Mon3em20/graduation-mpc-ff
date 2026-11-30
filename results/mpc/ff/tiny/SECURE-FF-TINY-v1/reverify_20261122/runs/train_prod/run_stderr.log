@@ -1,0 +1,4 @@
+Running program...
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 0 ff_tiny-train-prod -IF /home/abdelmonem/graduation-mpc-ff/results/mpc/ff/tiny/SECURE-FF-TINY-v1/reverify_20261122/inputs/train/Input -pn 16100 -h localhost
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 1 ff_tiny-train-prod -IF /home/abdelmonem/graduation-mpc-ff/results/mpc/ff/tiny/SECURE-FF-TINY-v1/reverify_20261122/inputs/train/Input -pn 16100 -h localhost
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 2 ff_tiny-train-prod -IF /home/abdelmonem/graduation-mpc-ff/results/mpc/ff/tiny/SECURE-FF-TINY-v1/reverify_20261122/inputs/train/Input -pn 16100 -h localhost

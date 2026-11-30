@@ -1,0 +1,1098 @@
+{
+  "date_utc": "2026-11-22T17:53:07.061274+00:00",
+  "experiment_id": "SECURE-FF-TRAIN-SMOKE-v1",
+  "fixtures_sha256": {
+    "batch.json": "08803822b102ad2d6e286f0a22ecc60673b57a99f3adf64e5aa74c042e2ac124",
+    "model_after_layer1.json": "bd253cc1f4f31e13141c68043d21601dd642264bbdb21ea46e4f8f3ea877ff18",
+    "model_after_layer2.json": "c5123bdde1cfca1d8f77f44516d482639e3445533adac5733d8a7c42638480a4",
+    "model_init.json": "789b51ee4be14132ddf2727948fc3f0428a4b90091009d5cf9f5390ef763e775",
+    "scenarios.json": "c339b5bb2779ce2fdcacc86c5b79fdf75f3a5b9b129bcd78ede3fc3f44d417fd"
+  },
+  "git": {
+    "branch": "feature/secure-ff-tiny",
+    "dirty_files": [
+      "M README.md",
+      " M docs/decisions.md",
+      "?? configs/ff_prescale.yaml",
+      "?? configs/ff_tiny.yaml",
+      "?? configs/ff_train_smoke.yaml",
+      "?? docs/reports/secure_ff_prescaling.md",
+      "?? docs/reports/secure_ff_tiny.md",
+      "?? docs/secure_ff_tiny_design.md",
+      "?? mpc/programs/ff/",
+      "?? results/mpc/ff/",
+      "?? scripts/ff_prescale_audit.py",
+      "?? scripts/ff_prescale_experiment.py",
+      "?? scripts/ff_prescale_negative_repeat.py",
+      "?? scripts/ff_tiny_experiment.py",
+      "?? scripts/ff_train_smoke_calibrate.py",
+      "?? scripts/ff_train_smoke_experiment.py",
+      "?? scripts/ff_train_smoke_fixtures.py",
+      "?? scripts/ff_train_smoke_noise_study.py",
+      "?? scripts/ff_train_smoke_sampler_repeat.py",
+      "?? scripts/prepare_ff_prescale.py",
+      "?? scripts/prepare_ff_tiny.py",
+      "?? scripts/prepare_ff_train_smoke.py",
+      "?? scripts/reference/ff_prescale_reference.py",
+      "?? scripts/reference/ff_tiny_reference.py",
+      "?? scripts/reference/ff_train_smoke_reference.py",
+      "?? scripts/run_ff_prescale.sh",
+      "?? scripts/run_ff_tiny.sh",
+      "?? scripts/run_ff_train_smoke.sh",
+      "?? scripts/verify/verify_ff_prescale.py",
+      "?? scripts/verify/verify_ff_tiny.py",
+      "?? scripts/verify/verify_ff_train_smoke.py",
+      "?? tests/test_ff_prescale_program.py",
+      "?? tests/test_ff_prescale_ranges.py",
+      "?? tests/test_ff_prescale_reference.py",
+      "?? tests/test_ff_prescale_verification.py",
+      "?? tests/test_ff_tiny_program.py",
+      "?? tests/test_ff_tiny_reference.py",
+      "?? tests/test_ff_tiny_verification.py",
+      "?? tests/test_ff_train_smoke_program.py",
+      "?? tests/test_ff_train_smoke_reference.py",
+      "?? tests/test_ff_train_smoke_verification.py"
+    ],
+    "head": "ef00de17b88a98f5babeb1d8778c240565f1cdf5"
+  },
+  "inputs": {
+    "S1_init_L12": {
+      "experiment_id": "SECURE-FF-TRAIN-SMOKE-v1",
+      "fixtures_sha256": {
+        "batch.json": "08803822b102ad2d6e286f0a22ecc60673b57a99f3adf64e5aa74c042e2ac124",
+        "model_after_layer1.json": "bd253cc1f4f31e13141c68043d21601dd642264bbdb21ea46e4f8f3ea877ff18",
+        "model_after_layer2.json": "c5123bdde1cfca1d8f77f44516d482639e3445533adac5733d8a7c42638480a4",
+        "model_init.json": "789b51ee4be14132ddf2727948fc3f0428a4b90091009d5cf9f5390ef763e775",
+        "scenarios.json": "c339b5bb2779ce2fdcacc86c5b79fdf75f3a5b9b129bcd78ede3fc3f44d417fd"
+      },
+      "mode": "train",
+      "program_args": [
+        "train",
+        "diag",
+        "L12",
+        "128",
+        "fixed"
+      ],
+      "scenario": "S1_init_L12",
+      "sha256": {
+        "Input-P0-0": "3a5adf5d6bbdc4c19ce1db43775753a5bd642d51e2ccaf3fa66d488b6d6eee8d",
+        "Input-P1-0": "d471f9da8c22c4435b6b60f87b94f7c78a99d09209ad8f5945764100669a3a58",
+        "Input-P2-0": "cfa41918a2157fd368a9a694639458ebb4649910c632cfac0673197023bb7afb"
+      },
+      "token_counts": [
+        116992,
+        100480,
+        128
+      ]
+    },
+    "S2_late_L1": {
+      "experiment_id": "SECURE-FF-TRAIN-SMOKE-v1",
+      "fixtures_sha256": {
+        "batch.json": "08803822b102ad2d6e286f0a22ecc60673b57a99f3adf64e5aa74c042e2ac124",
+        "model_after_layer1.json": "bd253cc1f4f31e13141c68043d21601dd642264bbdb21ea46e4f8f3ea877ff18",
+        "model_after_layer2.json": "c5123bdde1cfca1d8f77f44516d482639e3445533adac5733d8a7c42638480a4",
+        "model_init.json": "789b51ee4be14132ddf2727948fc3f0428a4b90091009d5cf9f5390ef763e775",
+        "scenarios.json": "c339b5bb2779ce2fdcacc86c5b79fdf75f3a5b9b129bcd78ede3fc3f44d417fd"
+      },
+      "mode": "train",
+      "program_args": [
+        "train",
+        "diag",
+        "L1",
+        "128",
+        "fixed"
+      ],
+      "scenario": "S2_late_L1",
+      "sha256": {
+        "Input-P0-0": "b6c0efea6bb3c1f40855e3eb3485450d746b4c856adfa23f9d9f814598e4201b",
+        "Input-P1-0": "d471f9da8c22c4435b6b60f87b94f7c78a99d09209ad8f5945764100669a3a58",
+        "Input-P2-0": "cfa41918a2157fd368a9a694639458ebb4649910c632cfac0673197023bb7afb"
+      },
+      "token_counts": [
+        116992,
+        100480,
+        128
+      ]
+    },
+    "S3_early_L2": {
+      "experiment_id": "SECURE-FF-TRAIN-SMOKE-v1",
+      "fixtures_sha256": {
+        "batch.json": "08803822b102ad2d6e286f0a22ecc60673b57a99f3adf64e5aa74c042e2ac124",
+        "model_after_layer1.json": "bd253cc1f4f31e13141c68043d21601dd642264bbdb21ea46e4f8f3ea877ff18",
+        "model_after_layer2.json": "c5123bdde1cfca1d8f77f44516d482639e3445533adac5733d8a7c42638480a4",
+        "model_init.json": "789b51ee4be14132ddf2727948fc3f0428a4b90091009d5cf9f5390ef763e775",
+        "scenarios.json": "c339b5bb2779ce2fdcacc86c5b79fdf75f3a5b9b129bcd78ede3fc3f44d417fd"
+      },
+      "mode": "train",
+      "program_args": [
+        "train",
+        "diag",
+        "L2",
+        "128",
+        "fixed"
+      ],
+      "scenario": "S3_early_L2",
+      "sha256": {
+        "Input-P0-0": "b6c0efea6bb3c1f40855e3eb3485450d746b4c856adfa23f9d9f814598e4201b",
+        "Input-P1-0": "d471f9da8c22c4435b6b60f87b94f7c78a99d09209ad8f5945764100669a3a58",
+        "Input-P2-0": "cfa41918a2157fd368a9a694639458ebb4649910c632cfac0673197023bb7afb"
+      },
+      "token_counts": [
+        116992,
+        100480,
+        128
+      ]
+    },
+    "S4_late_L2": {
+      "experiment_id": "SECURE-FF-TRAIN-SMOKE-v1",
+      "fixtures_sha256": {
+        "batch.json": "08803822b102ad2d6e286f0a22ecc60673b57a99f3adf64e5aa74c042e2ac124",
+        "model_after_layer1.json": "bd253cc1f4f31e13141c68043d21601dd642264bbdb21ea46e4f8f3ea877ff18",
+        "model_after_layer2.json": "c5123bdde1cfca1d8f77f44516d482639e3445533adac5733d8a7c42638480a4",
+        "model_init.json": "789b51ee4be14132ddf2727948fc3f0428a4b90091009d5cf9f5390ef763e775",
+        "scenarios.json": "c339b5bb2779ce2fdcacc86c5b79fdf75f3a5b9b129bcd78ede3fc3f44d417fd"
+      },
+      "mode": "train",
+      "program_args": [
+        "train",
+        "diag",
+        "L2",
+        "128",
+        "fixed"
+      ],
+      "scenario": "S4_late_L2",
+      "sha256": {
+        "Input-P0-0": "20c2067123868beeb0dcb4889fbc60709b517f8250cfa649a7533f9f210c965e",
+        "Input-P1-0": "d471f9da8c22c4435b6b60f87b94f7c78a99d09209ad8f5945764100669a3a58",
+        "Input-P2-0": "cfa41918a2157fd368a9a694639458ebb4649910c632cfac0673197023bb7afb"
+      },
+      "token_counts": [
+        116992,
+        100480,
+        128
+      ]
+    },
+    "S5_init_L12_secure": {
+      "experiment_id": "SECURE-FF-TRAIN-SMOKE-v1",
+      "fixtures_sha256": {
+        "batch.json": "08803822b102ad2d6e286f0a22ecc60673b57a99f3adf64e5aa74c042e2ac124",
+        "model_after_layer1.json": "bd253cc1f4f31e13141c68043d21601dd642264bbdb21ea46e4f8f3ea877ff18",
+        "model_after_layer2.json": "c5123bdde1cfca1d8f77f44516d482639e3445533adac5733d8a7c42638480a4",
+        "model_init.json": "789b51ee4be14132ddf2727948fc3f0428a4b90091009d5cf9f5390ef763e775",
+        "scenarios.json": "c339b5bb2779ce2fdcacc86c5b79fdf75f3a5b9b129bcd78ede3fc3f44d417fd"
+      },
+      "mode": "train",
+      "program_args": [
+        "train",
+        "diag",
+        "L12",
+        "128",
+        "secure"
+      ],
+      "scenario": "S5_init_L12_secure",
+      "sha256": {
+        "Input-P0-0": "3a5adf5d6bbdc4c19ce1db43775753a5bd642d51e2ccaf3fa66d488b6d6eee8d",
+        "Input-P1-0": "d471f9da8c22c4435b6b60f87b94f7c78a99d09209ad8f5945764100669a3a58",
+        "Input-P2-0": "cfa41918a2157fd368a9a694639458ebb4649910c632cfac0673197023bb7afb"
+      },
+      "token_counts": [
+        116992,
+        100480,
+        128
+      ]
+    },
+    "S6_init_L12_prod": {
+      "experiment_id": "SECURE-FF-TRAIN-SMOKE-v1",
+      "fixtures_sha256": {
+        "batch.json": "08803822b102ad2d6e286f0a22ecc60673b57a99f3adf64e5aa74c042e2ac124",
+        "model_after_layer1.json": "bd253cc1f4f31e13141c68043d21601dd642264bbdb21ea46e4f8f3ea877ff18",
+        "model_after_layer2.json": "c5123bdde1cfca1d8f77f44516d482639e3445533adac5733d8a7c42638480a4",
+        "model_init.json": "789b51ee4be14132ddf2727948fc3f0428a4b90091009d5cf9f5390ef763e775",
+        "scenarios.json": "c339b5bb2779ce2fdcacc86c5b79fdf75f3a5b9b129bcd78ede3fc3f44d417fd"
+      },
+      "mode": "train",
+      "program_args": [
+        "train",
+        "prod",
+        "L12",
+        "128",
+        "secure"
+      ],
+      "scenario": "S6_init_L12_prod",
+      "sha256": {
+        "Input-P0-0": "3a5adf5d6bbdc4c19ce1db43775753a5bd642d51e2ccaf3fa66d488b6d6eee8d",
+        "Input-P1-0": "d471f9da8c22c4435b6b60f87b94f7c78a99d09209ad8f5945764100669a3a58",
+        "Input-P2-0": "cfa41918a2157fd368a9a694639458ebb4649910c632cfac0673197023bb7afb"
+      },
+      "token_counts": [
+        116992,
+        100480,
+        128
+      ]
+    },
+    "S7_late_L2_prod": {
+      "experiment_id": "SECURE-FF-TRAIN-SMOKE-v1",
+      "fixtures_sha256": {
+        "batch.json": "08803822b102ad2d6e286f0a22ecc60673b57a99f3adf64e5aa74c042e2ac124",
+        "model_after_layer1.json": "bd253cc1f4f31e13141c68043d21601dd642264bbdb21ea46e4f8f3ea877ff18",
+        "model_after_layer2.json": "c5123bdde1cfca1d8f77f44516d482639e3445533adac5733d8a7c42638480a4",
+        "model_init.json": "789b51ee4be14132ddf2727948fc3f0428a4b90091009d5cf9f5390ef763e775",
+        "scenarios.json": "c339b5bb2779ce2fdcacc86c5b79fdf75f3a5b9b129bcd78ede3fc3f44d417fd"
+      },
+      "mode": "train",
+      "program_args": [
+        "train",
+        "prod",
+        "L2",
+        "128",
+        "secure"
+      ],
+      "scenario": "S7_late_L2_prod",
+      "sha256": {
+        "Input-P0-0": "20c2067123868beeb0dcb4889fbc60709b517f8250cfa649a7533f9f210c965e",
+        "Input-P1-0": "d471f9da8c22c4435b6b60f87b94f7c78a99d09209ad8f5945764100669a3a58",
+        "Input-P2-0": "cfa41918a2157fd368a9a694639458ebb4649910c632cfac0673197023bb7afb"
+      },
+      "token_counts": [
+        116992,
+        100480,
+        128
+      ]
+    },
+    "S8_init_L12_prod_fixed": {
+      "experiment_id": "SECURE-FF-TRAIN-SMOKE-v1",
+      "fixtures_sha256": {
+        "batch.json": "08803822b102ad2d6e286f0a22ecc60673b57a99f3adf64e5aa74c042e2ac124",
+        "model_after_layer1.json": "bd253cc1f4f31e13141c68043d21601dd642264bbdb21ea46e4f8f3ea877ff18",
+        "model_after_layer2.json": "c5123bdde1cfca1d8f77f44516d482639e3445533adac5733d8a7c42638480a4",
+        "model_init.json": "789b51ee4be14132ddf2727948fc3f0428a4b90091009d5cf9f5390ef763e775",
+        "scenarios.json": "c339b5bb2779ce2fdcacc86c5b79fdf75f3a5b9b129bcd78ede3fc3f44d417fd"
+      },
+      "mode": "train",
+      "program_args": [
+        "train",
+        "prod",
+        "L12",
+        "128",
+        "fixed"
+      ],
+      "scenario": "S8_init_L12_prod_fixed",
+      "sha256": {
+        "Input-P0-0": "3a5adf5d6bbdc4c19ce1db43775753a5bd642d51e2ccaf3fa66d488b6d6eee8d",
+        "Input-P1-0": "d471f9da8c22c4435b6b60f87b94f7c78a99d09209ad8f5945764100669a3a58",
+        "Input-P2-0": "cfa41918a2157fd368a9a694639458ebb4649910c632cfac0673197023bb7afb"
+      },
+      "token_counts": [
+        116992,
+        100480,
+        128
+      ]
+    },
+    "embed_det": {
+      "experiment_id": "SECURE-FF-TRAIN-SMOKE-v1",
+      "mode": "embed_det",
+      "program_args": [
+        "embed",
+        "det",
+        "90"
+      ],
+      "scenario": null,
+      "sha256": {
+        "Input-P0-0": "4ed4f8286bb82ca23cf36a87956988fde949a84432954c35c0aa26679b48b63a",
+        "Input-P1-0": "2e3efad16389143220926aa445422dd691d4d8de64305bc372ac02ffd1327655",
+        "Input-P2-0": "0f30079b9e9f3c0abbe4f1733b403bfa92127b2c9ad967774d7588939a034c1e"
+      },
+      "token_counts": [
+        90,
+        70560,
+        90
+      ]
+    },
+    "embed_prod_mixed": {
+      "experiment_id": "SECURE-FF-TRAIN-SMOKE-v1",
+      "mode": "embed_prod_mixed",
+      "program_args": [
+        "embed",
+        "prod",
+        "90"
+      ],
+      "scenario": null,
+      "sha256": {
+        "Input-P0-0": "a4199affd1c6df869a8f1c4dba78963bb450e23eac054b9203510aff18cb4cfb",
+        "Input-P1-0": "2e3efad16389143220926aa445422dd691d4d8de64305bc372ac02ffd1327655",
+        "Input-P2-0": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "token_counts": [
+        90,
+        70560,
+        0
+      ]
+    },
+    "embed_prod_nines": {
+      "experiment_id": "SECURE-FF-TRAIN-SMOKE-v1",
+      "mode": "embed_prod_nines",
+      "program_args": [
+        "embed",
+        "prod",
+        "90"
+      ],
+      "scenario": null,
+      "sha256": {
+        "Input-P0-0": "9d6b6240134296a51f21cc3967232781845188a96087071ca709b1a908f390f8",
+        "Input-P1-0": "2e3efad16389143220926aa445422dd691d4d8de64305bc372ac02ffd1327655",
+        "Input-P2-0": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "token_counts": [
+        90,
+        70560,
+        0
+      ]
+    },
+    "embed_prod_zeros": {
+      "experiment_id": "SECURE-FF-TRAIN-SMOKE-v1",
+      "mode": "embed_prod_zeros",
+      "program_args": [
+        "embed",
+        "prod",
+        "90"
+      ],
+      "scenario": null,
+      "sha256": {
+        "Input-P0-0": "0cc971a3b73410a11ae0577d47336e15c4c41054bfdd81ae8dc66335f24a9684",
+        "Input-P1-0": "2e3efad16389143220926aa445422dd691d4d8de64305bc372ac02ffd1327655",
+        "Input-P2-0": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "token_counts": [
+        90,
+        70560,
+        0
+      ]
+    },
+    "embed_rand": {
+      "experiment_id": "SECURE-FF-TRAIN-SMOKE-v1",
+      "mode": "embed_rand",
+      "program_args": [
+        "embed",
+        "rand",
+        "90"
+      ],
+      "scenario": null,
+      "sha256": {
+        "Input-P0-0": "4ed4f8286bb82ca23cf36a87956988fde949a84432954c35c0aa26679b48b63a",
+        "Input-P1-0": "2e3efad16389143220926aa445422dd691d4d8de64305bc372ac02ffd1327655",
+        "Input-P2-0": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "token_counts": [
+        90,
+        70560,
+        0
+      ]
+    },
+    "sampler_bits": {
+      "experiment_id": "SECURE-FF-TRAIN-SMOKE-v1",
+      "mode": "sampler_bits",
+      "program_args": [
+        "sampler",
+        "bits",
+        "2000"
+      ],
+      "scenario": null,
+      "sha256": {
+        "Input-P0-0": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "Input-P1-0": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "Input-P2-0": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "token_counts": [
+        0,
+        0,
+        0
+      ]
+    },
+    "sampler_det": {
+      "experiment_id": "SECURE-FF-TRAIN-SMOKE-v1",
+      "mode": "sampler_det",
+      "program_args": [
+        "sampler",
+        "det",
+        "429"
+      ],
+      "scenario": null,
+      "sha256": {
+        "Input-P0-0": "3074c73a103929ca3343f85befbfd5f92d0e418d3dcf831bb85217b83ec766ba",
+        "Input-P1-0": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "Input-P2-0": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "token_counts": [
+        34320,
+        0,
+        0
+      ]
+    },
+    "sampler_dist": {
+      "experiment_id": "SECURE-FF-TRAIN-SMOKE-v1",
+      "mode": "sampler_dist",
+      "program_args": [
+        "sampler",
+        "dist",
+        "9000"
+      ],
+      "scenario": null,
+      "sha256": {
+        "Input-P0-0": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "Input-P1-0": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "Input-P2-0": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "token_counts": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "player_data_unmodified": {
+    "after": {
+      "Input-P0-0": "d1d058c3d59476d09f607db5dade309e8048d3d87c0a0e89c363a13accf698a8",
+      "Input-P1-0": "5cf5580c9cedbee3e4b11da7d11a3fffe1066e9085fdc938878b3f0e751b19c1",
+      "Input-P2-0": "88453d10f03dc67c845778bddc278f892cfa50aab453d09f00a7cb384d2351cd"
+    },
+    "before": {
+      "Input-P0-0": "d1d058c3d59476d09f607db5dade309e8048d3d87c0a0e89c363a13accf698a8",
+      "Input-P1-0": "5cf5580c9cedbee3e4b11da7d11a3fffe1066e9085fdc938878b3f0e751b19c1",
+      "Input-P2-0": "88453d10f03dc67c845778bddc278f892cfa50aab453d09f00a7cb384d2351cd"
+    },
+    "identical": true
+  },
+  "protocol": {
+    "compile_flags": "-M -E ring",
+    "fixed_point": "sfix(16,31)",
+    "name": "Rep3 Ring",
+    "parties": 3,
+    "ring_bits": 64,
+    "security": "semi-honest"
+  },
+  "run_id": "calib_2",
+  "runs": {
+    "S1_init_L12": {
+      "compile_command": "compile_command: env -u DEBUG python3 compile.py -M -E ring ff_train_smoke train diag L12 128 fixed",
+      "dir": "results/mpc/ff/training_smoke/SECURE-FF-TRAIN-SMOKE-v1/calibration/calib_2/runs/S1_init_L12",
+      "exit_status": 0,
+      "input_hashes_match_metadata": true,
+      "input_token_counts": [
+        116992,
+        100480,
+        128
+      ],
+      "program_args": [
+        "train",
+        "diag",
+        "L12",
+        "128",
+        "fixed"
+      ],
+      "reps": 10,
+      "run_command": "run_command: env -u DEBUG prefix='/usr/bin/time -f %M -a -o rss_kb.txt' Scripts/ring.sh ff_train_smoke-train-diag-L12-128-fixed -IF /home/abdelmonem/graduation-mpc-ff/results/mpc/ff/training_smoke/SECURE-FF-TRAIN-SMOKE-v1/calibration/calib_2/inputs/S1_init_L12/Input",
+      "source_and_inputs_same_experiment": true,
+      "stats": {
+        "bytecode_hash": "6518318a58b77ee49837e0fce21c548dd32d79bb8e33da67b514024d91d9453f",
+        "compile_peak_rss_mb": 556.0,
+        "compile_wall_seconds": 10.79,
+        "compiler_estimated_vm_rounds": "inf",
+        "global_data_sent_mb": 51.5684,
+        "party0_data_sent_mb": 15.9013,
+        "party0_measured_rounds": 5910,
+        "party_peak_rss_mb": [
+          167.8,
+          168.7,
+          169.8
+        ],
+        "run_time_seconds": 1.11921,
+        "run_wall_seconds": 1.54
+      }
+    },
+    "S2_late_L1": {
+      "compile_command": "compile_command: env -u DEBUG python3 compile.py -M -E ring ff_train_smoke train diag L1 128 fixed",
+      "dir": "results/mpc/ff/training_smoke/SECURE-FF-TRAIN-SMOKE-v1/calibration/calib_2/runs/S2_late_L1",
+      "exit_status": 0,
+      "input_hashes_match_metadata": true,
+      "input_token_counts": [
+        116992,
+        100480,
+        128
+      ],
+      "program_args": [
+        "train",
+        "diag",
+        "L1",
+        "128",
+        "fixed"
+      ],
+      "reps": 10,
+      "run_command": "run_command: env -u DEBUG prefix='/usr/bin/time -f %M -a -o rss_kb.txt' Scripts/ring.sh ff_train_smoke-train-diag-L1-128-fixed -IF /home/abdelmonem/graduation-mpc-ff/results/mpc/ff/training_smoke/SECURE-FF-TRAIN-SMOKE-v1/calibration/calib_2/inputs/S2_late_L1/Input",
+      "source_and_inputs_same_experiment": true,
+      "stats": {
+        "bytecode_hash": "8082c323305471fbd49dadbf2262542b9a512c76e1f37d9bc6b4fcc0b20dce5b",
+        "compile_peak_rss_mb": 512.2,
+        "compile_wall_seconds": 9.48,
+        "compiler_estimated_vm_rounds": 1970,
+        "compiler_expected_communication": "Expected communication is 24.6583 MB online and 0 MB offline.",
+        "global_data_sent_mb": 24.6583,
+        "party0_data_sent_mb": 7.56542,
+        "party0_measured_rounds": 2097,
+        "party_peak_rss_mb": [
+          134.1,
+          136.1,
+          137.1
+        ],
+        "run_time_seconds": 0.485151,
+        "run_wall_seconds": 0.74
+      }
+    },
+    "S3_early_L2": {
+      "compile_command": "compile_command: env -u DEBUG python3 compile.py -M -E ring ff_train_smoke train diag L2 128 fixed",
+      "dir": "results/mpc/ff/training_smoke/SECURE-FF-TRAIN-SMOKE-v1/calibration/calib_2/runs/S3_early_L2",
+      "exit_status": 0,
+      "input_hashes_match_metadata": true,
+      "input_token_counts": [
+        116992,
+        100480,
+        128
+      ],
+      "program_args": [
+        "train",
+        "diag",
+        "L2",
+        "128",
+        "fixed"
+      ],
+      "reps": 10,
+      "run_command": "run_command: env -u DEBUG prefix='/usr/bin/time -f %M -a -o rss_kb.txt' Scripts/ring.sh ff_train_smoke-train-diag-L2-128-fixed -IF /home/abdelmonem/graduation-mpc-ff/results/mpc/ff/training_smoke/SECURE-FF-TRAIN-SMOKE-v1/calibration/calib_2/inputs/S3_early_L2/Input",
+      "source_and_inputs_same_experiment": true,
+      "stats": {
+        "bytecode_hash": "efe01bd48d471a275b3cc26614bb28c42faee0f517b18ca931a08ceadae055ea",
+        "compile_peak_rss_mb": 159.2,
+        "compile_wall_seconds": 4.13,
+        "compiler_estimated_vm_rounds": "inf",
+        "global_data_sent_mb": 28.7447,
+        "party0_data_sent_mb": 9.30302,
+        "party0_measured_rounds": 4051,
+        "party_peak_rss_mb": [
+          67.5,
+          68.0,
+          68.1
+        ],
+        "run_time_seconds": 0.548726,
+        "run_wall_seconds": 0.7
+      }
+    },
+    "S4_late_L2": {
+      "compile_command": "compile_command: env -u DEBUG python3 compile.py -M -E ring ff_train_smoke train diag L2 128 fixed",
+      "dir": "results/mpc/ff/training_smoke/SECURE-FF-TRAIN-SMOKE-v1/calibration/calib_2/runs/S4_late_L2",
+      "exit_status": 0,
+      "input_hashes_match_metadata": true,
+      "input_token_counts": [
+        116992,
+        100480,
+        128
+      ],
+      "program_args": [
+        "train",
+        "diag",
+        "L2",
+        "128",
+        "fixed"
+      ],
+      "reps": 10,
+      "run_command": "run_command: env -u DEBUG prefix='/usr/bin/time -f %M -a -o rss_kb.txt' Scripts/ring.sh ff_train_smoke-train-diag-L2-128-fixed -IF /home/abdelmonem/graduation-mpc-ff/results/mpc/ff/training_smoke/SECURE-FF-TRAIN-SMOKE-v1/calibration/calib_2/inputs/S4_late_L2/Input",
+      "source_and_inputs_same_experiment": true,
+      "stats": {
+        "bytecode_hash": "efe01bd48d471a275b3cc26614bb28c42faee0f517b18ca931a08ceadae055ea",
+        "compile_peak_rss_mb": 159.5,
+        "compile_wall_seconds": 4.07,
+        "compiler_estimated_vm_rounds": "inf",
+        "global_data_sent_mb": 28.7447,
+        "party0_data_sent_mb": 9.30302,
+        "party0_measured_rounds": 4051,
+        "party_peak_rss_mb": [
+          67.7,
+          67.7,
+          68.2
+        ],
+        "run_time_seconds": 0.552573,
+        "run_wall_seconds": 0.71
+      }
+    },
+    "S5_init_L12_secure": {
+      "compile_command": "compile_command: env -u DEBUG python3 compile.py -M -E ring ff_train_smoke train diag L12 128 secure",
+      "dir": "results/mpc/ff/training_smoke/SECURE-FF-TRAIN-SMOKE-v1/calibration/calib_2/runs/S5_init_L12_secure",
+      "exit_status": 0,
+      "input_hashes_match_metadata": true,
+      "input_token_counts": [
+        116992,
+        100480,
+        128
+      ],
+      "program_args": [
+        "train",
+        "diag",
+        "L12",
+        "128",
+        "secure"
+      ],
+      "run_command": "run_command: env -u DEBUG prefix='/usr/bin/time -f %M -a -o rss_kb.txt' Scripts/ring.sh ff_train_smoke-train-diag-L12-128-secure -IF /home/abdelmonem/graduation-mpc-ff/results/mpc/ff/training_smoke/SECURE-FF-TRAIN-SMOKE-v1/calibration/calib_2/inputs/S5_init_L12_secure/Input",
+      "source_and_inputs_same_experiment": true,
+      "stats": {
+        "bytecode_hash": "7343af110d51da68e457c51aae81739696d6f2faac619894b861a1886916855d",
+        "compile_peak_rss_mb": 556.3,
+        "compile_wall_seconds": 11.13,
+        "compiler_estimated_vm_rounds": "inf",
+        "global_data_sent_mb": 52.1448,
+        "party0_data_sent_mb": 16.0937,
+        "party0_measured_rounds": 5936,
+        "party_peak_rss_mb": [
+          167.8,
+          169.1,
+          170.3
+        ],
+        "run_time_seconds": 1.24722,
+        "run_wall_seconds": 9.1
+      }
+    },
+    "S6_init_L12_prod": {
+      "compile_command": "compile_command: env -u DEBUG python3 compile.py -M -E ring ff_train_smoke train prod L12 128 secure",
+      "dir": "results/mpc/ff/training_smoke/SECURE-FF-TRAIN-SMOKE-v1/calibration/calib_2/runs/S6_init_L12_prod",
+      "exit_status": 0,
+      "input_hashes_match_metadata": true,
+      "input_token_counts": [
+        116992,
+        100480,
+        128
+      ],
+      "program_args": [
+        "train",
+        "prod",
+        "L12",
+        "128",
+        "secure"
+      ],
+      "run_command": "run_command: env -u DEBUG prefix='/usr/bin/time -f %M -a -o rss_kb.txt' Scripts/ring.sh ff_train_smoke-train-prod-L12-128-secure -IF /home/abdelmonem/graduation-mpc-ff/results/mpc/ff/training_smoke/SECURE-FF-TRAIN-SMOKE-v1/calibration/calib_2/inputs/S6_init_L12_prod/Input",
+      "source_and_inputs_same_experiment": true,
+      "stats": {
+        "bytecode_hash": "daec2dbb7a143e90daa073a8049c98bcefbc210f9a2758e457ae97ffd0e82276",
+        "compile_peak_rss_mb": 517.5,
+        "compile_wall_seconds": 10.93,
+        "compiler_estimated_vm_rounds": "inf",
+        "global_data_sent_mb": 49.2908,
+        "party0_data_sent_mb": 15.1424,
+        "party0_measured_rounds": 5930,
+        "party_peak_rss_mb": [
+          148.6,
+          149.1,
+          150.1
+        ],
+        "run_time_seconds": 0.909672,
+        "run_wall_seconds": 1.24
+      }
+    },
+    "S7_late_L2_prod": {
+      "compile_command": "compile_command: env -u DEBUG python3 compile.py -M -E ring ff_train_smoke train prod L2 128 secure",
+      "dir": "results/mpc/ff/training_smoke/SECURE-FF-TRAIN-SMOKE-v1/calibration/calib_2/runs/S7_late_L2_prod",
+      "exit_status": 0,
+      "input_hashes_match_metadata": true,
+      "input_token_counts": [
+        116992,
+        100480,
+        128
+      ],
+      "program_args": [
+        "train",
+        "prod",
+        "L2",
+        "128",
+        "secure"
+      ],
+      "run_command": "run_command: env -u DEBUG prefix='/usr/bin/time -f %M -a -o rss_kb.txt' Scripts/ring.sh ff_train_smoke-train-prod-L2-128-secure -IF /home/abdelmonem/graduation-mpc-ff/results/mpc/ff/training_smoke/SECURE-FF-TRAIN-SMOKE-v1/calibration/calib_2/inputs/S7_late_L2_prod/Input",
+      "source_and_inputs_same_experiment": true,
+      "stats": {
+        "bytecode_hash": "23f390643df541ee85e56367cf6475e0065508562ec1409fb14d69c23ffa71c8",
+        "compile_peak_rss_mb": 124.0,
+        "compile_wall_seconds": 3.74,
+        "compiler_estimated_vm_rounds": "inf",
+        "global_data_sent_mb": 28.8971,
+        "party0_data_sent_mb": 9.35418,
+        "party0_measured_rounds": 4074,
+        "party_peak_rss_mb": [
+          62.4,
+          62.7,
+          62.7
+        ],
+        "run_time_seconds": 0.660916,
+        "run_wall_seconds": 0.81
+      }
+    },
+    "S8_init_L12_prod_fixed": {
+      "compile_command": "compile_command: env -u DEBUG python3 compile.py -M -E ring ff_train_smoke train prod L12 128 fixed",
+      "dir": "results/mpc/ff/training_smoke/SECURE-FF-TRAIN-SMOKE-v1/calibration/calib_2/runs/S8_init_L12_prod_fixed",
+      "exit_status": 0,
+      "input_hashes_match_metadata": true,
+      "input_token_counts": [
+        116992,
+        100480,
+        128
+      ],
+      "program_args": [
+        "train",
+        "prod",
+        "L12",
+        "128",
+        "fixed"
+      ],
+      "run_command": "run_command: env -u DEBUG prefix='/usr/bin/time -f %M -a -o rss_kb.txt' Scripts/ring.sh ff_train_smoke-train-prod-L12-128-fixed -IF /home/abdelmonem/graduation-mpc-ff/results/mpc/ff/training_smoke/SECURE-FF-TRAIN-SMOKE-v1/calibration/calib_2/inputs/S8_init_L12_prod_fixed/Input",
+      "source_and_inputs_same_experiment": true,
+      "stats": {
+        "bytecode_hash": "52ceefdf4977ca79298a01e88f79e929c26bf363e3963a9a9954237de27b6f30",
+        "compile_peak_rss_mb": 516.8,
+        "compile_wall_seconds": 9.52,
+        "compiler_estimated_vm_rounds": "inf",
+        "global_data_sent_mb": 48.7144,
+        "party0_data_sent_mb": 14.9499,
+        "party0_measured_rounds": 5904,
+        "party_peak_rss_mb": [
+          147.8,
+          148.1,
+          149.0
+        ],
+        "run_time_seconds": 1.06823,
+        "run_wall_seconds": 1.41
+      }
+    },
+    "embed_det": {
+      "compile_command": "compile_command: env -u DEBUG python3 compile.py -M -E ring ff_train_smoke embed det 90",
+      "dir": "results/mpc/ff/training_smoke/SECURE-FF-TRAIN-SMOKE-v1/calibration/calib_2/runs/embed_det",
+      "exit_status": 0,
+      "input_hashes_match_metadata": true,
+      "input_token_counts": [
+        90,
+        70560,
+        90
+      ],
+      "program_args": [
+        "embed",
+        "det",
+        "90"
+      ],
+      "run_command": "run_command: env -u DEBUG prefix='/usr/bin/time -f %M -a -o rss_kb.txt' Scripts/ring.sh ff_train_smoke-embed-det-90 -IF /home/abdelmonem/graduation-mpc-ff/results/mpc/ff/training_smoke/SECURE-FF-TRAIN-SMOKE-v1/calibration/calib_2/inputs/embed_det/Input",
+      "source_and_inputs_same_experiment": true,
+      "stats": {
+        "bytecode_hash": "23f003f89a6cc1766ef76e8dc082a710a66015138e7838f63a6a363f27485b88",
+        "compile_peak_rss_mb": 51.7,
+        "compile_wall_seconds": 0.49,
+        "compiler_estimated_vm_rounds": 88,
+        "compiler_expected_communication": "Expected communication is 4.04289 MB online and 0 MB offline.",
+        "global_data_sent_mb": 4.04293,
+        "party0_data_sent_mb": 1.15972,
+        "party0_measured_rounds": 89,
+        "party_peak_rss_mb": [
+          54.3,
+          54.5,
+          54.7
+        ],
+        "run_time_seconds": 0.0770742,
+        "run_wall_seconds": 0.15
+      }
+    },
+    "embed_prod_mixed": {
+      "compile_command": "compile_command: env -u DEBUG python3 compile.py -M -E ring ff_train_smoke embed prod 90",
+      "dir": "results/mpc/ff/training_smoke/SECURE-FF-TRAIN-SMOKE-v1/calibration/calib_2/runs/embed_prod_mixed",
+      "exit_status": 0,
+      "input_hashes_match_metadata": true,
+      "input_token_counts": [
+        90,
+        70560,
+        0
+      ],
+      "program_args": [
+        "embed",
+        "prod",
+        "90"
+      ],
+      "run_command": "run_command: env -u DEBUG prefix='/usr/bin/time -f %M -a -o rss_kb.txt' Scripts/ring.sh ff_train_smoke-embed-prod-90 -IF /home/abdelmonem/graduation-mpc-ff/results/mpc/ff/training_smoke/SECURE-FF-TRAIN-SMOKE-v1/calibration/calib_2/inputs/embed_prod_mixed/Input",
+      "source_and_inputs_same_experiment": true,
+      "stats": {
+        "bytecode_hash": "72ad22468941f89e74a0bbb255626f6a2b4bdf7de8bf50927dbfe3138c05c464",
+        "compile_peak_rss_mb": 45.8,
+        "compile_wall_seconds": 0.48,
+        "compiler_estimated_vm_rounds": 130,
+        "compiler_expected_communication": "Expected communication is 7.39519 MB online and 0 MB offline.",
+        "global_data_sent_mb": 7.39628,
+        "party0_data_sent_mb": 2.27775,
+        "party0_measured_rounds": 138,
+        "party_peak_rss_mb": [
+          36.6,
+          36.7,
+          36.8
+        ],
+        "run_time_seconds": 0.0453518,
+        "run_wall_seconds": 0.11
+      }
+    },
+    "embed_prod_nines": {
+      "compile_command": "compile_command: env -u DEBUG python3 compile.py -M -E ring ff_train_smoke embed prod 90",
+      "dir": "results/mpc/ff/training_smoke/SECURE-FF-TRAIN-SMOKE-v1/calibration/calib_2/runs/embed_prod_nines",
+      "exit_status": 0,
+      "input_hashes_match_metadata": true,
+      "input_token_counts": [
+        90,
+        70560,
+        0
+      ],
+      "program_args": [
+        "embed",
+        "prod",
+        "90"
+      ],
+      "run_command": "run_command: env -u DEBUG prefix='/usr/bin/time -f %M -a -o rss_kb.txt' Scripts/ring.sh ff_train_smoke-embed-prod-90 -IF /home/abdelmonem/graduation-mpc-ff/results/mpc/ff/training_smoke/SECURE-FF-TRAIN-SMOKE-v1/calibration/calib_2/inputs/embed_prod_nines/Input",
+      "source_and_inputs_same_experiment": true,
+      "stats": {
+        "bytecode_hash": "72ad22468941f89e74a0bbb255626f6a2b4bdf7de8bf50927dbfe3138c05c464",
+        "compile_peak_rss_mb": 46.1,
+        "compile_wall_seconds": 0.56,
+        "compiler_estimated_vm_rounds": 130,
+        "compiler_expected_communication": "Expected communication is 7.39519 MB online and 0 MB offline.",
+        "global_data_sent_mb": 7.39628,
+        "party0_data_sent_mb": 2.27775,
+        "party0_measured_rounds": 138,
+        "party_peak_rss_mb": [
+          36.5,
+          36.6,
+          36.7
+        ],
+        "run_time_seconds": 0.0406692,
+        "run_wall_seconds": 0.12
+      }
+    },
+    "embed_prod_zeros": {
+      "compile_command": "compile_command: env -u DEBUG python3 compile.py -M -E ring ff_train_smoke embed prod 90",
+      "dir": "results/mpc/ff/training_smoke/SECURE-FF-TRAIN-SMOKE-v1/calibration/calib_2/runs/embed_prod_zeros",
+      "exit_status": 0,
+      "input_hashes_match_metadata": true,
+      "input_token_counts": [
+        90,
+        70560,
+        0
+      ],
+      "program_args": [
+        "embed",
+        "prod",
+        "90"
+      ],
+      "run_command": "run_command: env -u DEBUG prefix='/usr/bin/time -f %M -a -o rss_kb.txt' Scripts/ring.sh ff_train_smoke-embed-prod-90 -IF /home/abdelmonem/graduation-mpc-ff/results/mpc/ff/training_smoke/SECURE-FF-TRAIN-SMOKE-v1/calibration/calib_2/inputs/embed_prod_zeros/Input",
+      "source_and_inputs_same_experiment": true,
+      "stats": {
+        "bytecode_hash": "72ad22468941f89e74a0bbb255626f6a2b4bdf7de8bf50927dbfe3138c05c464",
+        "compile_peak_rss_mb": 45.8,
+        "compile_wall_seconds": 0.54,
+        "compiler_estimated_vm_rounds": 130,
+        "compiler_expected_communication": "Expected communication is 7.39519 MB online and 0 MB offline.",
+        "global_data_sent_mb": 7.39628,
+        "party0_data_sent_mb": 2.27775,
+        "party0_measured_rounds": 138,
+        "party_peak_rss_mb": [
+          36.6,
+          36.8,
+          37.0
+        ],
+        "run_time_seconds": 0.0493751,
+        "run_wall_seconds": 0.12
+      }
+    },
+    "embed_rand": {
+      "compile_command": "compile_command: env -u DEBUG python3 compile.py -M -E ring ff_train_smoke embed rand 90",
+      "dir": "results/mpc/ff/training_smoke/SECURE-FF-TRAIN-SMOKE-v1/calibration/calib_2/runs/embed_rand",
+      "exit_status": 0,
+      "input_hashes_match_metadata": true,
+      "input_token_counts": [
+        90,
+        70560,
+        0
+      ],
+      "program_args": [
+        "embed",
+        "rand",
+        "90"
+      ],
+      "run_command": "run_command: env -u DEBUG prefix='/usr/bin/time -f %M -a -o rss_kb.txt' Scripts/ring.sh ff_train_smoke-embed-rand-90 -IF /home/abdelmonem/graduation-mpc-ff/results/mpc/ff/training_smoke/SECURE-FF-TRAIN-SMOKE-v1/calibration/calib_2/inputs/embed_rand/Input",
+      "source_and_inputs_same_experiment": true,
+      "stats": {
+        "bytecode_hash": "ac1203a00bde2f296ad1fedc0ad429bf1e0585596e98c3da0b83ce9858b30014",
+        "compile_peak_rss_mb": 52.2,
+        "compile_wall_seconds": 0.54,
+        "compiler_estimated_vm_rounds": 108,
+        "compiler_expected_communication": "Expected communication is 4.44852 MB online and 0 MB offline.",
+        "global_data_sent_mb": 4.44932,
+        "party0_data_sent_mb": 1.29543,
+        "party0_measured_rounds": 113,
+        "party_peak_rss_mb": [
+          55.5,
+          55.5,
+          55.5
+        ],
+        "run_time_seconds": 0.245032,
+        "run_wall_seconds": 0.37
+      }
+    },
+    "sampler_bits": {
+      "compile_command": "compile_command: env -u DEBUG python3 compile.py -M -E ring ff_train_smoke sampler bits 2000",
+      "dir": "results/mpc/ff/training_smoke/SECURE-FF-TRAIN-SMOKE-v1/calibration/calib_2/runs/sampler_bits",
+      "exit_status": 0,
+      "input_hashes_match_metadata": true,
+      "input_token_counts": [
+        0,
+        0,
+        0
+      ],
+      "program_args": [
+        "sampler",
+        "bits",
+        "2000"
+      ],
+      "run_command": "run_command: env -u DEBUG prefix='/usr/bin/time -f %M -a -o rss_kb.txt' Scripts/ring.sh ff_train_smoke-sampler-bits-2000 -IF /home/abdelmonem/graduation-mpc-ff/results/mpc/ff/training_smoke/SECURE-FF-TRAIN-SMOKE-v1/calibration/calib_2/inputs/sampler_bits/Input",
+      "source_and_inputs_same_experiment": true,
+      "stats": {
+        "bytecode_hash": "b58cedec9b1db5551e4527e74a9d4b8eb9a052784e3b45740ffae1422a83fe7c",
+        "compile_peak_rss_mb": 1322.3,
+        "compile_wall_seconds": 23.43,
+        "compiler_estimated_vm_rounds": 1,
+        "compiler_expected_communication": "Expected communication is 7.68 MB online and 0 MB offline.",
+        "global_data_sent_mb": 7.69843,
+        "party0_data_sent_mb": 2.56614,
+        "party0_measured_rounds": 33,
+        "party_peak_rss_mb": [
+          114.2,
+          114.3,
+          114.3
+        ],
+        "run_time_seconds": 0.251111,
+        "run_wall_seconds": 0.65
+      }
+    },
+    "sampler_det": {
+      "compile_command": "compile_command: env -u DEBUG python3 compile.py -M -E ring ff_train_smoke sampler det 429",
+      "dir": "results/mpc/ff/training_smoke/SECURE-FF-TRAIN-SMOKE-v1/calibration/calib_2/runs/sampler_det",
+      "exit_status": 0,
+      "input_hashes_match_metadata": true,
+      "input_token_counts": [
+        34320,
+        0,
+        0
+      ],
+      "program_args": [
+        "sampler",
+        "det",
+        "429"
+      ],
+      "run_command": "run_command: env -u DEBUG prefix='/usr/bin/time -f %M -a -o rss_kb.txt' Scripts/ring.sh ff_train_smoke-sampler-det-429 -IF /home/abdelmonem/graduation-mpc-ff/results/mpc/ff/training_smoke/SECURE-FF-TRAIN-SMOKE-v1/calibration/calib_2/inputs/sampler_det/Input",
+      "source_and_inputs_same_experiment": true,
+      "stats": {
+        "bytecode_hash": "1aaaed3e539d92cc9dfa34e61a17b60f2654458ec5b50c1ebdcf6e0e2009dda1",
+        "compile_peak_rss_mb": 106.4,
+        "compile_wall_seconds": 1.25,
+        "compiler_estimated_vm_rounds": 23,
+        "compiler_expected_communication": "Expected communication is 1.61309 MB online and 0 MB offline.",
+        "global_data_sent_mb": 1.61309,
+        "party0_data_sent_mb": 0.720736,
+        "party0_measured_rounds": 24,
+        "party_peak_rss_mb": [
+          23.5,
+          23.9,
+          24.8
+        ],
+        "run_time_seconds": 0.0203386,
+        "run_wall_seconds": 0.09
+      }
+    },
+    "sampler_dist": {
+      "compile_command": "compile_command: env -u DEBUG python3 compile.py -M -E ring ff_train_smoke sampler dist 9000",
+      "dir": "results/mpc/ff/training_smoke/SECURE-FF-TRAIN-SMOKE-v1/calibration/calib_2/runs/sampler_dist",
+      "exit_status": 0,
+      "input_hashes_match_metadata": true,
+      "input_token_counts": [
+        0,
+        0,
+        0
+      ],
+      "program_args": [
+        "sampler",
+        "dist",
+        "9000"
+      ],
+      "run_command": "run_command: env -u DEBUG prefix='/usr/bin/time -f %M -a -o rss_kb.txt' Scripts/ring.sh ff_train_smoke-sampler-dist-9000 -IF /home/abdelmonem/graduation-mpc-ff/results/mpc/ff/training_smoke/SECURE-FF-TRAIN-SMOKE-v1/calibration/calib_2/inputs/sampler_dist/Input",
+      "source_and_inputs_same_experiment": true,
+      "stats": {
+        "bytecode_hash": "5a82a19a35116078d24153aa69bcb0f0f5a3baf5b0e4bc7c0e6710f4a98e9a02",
+        "compile_peak_rss_mb": 28.6,
+        "compile_wall_seconds": 0.1,
+        "compiler_estimated_vm_rounds": 30,
+        "compiler_expected_communication": "Expected communication is 43.1533 MB online and 0 MB offline.",
+        "global_data_sent_mb": 43.2362,
+        "party0_data_sent_mb": 14.4121,
+        "party0_measured_rounds": 176,
+        "party_peak_rss_mb": [
+          60.8,
+          60.8,
+          60.8
+        ],
+        "run_time_seconds": 0.111341,
+        "run_wall_seconds": 0.26
+      }
+    }
+  },
+  "scope_note": "pre-full-training gate: one-batch layer-wise Secure FF updates on public MNIST training data; NOT Stage C completion",
+  "software": {
+    "cpus": 8,
+    "mp_spdz_commit": "113c4e47dd94bca9ecab029d2f0abe649bea5c52",
+    "mp_spdz_tag": "v0.4.4",
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "python": "3.14.4",
+    "replicated_ring_party_sha256": "74bd334759b89aa1a9e69b31d6572b9f11bf755835c0f49674289fd8057588b4"
+  },
+  "source_sha256": {
+    "configs/ff.yaml": "a671de2298484adcc384514dede45726f4f6ebb868a915c3f73082ce83a194c9",
+    "configs/ff_train_smoke.yaml": "3b6ada2a3792e10f2a7a17439a596898c9bc0bdf86b6cb3616221ad23660bc22",
+    "configs/mpc.yaml": "45a77d796923e4e5e65b1cc368d0569ffd4ce6eb76965df3bbe1cb7cef1435f9",
+    "mpc/programs/ff/ff_prescale.mpc": "91cc13487dcd944c09ccf9e33980b00cce8060f368e3c123c60a90d1b48dd188",
+    "mpc/programs/ff/ff_tiny.mpc": "1e5fde6e0f9ee34e19abd1319b113676b7fdbf310868c6c31db37bc9c566c409",
+    "mpc/programs/ff/ff_train_smoke.mpc": "9039b77147a875da1253d108bcfa7aeee879a4b4b18eb6a6b3c2e153611344a4",
+    "scripts/ff_train_smoke_experiment.py": "3361b88b405ee8ca668ea9d1204761f8e84ed02f4a67fdbd8ef8936abbe0cb09",
+    "scripts/ff_train_smoke_fixtures.py": "4716d90f1b0920e2f441270e75794ba330cf94c6a6ac36a1200efcf750b2b2b8",
+    "scripts/ff_train_smoke_noise_study.py": "a60dc479ef78d1076654e467a60bf184fd383289e7a3db4e8336b3b00106cbce",
+    "scripts/ff_train_smoke_sampler_repeat.py": "0fd1c78820dedfa397ca5c93ea118243b450f5c7e4158006164361808b6526e8",
+    "scripts/prepare_ff_train_smoke.py": "576199e7a90f276179a4112fc1fdac92d4ef6e0ee7d5d589eacb0830e605d3ab",
+    "scripts/reference/ff_train_smoke_reference.py": "2313599acf4d6f5ef21121387727a771209a8a5e8e128acd464581aec1c5aa92",
+    "scripts/run_ff_train_smoke.sh": "46beef6f6aecf0b1bbec3a47c6044c199a64b71ffe00365e2f801dfb324e1d91",
+    "scripts/verify/verify_ff_train_smoke.py": "3cd8b1d679e8d5b3547d5b804c776d51d8d866990946b10fc42ea68969552a62",
+    "src/baselines/ff.py": "54dbd56dbc541adf7f1a413337720673f4b10baff40b9c90ae8a899d56021ea4",
+    "tests/test_ff_train_smoke_program.py": "163e622f676488827977f2aeebda7c63f421ede2e484b86a570fb9fcce3f60e6",
+    "tests/test_ff_train_smoke_reference.py": "01f3d0a0810ee2a8f0fed156aa41b0fb178cd68ad239a734b59bf13f38ec2c75",
+    "tests/test_ff_train_smoke_verification.py": "7a038d25fda9d2cc237e18f2f1ddab4c548bf482f19ce9f6367689b0586b47f6"
+  },
+  "tests": {},
+  "verification": {
+    "command": "/home/abdelmonem/venvs/mp-spdz-ml/bin/python scripts/verify/verify_ff_train_smoke.py --run-dir results/mpc/ff/training_smoke/SECURE-FF-TRAIN-SMOKE-v1/calibration/calib_2/runs --fixtures /home/abdelmonem/graduation-mpc-ff/results/mpc/ff/training_smoke/SECURE-FF-TRAIN-SMOKE-v1/fixtures --json-out results/mpc/ff/training_smoke/SECURE-FF-TRAIN-SMOKE-v1/calibration/calib_2/verification/verification.json --report-only",
+    "exit_status": 0,
+    "failed": [
+      "C03:S1_init_L12:L1:goodness",
+      "C04:S1_init_L12:L1:softplus",
+      "C04:S1_init_L12:L2:softplus",
+      "C03:S2_late_L1:L1:goodness",
+      "C04:S3_early_L2:L2:softplus",
+      "C03:S4_late_L2:L2:goodness",
+      "C04:S4_late_L2:L2:softplus",
+      "C03:S5_init_L12_secure:L1:goodness",
+      "C04:S5_init_L12_secure:L1:softplus",
+      "C04:S5_init_L12_secure:L2:softplus",
+      "C08:S7_late_L2_prod:loss_L2_in_range"
+    ],
+    "report": "results/mpc/ff/training_smoke/SECURE-FF-TRAIN-SMOKE-v1/calibration/calib_2/verification/verification.json",
+    "tests": 139
+  }
+}

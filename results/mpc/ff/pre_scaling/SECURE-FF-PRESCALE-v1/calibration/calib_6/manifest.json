@@ -1,0 +1,612 @@
+{
+  "audit_inputs_sha256": {
+    "audit_summary": "18c26e34ae749267708de804f2e764768e2a6f9844e8e853ff4ccdac635bd3b7",
+    "images": "c507e26619de1d819dcea9e160f69a3b53b5fd878bf53a5fcabdfeaa06a4aff2",
+    "model": "cbd6298b233e77c331a6511ac32a93be71ea0b9cf0cbc1adca3232feab98ab35"
+  },
+  "date_utc": "2026-11-22T17:13:49.663222+00:00",
+  "experiment_id": "SECURE-FF-PRESCALE-v1",
+  "git": {
+    "branch": "feature/secure-ff-tiny",
+    "dirty_files": [
+      "M README.md",
+      " M docs/decisions.md",
+      "?? configs/ff_prescale.yaml",
+      "?? configs/ff_tiny.yaml",
+      "?? docs/reports/secure_ff_tiny.md",
+      "?? docs/secure_ff_tiny_design.md",
+      "?? mpc/programs/ff/",
+      "?? results/mpc/ff/",
+      "?? scripts/ff_prescale_audit.py",
+      "?? scripts/ff_prescale_experiment.py",
+      "?? scripts/ff_prescale_negative_repeat.py",
+      "?? scripts/ff_tiny_experiment.py",
+      "?? scripts/prepare_ff_prescale.py",
+      "?? scripts/prepare_ff_tiny.py",
+      "?? scripts/reference/ff_prescale_reference.py",
+      "?? scripts/reference/ff_tiny_reference.py",
+      "?? scripts/run_ff_prescale.sh",
+      "?? scripts/run_ff_tiny.sh",
+      "?? scripts/verify/verify_ff_prescale.py",
+      "?? scripts/verify/verify_ff_tiny.py",
+      "?? tests/test_ff_prescale_program.py",
+      "?? tests/test_ff_prescale_ranges.py",
+      "?? tests/test_ff_prescale_reference.py",
+      "?? tests/test_ff_prescale_verification.py",
+      "?? tests/test_ff_tiny_program.py",
+      "?? tests/test_ff_tiny_reference.py",
+      "?? tests/test_ff_tiny_verification.py"
+    ],
+    "head": "ef00de17b88a98f5babeb1d8778c240565f1cdf5"
+  },
+  "inputs": {
+    "forward": {
+      "experiment_id": "SECURE-FF-PRESCALE-v1",
+      "image_indices": [
+        4204,
+        7969
+      ],
+      "images_sha256": "c507e26619de1d819dcea9e160f69a3b53b5fd878bf53a5fcabdfeaa06a4aff2",
+      "labels": [
+        2,
+        1
+      ],
+      "mode": "forward",
+      "model_sha256": "cbd6298b233e77c331a6511ac32a93be71ea0b9cf0cbc1adca3232feab98ab35",
+      "negative_offsets": [
+        3,
+        7
+      ],
+      "program_args": [
+        "forward",
+        "diag"
+      ],
+      "sha256": {
+        "Input-P0-0": "57cb8680f4c1ea6a881fa6410b8c248fadd957f12e14d073cdfb9b2da8cff4ae",
+        "Input-P1-0": "c50fad8d8658b1d97b50e56846b1cfaf0493b97451a437ed39f6ab0987fceb04",
+        "Input-P2-0": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "token_counts": [
+        116992,
+        3136,
+        0
+      ]
+    },
+    "infer": {
+      "experiment_id": "SECURE-FF-PRESCALE-v1",
+      "image_indices": [
+        4204,
+        7969,
+        3421,
+        9125,
+        1563,
+        3141,
+        8722,
+        1983
+      ],
+      "images_sha256": "c507e26619de1d819dcea9e160f69a3b53b5fd878bf53a5fcabdfeaa06a4aff2",
+      "labels": [
+        2,
+        1,
+        1,
+        3,
+        7,
+        6,
+        8,
+        3
+      ],
+      "mode": "infer",
+      "model_sha256": "cbd6298b233e77c331a6511ac32a93be71ea0b9cf0cbc1adca3232feab98ab35",
+      "program_args": [
+        "infer",
+        "diag",
+        "8"
+      ],
+      "sha256": {
+        "Input-P0-0": "57cb8680f4c1ea6a881fa6410b8c248fadd957f12e14d073cdfb9b2da8cff4ae",
+        "Input-P1-0": "52c6e88cbdfb7e0a0e089dc9c69391bfc0fe67d52c902fa7b9cf0174ff0ee8bc",
+        "Input-P2-0": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "token_counts": [
+        116992,
+        6272,
+        0
+      ]
+    },
+    "math": {
+      "experiment_id": "SECURE-FF-PRESCALE-v1",
+      "mode": "math",
+      "program_args": [
+        "math",
+        "diag"
+      ],
+      "sha256": {
+        "Input-P0-0": "c6a3d2e65234f5fc226dac77e1ae41a6c9d2fded4d000ed603be67c01c72010a",
+        "Input-P1-0": "285add414fa6d81fb39eabd465d1686dd8f90816bd51460c90c31ab09f9a2c96",
+        "Input-P2-0": "88a6f4f7c9684b58c6d3e6d4964bf69dd93bbe03ebd7920c2d08aad3aa34096e"
+      },
+      "token_counts": [
+        75,
+        28,
+        80
+      ]
+    },
+    "negative": {
+      "experiment_id": "SECURE-FF-PRESCALE-v1",
+      "mode": "negative",
+      "program_args": [
+        "negative",
+        "diag",
+        "9000"
+      ],
+      "sha256": {
+        "Input-P0-0": "195cdc1eb97a538503913ae808e3753fe55940458357640904d40b82eb20a53f",
+        "Input-P1-0": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "Input-P2-0": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "token_counts": [
+        9000,
+        0,
+        0
+      ]
+    },
+    "negative_mapping": {
+      "experiment_id": "SECURE-FF-PRESCALE-v1",
+      "mode": "negative_mapping",
+      "program_args": [
+        "negative",
+        "mapping",
+        "90"
+      ],
+      "sha256": {
+        "Input-P0-0": "4ed4f8286bb82ca23cf36a87956988fde949a84432954c35c0aa26679b48b63a",
+        "Input-P1-0": "0f30079b9e9f3c0abbe4f1733b403bfa92127b2c9ad967774d7588939a034c1e",
+        "Input-P2-0": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "token_counts": [
+        90,
+        90,
+        0
+      ]
+    },
+    "norm": {
+      "experiment_id": "SECURE-FF-PRESCALE-v1",
+      "mode": "norm",
+      "program_args": [
+        "norm",
+        "diag"
+      ],
+      "sha256": {
+        "Input-P0-0": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "Input-P1-0": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "Input-P2-0": "c681f6eef0ebebc4b3c5baed1c5c8ed2dac078096f03026c398ef5a52ca7a45c"
+      },
+      "token_counts": [
+        0,
+        0,
+        2432
+      ]
+    }
+  },
+  "player_data_unmodified": {
+    "after": {
+      "Input-P0-0": "d1d058c3d59476d09f607db5dade309e8048d3d87c0a0e89c363a13accf698a8",
+      "Input-P1-0": "5cf5580c9cedbee3e4b11da7d11a3fffe1066e9085fdc938878b3f0e751b19c1",
+      "Input-P2-0": "88453d10f03dc67c845778bddc278f892cfa50aab453d09f00a7cb384d2351cd"
+    },
+    "before": {
+      "Input-P0-0": "d1d058c3d59476d09f607db5dade309e8048d3d87c0a0e89c363a13accf698a8",
+      "Input-P1-0": "5cf5580c9cedbee3e4b11da7d11a3fffe1066e9085fdc938878b3f0e751b19c1",
+      "Input-P2-0": "88453d10f03dc67c845778bddc278f892cfa50aab453d09f00a7cb384d2351cd"
+    },
+    "identical": true
+  },
+  "protocol": {
+    "compile_flags": "-M -E ring",
+    "fixed_point": "sfix(16,31)",
+    "name": "Rep3 Ring",
+    "parties": 3,
+    "ring_bits": 64,
+    "security": "semi-honest"
+  },
+  "run_id": "calib_6",
+  "runs": {
+    "forward": {
+      "compile_command": "compile_command: env -u DEBUG python3 compile.py -M -E ring ff_prescale forward diag",
+      "dir": "results/mpc/ff/pre_scaling/SECURE-FF-PRESCALE-v1/calibration/calib_6/runs/forward",
+      "exit_status": 0,
+      "input_hashes_match_metadata": true,
+      "input_kind": "forward",
+      "input_token_counts": [
+        116992,
+        3136,
+        0
+      ],
+      "program_args": [
+        "forward",
+        "diag"
+      ],
+      "run_command": "run_command: env -u DEBUG prefix='/usr/bin/time -f %M -a -o rss_kb.txt' Scripts/ring.sh ff_prescale-forward-diag -IF /home/abdelmonem/graduation-mpc-ff/results/mpc/ff/pre_scaling/SECURE-FF-PRESCALE-v1/calibration/calib_6/inputs/forward/Input",
+      "source_and_inputs_same_experiment": true,
+      "stats": {
+        "bytecode_hash": "94d8c5c61798f3a81fcac42ffc2832105da826a37b88c0e5d30856fad8e1cb19",
+        "compile_peak_rss_mb": 52.6875,
+        "compile_wall_seconds": 0.91,
+        "compiler_estimated_vm_rounds": 783,
+        "compiler_expected_communication": "Expected communication is 1.4844 MB online and 0 MB offline.",
+        "global_data_sent_mb": 1.48457,
+        "party0_data_sent_mb": 1.10116,
+        "party0_measured_rounds": 1037,
+        "party_peak_rss_mb": [
+          22.0,
+          22.2,
+          22.2
+        ],
+        "run_time_seconds": 0.128657,
+        "run_wall_seconds": 0.19
+      }
+    },
+    "infer": {
+      "compile_command": "compile_command: env -u DEBUG python3 compile.py -M -E ring ff_prescale infer diag 8",
+      "dir": "results/mpc/ff/pre_scaling/SECURE-FF-PRESCALE-v1/calibration/calib_6/runs/infer",
+      "exit_status": 0,
+      "input_hashes_match_metadata": true,
+      "input_kind": "infer",
+      "input_token_counts": [
+        116992,
+        6272,
+        0
+      ],
+      "program_args": [
+        "infer",
+        "diag",
+        "8"
+      ],
+      "run_command": "run_command: env -u DEBUG prefix='/usr/bin/time -f %M -a -o rss_kb.txt' Scripts/ring.sh ff_prescale-infer-diag-8 -IF /home/abdelmonem/graduation-mpc-ff/results/mpc/ff/pre_scaling/SECURE-FF-PRESCALE-v1/calibration/calib_6/inputs/infer/Input",
+      "source_and_inputs_same_experiment": true,
+      "stats": {
+        "bytecode_hash": "387e96e556248193708f123fc67c623d041fc6d8c31b63b9bfad4acd8b5f4e60",
+        "compile_peak_rss_mb": 49.7265625,
+        "compile_wall_seconds": 0.93,
+        "compiler_estimated_vm_rounds": "inf",
+        "global_data_sent_mb": 11.1199,
+        "party0_data_sent_mb": 4.12828,
+        "party0_measured_rounds": 2485,
+        "party_peak_rss_mb": [
+          31.7,
+          32.0,
+          32.0
+        ],
+        "run_time_seconds": 0.291659,
+        "run_wall_seconds": 0.37
+      }
+    },
+    "infer_prod": {
+      "compile_command": "compile_command: env -u DEBUG python3 compile.py -M -E ring ff_prescale infer prod 8",
+      "dir": "results/mpc/ff/pre_scaling/SECURE-FF-PRESCALE-v1/calibration/calib_6/runs/infer_prod",
+      "exit_status": 0,
+      "input_hashes_match_metadata": true,
+      "input_kind": "infer",
+      "input_token_counts": [
+        116992,
+        6272,
+        0
+      ],
+      "program_args": [
+        "infer",
+        "prod",
+        "8"
+      ],
+      "run_command": "run_command: env -u DEBUG prefix='/usr/bin/time -f %M -a -o rss_kb.txt' Scripts/ring.sh ff_prescale-infer-prod-8 -IF /home/abdelmonem/graduation-mpc-ff/results/mpc/ff/pre_scaling/SECURE-FF-PRESCALE-v1/calibration/calib_6/inputs/infer/Input",
+      "source_and_inputs_same_experiment": true,
+      "stats": {
+        "bytecode_hash": "1edc1dd7d3eb50b270088ec18f5023d71e9b034b3b19f03ac5bdf2b8c1b1364c",
+        "compile_peak_rss_mb": 48.1015625,
+        "compile_wall_seconds": 0.95,
+        "compiler_estimated_vm_rounds": "inf",
+        "global_data_sent_mb": 11.118,
+        "party0_data_sent_mb": 4.12764,
+        "party0_measured_rounds": 2485,
+        "party_peak_rss_mb": [
+          31.5,
+          31.6,
+          31.6
+        ],
+        "run_time_seconds": 0.298573,
+        "run_wall_seconds": 0.37
+      }
+    },
+    "math": {
+      "compile_command": "compile_command: env -u DEBUG python3 compile.py -M -E ring ff_prescale math diag",
+      "dir": "results/mpc/ff/pre_scaling/SECURE-FF-PRESCALE-v1/calibration/calib_6/runs/math",
+      "exit_status": 0,
+      "input_hashes_match_metadata": true,
+      "input_kind": "math",
+      "input_token_counts": [
+        75,
+        28,
+        80
+      ],
+      "program_args": [
+        "math",
+        "diag"
+      ],
+      "run_command": "run_command: env -u DEBUG prefix='/usr/bin/time -f %M -a -o rss_kb.txt' Scripts/ring.sh ff_prescale-math-diag -IF /home/abdelmonem/graduation-mpc-ff/results/mpc/ff/pre_scaling/SECURE-FF-PRESCALE-v1/calibration/calib_6/inputs/math/Input",
+      "source_and_inputs_same_experiment": true,
+      "stats": {
+        "bytecode_hash": "f1f18a73c8bfc8a189efca88c3c7a0ef69ccbb3d31982518448b823e00d51843",
+        "compile_peak_rss_mb": 60.33203125,
+        "compile_wall_seconds": 1.58,
+        "compiler_estimated_vm_rounds": 449,
+        "compiler_expected_communication": "Expected communication is 0.693199 MB online and 0 MB offline.",
+        "global_data_sent_mb": 0.699925,
+        "party0_data_sent_mb": 0.221135,
+        "party0_measured_rounds": 709,
+        "party_peak_rss_mb": [
+          20.6,
+          20.7,
+          20.8
+        ],
+        "run_time_seconds": 0.0665464,
+        "run_wall_seconds": 0.13
+      }
+    },
+    "negative_diag": {
+      "compile_command": "compile_command: env -u DEBUG python3 compile.py -M -E ring ff_prescale negative diag 9000",
+      "dir": "results/mpc/ff/pre_scaling/SECURE-FF-PRESCALE-v1/calibration/calib_6/runs/negative_diag",
+      "exit_status": 0,
+      "input_hashes_match_metadata": true,
+      "input_kind": "negative",
+      "input_token_counts": [
+        9000,
+        0,
+        0
+      ],
+      "program_args": [
+        "negative",
+        "diag",
+        "9000"
+      ],
+      "run_command": "run_command: env -u DEBUG prefix='/usr/bin/time -f %M -a -o rss_kb.txt' Scripts/ring.sh ff_prescale-negative-diag-9000 -IF /home/abdelmonem/graduation-mpc-ff/results/mpc/ff/pre_scaling/SECURE-FF-PRESCALE-v1/calibration/calib_6/inputs/negative/Input",
+      "source_and_inputs_same_experiment": true,
+      "stats": {
+        "bytecode_hash": "4bee2d4e0b4a4865adbb4d28c6771a2ff069804a7d477b787dca1fc6fcdbf10b",
+        "compile_peak_rss_mb": 253.5078125,
+        "compile_wall_seconds": 3.69,
+        "compiler_estimated_vm_rounds": 50,
+        "compiler_expected_communication": "Expected communication is 45.1936 MB online and 0 MB offline.",
+        "global_data_sent_mb": 45.2765,
+        "party0_data_sent_mb": 15.1402,
+        "party0_measured_rounds": 198,
+        "party_peak_rss_mb": [
+          84.6,
+          84.6,
+          84.9
+        ],
+        "run_time_seconds": 0.143407,
+        "run_wall_seconds": 0.26
+      }
+    },
+    "negative_mapping": {
+      "compile_command": "compile_command: env -u DEBUG python3 compile.py -M -E ring ff_prescale negative mapping 90",
+      "dir": "results/mpc/ff/pre_scaling/SECURE-FF-PRESCALE-v1/calibration/calib_6/runs/negative_mapping",
+      "exit_status": 0,
+      "input_hashes_match_metadata": true,
+      "input_kind": "negative_mapping",
+      "input_token_counts": [
+        90,
+        90,
+        0
+      ],
+      "program_args": [
+        "negative",
+        "mapping",
+        "90"
+      ],
+      "run_command": "run_command: env -u DEBUG prefix='/usr/bin/time -f %M -a -o rss_kb.txt' Scripts/ring.sh ff_prescale-negative-mapping-90 -IF /home/abdelmonem/graduation-mpc-ff/results/mpc/ff/pre_scaling/SECURE-FF-PRESCALE-v1/calibration/calib_6/inputs/negative_mapping/Input",
+      "source_and_inputs_same_experiment": true,
+      "stats": {
+        "bytecode_hash": "7f581c03942b757fd0f05f627ae6a00d636acf7b30506eca37023203d13c5a78",
+        "compile_peak_rss_mb": 29.6015625,
+        "compile_wall_seconds": 0.1,
+        "compiler_estimated_vm_rounds": 7,
+        "compiler_expected_communication": "Expected communication is 0.0106538 MB online and 0 MB offline.",
+        "global_data_sent_mb": 0.010692,
+        "party0_data_sent_mb": 0.003804,
+        "party0_measured_rounds": 8,
+        "party_peak_rss_mb": [
+          17.0,
+          17.2,
+          17.4
+        ],
+        "run_time_seconds": 0.00185288,
+        "run_wall_seconds": 0.05
+      }
+    },
+    "negative_prod": {
+      "compile_command": "compile_command: env -u DEBUG python3 compile.py -M -E ring ff_prescale negative prod 9000",
+      "dir": "results/mpc/ff/pre_scaling/SECURE-FF-PRESCALE-v1/calibration/calib_6/runs/negative_prod",
+      "exit_status": 0,
+      "input_hashes_match_metadata": true,
+      "input_kind": "negative",
+      "input_token_counts": [
+        9000,
+        0,
+        0
+      ],
+      "program_args": [
+        "negative",
+        "prod",
+        "9000"
+      ],
+      "run_command": "run_command: env -u DEBUG prefix='/usr/bin/time -f %M -a -o rss_kb.txt' Scripts/ring.sh ff_prescale-negative-prod-9000 -IF /home/abdelmonem/graduation-mpc-ff/results/mpc/ff/pre_scaling/SECURE-FF-PRESCALE-v1/calibration/calib_6/inputs/negative/Input",
+      "source_and_inputs_same_experiment": true,
+      "stats": {
+        "bytecode_hash": "c5d10cc0080c99903f7834c14cb0555bf00533f7dac00b4f00f1d82f26a461c2",
+        "compile_peak_rss_mb": 28.8828125,
+        "compile_wall_seconds": 0.1,
+        "compiler_estimated_vm_rounds": 50,
+        "compiler_expected_communication": "Expected communication is 44.5454 MB online and 0 MB offline.",
+        "global_data_sent_mb": 44.6283,
+        "party0_data_sent_mb": 14.9241,
+        "party0_measured_rounds": 198,
+        "party_peak_rss_mb": [
+          62.7,
+          62.8,
+          62.8
+        ],
+        "run_time_seconds": 0.109703,
+        "run_wall_seconds": 0.16
+      }
+    },
+    "norm": {
+      "compile_command": "compile_command: env -u DEBUG python3 compile.py -M -E ring ff_prescale norm diag",
+      "dir": "results/mpc/ff/pre_scaling/SECURE-FF-PRESCALE-v1/calibration/calib_6/runs/norm",
+      "exit_status": 0,
+      "input_hashes_match_metadata": true,
+      "input_kind": "norm",
+      "input_token_counts": [
+        0,
+        0,
+        2432
+      ],
+      "program_args": [
+        "norm",
+        "diag"
+      ],
+      "run_command": "run_command: env -u DEBUG prefix='/usr/bin/time -f %M -a -o rss_kb.txt' Scripts/ring.sh ff_prescale-norm-diag -IF /home/abdelmonem/graduation-mpc-ff/results/mpc/ff/pre_scaling/SECURE-FF-PRESCALE-v1/calibration/calib_6/inputs/norm/Input",
+      "source_and_inputs_same_experiment": true,
+      "stats": {
+        "bytecode_hash": "d66e60ea5988df6f7dd3edd450b929e6e4ba9459348f4d207f8ffa972feb0325",
+        "compile_peak_rss_mb": 218.7421875,
+        "compile_wall_seconds": 4.97,
+        "compiler_estimated_vm_rounds": "inf",
+        "global_data_sent_mb": 1.26062,
+        "party0_data_sent_mb": 0.389656,
+        "party0_measured_rounds": 5765,
+        "party_peak_rss_mb": [
+          37.7,
+          38.1,
+          38.2
+        ],
+        "run_time_seconds": 0.56021,
+        "run_wall_seconds": 0.68
+      }
+    },
+    "normbench_v0": {
+      "compile_command": "compile_command: env -u DEBUG python3 compile.py -M -E ring ff_prescale normbench v0",
+      "dir": "results/mpc/ff/pre_scaling/SECURE-FF-PRESCALE-v1/calibration/calib_6/runs/normbench_v0",
+      "exit_status": 0,
+      "input_hashes_match_metadata": true,
+      "input_kind": "norm",
+      "input_token_counts": [
+        0,
+        0,
+        2432
+      ],
+      "program_args": [
+        "normbench",
+        "v0"
+      ],
+      "run_command": "run_command: env -u DEBUG prefix='/usr/bin/time -f %M -a -o rss_kb.txt' Scripts/ring.sh ff_prescale-normbench-v0 -IF /home/abdelmonem/graduation-mpc-ff/results/mpc/ff/pre_scaling/SECURE-FF-PRESCALE-v1/calibration/calib_6/inputs/norm/Input",
+      "source_and_inputs_same_experiment": true,
+      "stats": {
+        "bytecode_hash": "42bc3aea7853041826eddcb33e2f7cef40e7cda3ba9f991d4ab38b6fc1e91ab6",
+        "compile_peak_rss_mb": 40.6015625,
+        "compile_wall_seconds": 0.55,
+        "compiler_estimated_vm_rounds": 175,
+        "compiler_expected_communication": "Expected communication is 0.266804 MB online and 0 MB offline.",
+        "global_data_sent_mb": 0.269418,
+        "party0_data_sent_mb": 0.074758,
+        "party0_measured_rounds": 277,
+        "party_peak_rss_mb": [
+          18.3,
+          18.3,
+          18.4
+        ],
+        "run_time_seconds": 0.024331,
+        "run_wall_seconds": 0.07
+      }
+    },
+    "normbench_v1": {
+      "compile_command": "compile_command: env -u DEBUG python3 compile.py -M -E ring ff_prescale normbench v1",
+      "dir": "results/mpc/ff/pre_scaling/SECURE-FF-PRESCALE-v1/calibration/calib_6/runs/normbench_v1",
+      "exit_status": 0,
+      "input_hashes_match_metadata": true,
+      "input_kind": "norm",
+      "input_token_counts": [
+        0,
+        0,
+        2432
+      ],
+      "program_args": [
+        "normbench",
+        "v1"
+      ],
+      "run_command": "run_command: env -u DEBUG prefix='/usr/bin/time -f %M -a -o rss_kb.txt' Scripts/ring.sh ff_prescale-normbench-v1 -IF /home/abdelmonem/graduation-mpc-ff/results/mpc/ff/pre_scaling/SECURE-FF-PRESCALE-v1/calibration/calib_6/inputs/norm/Input",
+      "source_and_inputs_same_experiment": true,
+      "stats": {
+        "bytecode_hash": "683ae358b47c60d64cc917847ebc182e27229518006a88f581bde6c4ded7d1bf",
+        "compile_peak_rss_mb": 43.48046875,
+        "compile_wall_seconds": 0.62,
+        "compiler_estimated_vm_rounds": "inf",
+        "global_data_sent_mb": 0.86788,
+        "party0_data_sent_mb": 0.267304,
+        "party0_measured_rounds": 521,
+        "party_peak_rss_mb": [
+          19.1,
+          19.2,
+          19.3
+        ],
+        "run_time_seconds": 0.048341,
+        "run_wall_seconds": 0.1
+      }
+    }
+  },
+  "scope_note": "pre-scaling validation on public synthetic/MNIST-test fixtures with plaintext-trained model weights; NOT Stage C completion",
+  "software": {
+    "cpus": 8,
+    "mp_spdz_commit": "113c4e47dd94bca9ecab029d2f0abe649bea5c52",
+    "mp_spdz_tag": "v0.4.4",
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "python": "3.14.4",
+    "replicated_ring_party_sha256": "74bd334759b89aa1a9e69b31d6572b9f11bf755835c0f49674289fd8057588b4"
+  },
+  "source_sha256": {
+    "configs/ff.yaml": "a671de2298484adcc384514dede45726f4f6ebb868a915c3f73082ce83a194c9",
+    "configs/ff_prescale.yaml": "a0c4bf07e603d16f2010facd2dda8896271ea9c13ffe448480d1cf8f820122cc",
+    "configs/mpc.yaml": "45a77d796923e4e5e65b1cc368d0569ffd4ce6eb76965df3bbe1cb7cef1435f9",
+    "mpc/programs/ff/ff_prescale.mpc": "91cc13487dcd944c09ccf9e33980b00cce8060f368e3c123c60a90d1b48dd188",
+    "mpc/programs/ff/ff_tiny.mpc": "1e5fde6e0f9ee34e19abd1319b113676b7fdbf310868c6c31db37bc9c566c409",
+    "scripts/ff_prescale_audit.py": "2305283bb6e888d0b581a43e2e36f57ec58e4419652a4e10bf11629c84864282",
+    "scripts/ff_prescale_experiment.py": "1ede5ff05881dcb77a25972fc7118a13bab601edfeb712ab2eca535c3905ef0e",
+    "scripts/prepare_ff_prescale.py": "643a149ba74a3be9e44f67c00d2ea76593b84553276df9c90dabf72fdcf77384",
+    "scripts/reference/ff_prescale_reference.py": "348258fd2a590c35e74c32f49db9f39d88c7faff3ab073498a92cee14a3f39c9",
+    "scripts/run_ff_prescale.sh": "80a5e4932898865191064b07143456e98b40f43a89cdef00c92d229b3782fe7e",
+    "scripts/verify/verify_ff_prescale.py": "84865a2dbe6c6d763e4945d5c5eeb587f2b5c3e5704de3747e851fa57914ca1b",
+    "src/baselines/ff.py": "54dbd56dbc541adf7f1a413337720673f4b10baff40b9c90ae8a899d56021ea4",
+    "tests/test_ff_prescale_program.py": "533a6afc4a7f2157cf8718be8b411a39d505687f45378aa14328ff8b3c742572",
+    "tests/test_ff_prescale_ranges.py": "b929e4c43e627834b50144676d55307e858b58187497e224260b5f19634b103d",
+    "tests/test_ff_prescale_reference.py": "bedcbff9df70f82f83f69da44a720e55a329f6661ea4d5b2972a7b0d76757a57",
+    "tests/test_ff_prescale_verification.py": "173970fdf3055a64a9d73ac5f5a54c6a4cdc89db57bde4cbf05b8f0d0a932fc1"
+  },
+  "tests": {},
+  "verification": {
+    "command": "/usr/bin/python3 scripts/verify/verify_ff_prescale.py --run-dir results/mpc/ff/pre_scaling/SECURE-FF-PRESCALE-v1/calibration/calib_6/runs --model /home/abdelmonem/graduation-mpc-ff/results/mpc/ff/pre_scaling/SECURE-FF-PRESCALE-v1/audit/ff_model_seed42.json --images /home/abdelmonem/graduation-mpc-ff/results/mpc/ff/pre_scaling/SECURE-FF-PRESCALE-v1/audit/mnist_test_subset_seed42.json --json-out results/mpc/ff/pre_scaling/SECURE-FF-PRESCALE-v1/calibration/calib_6/verification/verification.json --report-only",
+    "exit_status": 0,
+    "failed": [
+      "P01:v0_defect:single_2^-9",
+      "P05:g1",
+      "P07:scores:0",
+      "P07:scores:1",
+      "P07:scores:2",
+      "P07:scores:3",
+      "P07:scores:4",
+      "P07:scores:5",
+      "P07:scores:6",
+      "P07:scores:7"
+    ],
+    "report": "results/mpc/ff/pre_scaling/SECURE-FF-PRESCALE-v1/calibration/calib_6/verification/verification.json",
+    "tests": 82
+  }
+}

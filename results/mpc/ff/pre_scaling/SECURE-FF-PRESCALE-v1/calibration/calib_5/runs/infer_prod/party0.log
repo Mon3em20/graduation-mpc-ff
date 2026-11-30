@@ -1,0 +1,7 @@
+Trying to run 64-bit computation
+AGG.pred=[2, 1, 1, 3, 7, 6, 8, 3]
+The following benchmarks are including preprocessing (offline phase).
+Time = 0.321898 seconds 
+Data sent = 4.12764 MB in ~2485 rounds (party 0 only; use '-v' for more details)
+Global data sent = 11.118 MB (all parties)
+The computation domain is too small for low-round truncation; it would need to have at least 103 bits.

@@ -1,0 +1,30 @@
+{
+ "run_dir": "results/mpc/ff/pre_scaling/SECURE-FF-PRESCALE-v1/calibration/calib_10",
+ "exit": {
+  "norm": 0,
+  "normbench_v0": 0,
+  "normbench_v1": 0,
+  "math": 0,
+  "negative_mapping": 0,
+  "negative_diag": 0,
+  "negative_prod": 0,
+  "forward": 0,
+  "infer": 0,
+  "infer_prod": 0
+ },
+ "verification_failed": [
+  "P01:v0_defect:single_2^-10",
+  "P05:g1",
+  "P05:g2",
+  "P06:norm1_unit",
+  "P07:scores:0",
+  "P07:scores:1",
+  "P07:scores:2",
+  "P07:scores:3",
+  "P07:scores:4",
+  "P07:scores:5",
+  "P07:scores:6",
+  "P07:scores:7"
+ ],
+ "player_data_identical": true
+}

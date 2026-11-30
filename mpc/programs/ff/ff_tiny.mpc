@@ -1,0 +1,301 @@
+"""SECURE-FF-TINY-v1: tiny secure Forward-Forward correctness prototype.
+
+Compile-time arguments (program.args):
+    ff_tiny components          - component tests (ReLU, softplus/sigmoid, L2 norm)
+    ff_tiny train diag          - 2-3-2 layer-wise FF training, intermediates opened
+    ff_tiny train prod          - same computation, only aggregates opened
+
+Network 2-3-2, batch of B=2 positive + B=2 negative examples, two local SGD
+updates per layer.  Every value below comes from a secret input file, so no
+secure operation is constant-folded.  Public compile-time constants are only
+the architecture, threshold theta=2.0 and learning rate 0.05.
+
+Input ownership / consumption order (text input, one token per value):
+    party 0: W1[2x3] row-major, b1[3], W2[3x2] row-major, b2[2]   (the model)
+    party 1: positive batch  x_pos[2x2] row-major                 (positives)
+    party 2: negative batch  x_neg[2x2] row-major                 (negatives)
+components mode:
+    party 0: relu_in[8]
+    party 1: softplus_in[17]
+    party 2: norm_in[6x3] row-major
+
+The negative batch is simply SUPPLIED by party 2 in this fixture.  Secure
+generation of negative labels is NOT implemented or validated here.
+
+Algorithm (mirrors src/baselines/ff.py::train_layer_epoch):
+    z = x W + b,  h = relu(z),  g = sum_j h_j^2   (pre-normalization)
+    L = mean(softplus(theta - g_pos)) + mean(softplus(g_neg - theta))
+    dL/dz_ij = coef_i * 2 h_ij  with coef_pos = -sigmoid(theta-g)/B,
+               coef_neg = +sigmoid(g-theta)/B   (h_ij = 0 where z_ij <= 0)
+    W -= lr * x^T dz,  b -= lr * colsum(dz)       (layer-local, no BP)
+    next-layer input = h / ||h||_2 (all-zero row -> zero row)
+"""
+import math
+from Compiler.library import print_ln, print_str
+from Compiler.mpc_math import log_fx, exp2_fx, sqrt
+
+sfix.set_precision(16, 31)
+print_float_precision(7)
+
+MODE = program.args[1]
+DIAG = len(program.args) > 2 and program.args[2] == 'diag'
+assert MODE in ('components', 'train')
+
+THETA = 2.0                 # public hyper-parameter (configs/ff.yaml)
+LR = cfix(0.05)             # public hyper-parameter of the tiny fixture
+UPDATES = 2                 # local SGD updates per layer
+B = 2                       # examples per branch
+ROWS = 2 * B                # rows 0..B-1 positive, B..2B-1 negative
+DIMS = [2, 3, 2]
+LOG2E = math.log(math.e, 2)
+INV_B = cfix(1.0 / B)       # exactly representable
+
+
+# --------------------------------------------------------------------------
+# Secure building blocks
+# --------------------------------------------------------------------------
+def secure_relu_and_mask(z):
+    """Strict-positive ReLU (PyTorch semantics: derivative 0 at z == 0).
+    Returns (h, mask) where mask = (z > 0) is a secret 0/1 value."""
+    mask = z > 0
+    return z * mask, mask
+
+
+def softplus_and_sigmoid(u):
+    """Stable softplus(u) = relu(u) + log(1 + e^{-|u|}) and
+    sigmoid(u) = 1/(1+e^{-|u|}) if u > 0 else e^{-|u|}/(1+e^{-|u|}).
+    Only exp of a non-positive argument is evaluated, so there is no
+    overflow; exp2_fx(zero_output=True) returns 0 for exponents below the
+    representable range (|u| beyond ~11 underflows to the sfix zero)."""
+    pos = u > 0
+    a = pos.if_else(u, -u)                      # |u|
+    e = exp2_fx(-a * LOG2E, True)   # e^{-|u|} in (0, 1]
+    d = 1 + e                                   # in [1, 2]
+    inv = 1 / d                                 # secure division
+    softplus = pos.if_else(u, 0) + log_fx(d, math.e)
+    sigmoid = pos.if_else(inv, e * inv)
+    return softplus, sigmoid
+
+
+def l2_scale(g):
+    """Per-row scale 1/sqrt(g), and 0 when g == 0.
+
+    PyTorch: h / max(||h||, 1e-6).  Every non-zero sfix(16,31) value has
+    magnitude >= 2^-16 > 1e-6, so the eps clamp can only matter for an
+    all-zero row, whose result is 0 either way.  g (= ||h||^2) is already
+    available from the goodness computation.
+
+    MP-SPDZ's sqrt() followed by division has ~3e-4 relative error (measured:
+    sqrt(25) = 5.0018), so one Newton step y <- y (1.5 - 0.5 g y^2) is added;
+    it brings the scale to within a few ulp (measured)."""
+    nonzero = g > 0
+    safe = nonzero.if_else(g, 1)                # avoid sqrt(0)/division by 0
+    y0 = 1 / sqrt(safe)
+    # (safe * y0) * y0 keeps every intermediate near 1 (avoids squaring a
+    # small y0, which would lose relative precision).
+    y1 = y0 * (1.5 - 0.5 * ((safe * y0) * y0))
+    return nonzero.if_else(y1, 0)
+
+
+def row_dot_self(M, r, cols):
+    v = M.get_vector(r * cols, cols)
+    return v.dot(v)                             # one truncation per row
+
+
+def show(name, value):
+    print_ln('%s=%s', name, value)
+
+
+def mat_list(M, rows, cols):
+    return [[M[i][j].reveal() for j in range(cols)] for i in range(rows)]
+
+
+def vec_list(A, n):
+    return [A[i].reveal() for i in range(n)]
+
+
+# --------------------------------------------------------------------------
+# components mode
+# --------------------------------------------------------------------------
+if MODE == 'components':
+    # A. ReLU on secret inputs: negative, exact zero, positive.
+    zin = sfix.Array(8)
+    zin.input_from(0, binary=False)
+    h, m = secure_relu_and_mask(zin.get_vector())
+    show('C.relu_in', vec_list(zin, 8))
+    show('C.relu_out', [h[i].reveal() for i in range(8)])
+    show('C.relu_mask', [m[i].reveal() for i in range(8)])
+
+    # B. softplus / sigmoid over a secret grid (stable formulation).
+    N_SP = 17
+    uin = sfix.Array(N_SP)
+    uin.input_from(1, binary=False)
+    sp, sg = softplus_and_sigmoid(uin.get_vector())
+    show('C.sp_in', vec_list(uin, N_SP))
+    show('C.softplus', [sp[i].reveal() for i in range(N_SP)])
+    show('C.sigmoid', [sg[i].reveal() for i in range(N_SP)])
+
+    # C. goodness + L2 normalisation of six secret rows (incl. all-zero).
+    N_ROWS, N_COLS = 6, 3
+    nin = sfix.Matrix(N_ROWS, N_COLS)
+    nin.input_from(2, binary=False)
+    G = sfix.Array(N_ROWS)
+    for r in range(N_ROWS):
+        G[r] = row_dot_self(nin, r, N_COLS)
+    scale = l2_scale(G.get_vector())
+    out = sfix.Matrix(N_ROWS, N_COLS)
+    for r in range(N_ROWS):
+        out.assign_vector(
+            nin.get_vector(r * N_COLS, N_COLS) * scale[r], r * N_COLS)
+    show('C.norm_in', mat_list(nin, N_ROWS, N_COLS))
+    show('C.goodness', vec_list(G, N_ROWS))
+    show('C.scale', [scale[i].reveal() for i in range(N_ROWS)])
+    show('C.norm_out', mat_list(out, N_ROWS, N_COLS))
+
+# --------------------------------------------------------------------------
+# train mode
+# --------------------------------------------------------------------------
+else:
+    # Persistent model state (secret).  Weights are [input, output].
+    W = [sfix.Matrix(DIMS[l], DIMS[l + 1]) for l in range(2)]
+    bias = [sfix.Array(DIMS[l + 1]) for l in range(2)]
+    for l in range(2):
+        W[l].input_from(0, binary=False)
+        bias[l].input_from(0, binary=False)
+
+    # Inputs of layer 1: rows 0..B-1 = positive (party 1), B..2B-1 = negative
+    # (party 2).
+    X1 = sfix.Matrix(ROWS, DIMS[0])
+    xp = sfix.Matrix(B, DIMS[0])
+    xn = sfix.Matrix(B, DIMS[0])
+    xp.input_from(1, binary=False)
+    xn.input_from(2, binary=False)
+    X1.assign_vector(xp.get_vector(), 0)
+    X1.assign_vector(xn.get_vector(), B * DIMS[0])
+
+    def forward(X, l, Z, H, M):
+        """Z = X W + b ; H = relu(Z) ; M = (Z > 0)."""
+        cols = DIMS[l + 1]
+        Z.assign_vector(X.direct_mul(W[l]))
+        for r in range(ROWS):
+            Z.assign_vector(Z.get_vector(r * cols, cols) + bias[l].get_vector(),
+                            r * cols)
+        h, m = secure_relu_and_mask(Z.get_vector())
+        H.assign_vector(h)
+        M.assign_vector(m)
+
+    def goodness(H, G, cols):
+        for r in range(ROWS):
+            G[r] = row_dot_self(H, r, cols)
+
+    def layer_update(X, l, tag):
+        """One local FF SGD step for layer l on the (frozen-input) batch X."""
+        din, dout = DIMS[l], DIMS[l + 1]
+        Z = sfix.Matrix(ROWS, dout)
+        H = sfix.Matrix(ROWS, dout)
+        M = sint.Matrix(ROWS, dout)
+        G = sfix.Array(ROWS)
+        forward(X, l, Z, H, M)
+        goodness(H, G, dout)                      # BEFORE normalisation
+
+        # u = [theta - g_pos ; g_neg - theta]
+        U = sfix.Array(ROWS)
+        U.assign_vector(THETA - G.get_vector(0, B), 0)
+        U.assign_vector(G.get_vector(B, B) - THETA, B)
+        sp, sg = softplus_and_sigmoid(U.get_vector())
+        SP = sfix.Array(ROWS)
+        SG = sfix.Array(ROWS)
+        SP.assign_vector(sp)
+        SG.assign_vector(sg)
+        loss = (sum(SP[i] for i in range(ROWS))) * INV_B
+
+        # dg coefficient: -sigmoid(theta-g+)/B on positives, +sigmoid(g- -theta)/B
+        # on negatives; times 2 for d g / d h = 2h.
+        dZ = sfix.Matrix(ROWS, dout)
+        for r in range(ROWS):
+            sign = -1 if r < B else 1
+            coef = SG[r] * (sign * 2 * INV_B)
+            dZ.assign_vector(H.get_vector(r * dout, dout) * coef, r * dout)
+            # h_ij is already 0 where z_ij <= 0, so the strict-positive ReLU
+            # derivative is implied; mask kept for the diagnostic below.
+
+        dW = sfix.Matrix(din, dout)
+        db = sfix.Array(dout)
+        dW.assign_vector(X.direct_trans_mul(dZ))       # [din x dout]
+        total = dZ.get_vector(0, dout)
+        for r in range(1, ROWS):
+            total = total + dZ.get_vector(r * dout, dout)
+        db.assign_vector(total)
+
+        if DIAG:
+            show(tag + '.z', mat_list(Z, ROWS, dout))
+            show(tag + '.mask', mat_list(M, ROWS, dout))
+            show(tag + '.h', mat_list(H, ROWS, dout))
+            show(tag + '.g', vec_list(G, ROWS))
+            show(tag + '.u', vec_list(U, ROWS))
+            show(tag + '.softplus', vec_list(SP, ROWS))
+            show(tag + '.sigmoid', vec_list(SG, ROWS))
+            show(tag + '.dz', mat_list(dZ, ROWS, dout))
+            show(tag + '.dW', mat_list(dW, din, dout))
+            show(tag + '.db', vec_list(db, dout))
+
+        # SGD on persistent state.
+        W[l].assign_vector(W[l].get_vector() - dW.get_vector() * LR)
+        bias[l].assign_vector(bias[l].get_vector() - db.get_vector() * LR)
+        if DIAG:
+            show(tag + '.W_new', mat_list(W[l], din, dout))
+            show(tag + '.b_new', vec_list(bias[l], dout))
+        return loss
+
+    def frozen_forward_normalized(X, l, tag):
+        """Forward through the (now frozen) layer l and L2-normalise."""
+        dout = DIMS[l + 1]
+        Z = sfix.Matrix(ROWS, dout)
+        H = sfix.Matrix(ROWS, dout)
+        M = sint.Matrix(ROWS, dout)
+        G = sfix.Array(ROWS)
+        forward(X, l, Z, H, M)
+        goodness(H, G, dout)
+        scale = l2_scale(G.get_vector())
+        N = sfix.Matrix(ROWS, dout)
+        for r in range(ROWS):
+            N.assign_vector(H.get_vector(r * dout, dout) * scale[r], r * dout)
+        if DIAG:
+            show(tag + '.final_h', mat_list(H, ROWS, dout))
+            show(tag + '.final_g', vec_list(G, ROWS))
+            show(tag + '.norm', mat_list(N, ROWS, dout))
+        return N, G
+
+    # ---- layer 1, then freeze, then layer 2 ----
+    last_loss = []
+    X = X1
+    for l in range(2):
+        for u in range(UPDATES):
+            loss = layer_update(X, l, 'L%dU%d' % (l + 1, u + 1))
+            if DIAG:
+                show('L%dU%d.loss' % (l + 1, u + 1), loss.reveal())
+        # Aggregate local loss of the LAST update (a batch-mean scalar).
+        last_loss.append(loss)
+        N, _ = frozen_forward_normalized(X, l, 'L%d' % (l + 1))
+        X = N
+    if DIAG:
+        for l in range(2):
+            show('L%d.W_final' % (l + 1), mat_list(W[l], DIMS[l], DIMS[l + 1]))
+            show('L%d.b_final' % (l + 1), vec_list(bias[l], DIMS[l + 1]))
+
+    # ---- inference: score = g_layer1 + g_layer2 for each candidate ----
+    score = sfix.Array(ROWS)
+    score.assign_all(0)
+    X = X1
+    for l in range(2):
+        N, G = frozen_forward_normalized(X, l, 'INF%d' % (l + 1))
+        score.assign_vector(score.get_vector() + G.get_vector())
+        X = N
+    wins = [score[i] > score[B + i] for i in range(B)]
+    if DIAG:
+        show('INF.score', vec_list(score, ROWS))
+        show('INF.pos_wins', [w.reveal() for w in wins])
+    # Aggregates (the only values opened in prod mode).
+    show('AGG.layer1_loss', last_loss[0].reveal())
+    show('AGG.layer2_loss', last_loss[1].reveal())
+    show('AGG.pos_wins', sum(wins).reveal())

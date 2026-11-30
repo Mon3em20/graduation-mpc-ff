@@ -1,0 +1,10 @@
+$ /home/abdelmonem/venvs/mp-spdz-ml/bin/python -m unittest tests.test_ff_tiny_reference tests.test_ff_tiny_program tests.test_ff_tiny_verification
+
+--- stderr ---
+.s......................................
+----------------------------------------------------------------------
+Ran 40 tests in 8.442s
+
+OK (skipped=1)
+
+exit_status: 0

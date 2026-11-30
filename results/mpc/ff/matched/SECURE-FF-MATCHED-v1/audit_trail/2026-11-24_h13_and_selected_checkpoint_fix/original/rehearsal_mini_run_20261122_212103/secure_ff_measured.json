@@ -1,0 +1,133 @@
+{
+  "mp_spdz_time_seconds": 1.90464,
+  "party0_data_sent_mb": 35.0012,
+  "party0_runtime_rounds": 14344,
+  "global_data_sent_mb": 121.934,
+  "run_wall_seconds": {
+    "run_wall_seconds": "2.39"
+  },
+  "compile": {
+    "compile_wall_seconds": "15.98",
+    "compile_peak_rss_kb": "688060"
+  },
+  "party_peak_rss_mb": [
+    119.1,
+    119.1,
+    119.9
+  ],
+  "phases": {
+    "layer1_training_epoch": [
+      {
+        "seconds": 0.2247598,
+        "mb": 10.16031,
+        "rounds": 1341,
+        "cpu": 0.2117564,
+        "comm_seconds": 0.1498236
+      },
+      {
+        "seconds": 0.22521370000000002,
+        "mb": 10.1091,
+        "rounds": 1339,
+        "cpu": 0.2138451,
+        "comm_seconds": 0.15424870000000002
+      }
+    ],
+    "layer2_training_epoch": [
+      {
+        "seconds": 0.3030528,
+        "mb": 2.846246,
+        "rounds": 2833,
+        "cpu": 0.2966398,
+        "comm_seconds": 0.2740229
+      },
+      {
+        "seconds": 0.3407639,
+        "mb": 2.846246,
+        "rounds": 2833,
+        "cpu": 0.32619279999999995,
+        "comm_seconds": 0.30176980000000003
+      }
+    ],
+    "validation_inference": [
+      {
+        "seconds": 0.258599,
+        "mb": 2.596254,
+        "rounds": 1940,
+        "cpu": 0.2517267,
+        "comm_seconds": 0.2191847
+      },
+      {
+        "seconds": 0.2341452,
+        "mb": 2.596254,
+        "rounds": 1940,
+        "cpu": 0.220348,
+        "comm_seconds": 0.19692969999999999
+      }
+    ],
+    "test_inference": [
+      {
+        "seconds": 0.2554088,
+        "mb": 2.596254,
+        "rounds": 1940,
+        "cpu": 0.2431461,
+        "comm_seconds": 0.2116048
+      }
+    ]
+  },
+  "phase_totals": {
+    "layer1_training_epoch": {
+      "seconds": 0.4499735,
+      "mb": 20.26941,
+      "rounds": 2680
+    },
+    "layer2_training_epoch": {
+      "seconds": 0.6438167,
+      "mb": 5.692492,
+      "rounds": 5666
+    },
+    "validation_inference": {
+      "seconds": 0.4927442,
+      "mb": 5.192508,
+      "rounds": 3880
+    },
+    "test_inference": {
+      "seconds": 0.2554088,
+      "mb": 2.596254,
+      "rounds": 1940
+    }
+  },
+  "training_loss_per_sample": [
+    {
+      "layer": 1,
+      "epoch": 1,
+      "loss": 1.9614532
+    },
+    {
+      "layer": 1,
+      "epoch": 2,
+      "loss": 1.5389282
+    },
+    {
+      "layer": 2,
+      "epoch": 1,
+      "loss": 2.064828
+    },
+    {
+      "layer": 2,
+      "epoch": 2,
+      "loss": 2.047934
+    }
+  ],
+  "validation_accuracy_pct": [
+    {
+      "epoch": 1,
+      "accuracy": 20.0
+    },
+    {
+      "epoch": 2,
+      "accuracy": 20.0
+    }
+  ],
+  "test_accuracy_pct": 20.0,
+  "scope_note": "`mp_spdz_time_seconds` is the MP-SPDZ `Time` line (includes preprocessing: the run uses on-demand preprocessing); phase deltas come from the timer lines (party 0, cumulative differences, MB/rounds are party-0 counters); wall time is the external /usr/bin/time of ring.sh; none of these are interchangeable"
+}

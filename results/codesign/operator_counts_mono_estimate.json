@@ -1,0 +1,36 @@
+{
+ "training": {
+  "cmp": 6850000,
+  "mul": 12800000,
+  "trunc_const": 47820800,
+  "exp2": 500000,
+  "div": 50000,
+  "log": 0,
+  "sqrt": 0,
+  "eq6": 250000,
+  "rand_bits": 0,
+  "macs": 6028800000,
+  "matmul_out": 37159200
+ },
+ "inference": {
+  "cmp": 1590000,
+  "mul": 1536000,
+  "exp2": 0,
+  "div": 0,
+  "macs": 715776000
+ },
+ "total": {
+  "trunc_const": 47820800,
+  "rand_bits": 0,
+  "matmul_out": 37159200,
+  "log": 0,
+  "sqrt": 0,
+  "cmp": 8440000,
+  "mul": 14336000,
+  "div": 50000,
+  "eq6": 250000,
+  "macs": 6744576000,
+  "exp2": 500000
+ },
+ "note": "estimate from the algorithm; epochs = 5; both layers updated jointly so 200 updates (FF baseline: 400)"
+}

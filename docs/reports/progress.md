@@ -3,6 +3,13 @@
 This report uses the official proposal stages and the preserved repository
 evidence as of 2026-11-03.
 
+> **Historical snapshot (added 2026-11-24).** The statements below are dated
+> 2026-11-03 and are kept unchanged. They have since been superseded: the matched
+> Secure BP run (`SECURE-BP-MATCHED-v1`, 2026-11-15) and the Secure FF stages up to
+> the full-size `SECURE-FF-MATCHED-v1` seed-42 run (2026-11-22) were executed. The
+> current status is in the root [`README.md`](../../README.md) and in
+> [`secure_ff_implementation_readiness.md`](secure_ff_implementation_readiness.md).
+
 ## Matched Secure BP preparation
 
 **Status: IMPLEMENTED, EXECUTION NOT YET CLAIMED.**

@@ -1,0 +1,18 @@
+{
+  "experiment_id": "SECURE-FF-PRESCALE-v1",
+  "mode": "norm",
+  "program_args": [
+    "norm",
+    "diag"
+  ],
+  "sha256": {
+    "Input-P0-0": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Input-P1-0": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Input-P2-0": "c681f6eef0ebebc4b3c5baed1c5c8ed2dac078096f03026c398ef5a52ca7a45c"
+  },
+  "token_counts": [
+    0,
+    0,
+    2432
+  ]
+}

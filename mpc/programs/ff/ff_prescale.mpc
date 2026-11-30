@@ -1,0 +1,362 @@
+"""SECURE-FF-PRESCALE-v1: pre-scaling validation components for Secure FF.
+
+Separate from ff_tiny.mpc (Tiny v1 evidence is untouched).  One source, several
+compile-time modes (program.args):
+
+  norm diag            old (Tiny v1) and new stable (batched, max-scaled) L2 normalisation on 19 secret rows x 128
+  normbench v0|v1      same normalisation of the 19 rows, only a checksum is opened (cost)
+  math diag            softplus/sigmoid grid, reciprocal-sqrt grid, secure argmax tie tests
+  negative diag|prod|mapping N   secure negative-label generation y- = (y + r) mod 10, r secret in 1..9
+  forward diag         784-128-128 forward smoke: 2 positive + 2 negative rows (supplied inputs)
+  infer diag|prod K    secure 10-candidate all-layer inference of K images (one batched forward of 10*K rows)
+
+Everything tested is a SECRET input; no secure operation is constant-folded.
+Public constants: architecture, theta, number of rows/tries.  `diag` modes open
+intermediates ON PUBLIC SYNTHETIC FIXTURES for verification only (documented in
+docs/reports/secure_ff_prescaling.md); `prod` modes open only the listed AGG.* values.
+
+Input ownership / order (text input; every party reads Input-P<i>-0 given by -IF):
+  norm / normbench : P2: 19 x 128 values row-major
+  math             : P0: 65+... softplus grid ; P1: rsqrt grid ; P2: argmax rows (10 values each)
+  negative         : P0: N labels (integers) ; mapping test only: P1: N offsets (public synthetic)
+  forward / infer  : P0: W1[784x128] b1[128] W2[128x128] b2[128]  (model, [input, output] layout)
+                     P1: images (rows x 784) ;  forward also P2: negative labels, see below
+"""
+import math
+from Compiler.library import print_ln, for_range, for_range_opt
+from Compiler.mpc_math import log_fx, exp2_fx, sqrt, InvertSqrt
+
+sfix.set_precision(16, 31)
+print_float_precision(7)
+
+MODE = program.args[1]
+SUB = program.args[2] if len(program.args) > 2 else ''
+DIAG = SUB == 'diag'
+LOG2E = math.log(math.e, 2)
+C = 128                      # hidden width
+THETA = 2.0
+
+
+def show(name, value):
+    print_ln('%s=%s', name, value)
+
+
+def lst(v, n):
+    return [v[i].reveal() for i in range(n)]
+
+
+# ---------------------------------------------------------------------------
+# Normalisation
+# ---------------------------------------------------------------------------
+def rsqrt_newton(s):
+    """1/sqrt(s) for s > 0: MP-SPDZ sqrt + division, then one Newton step."""
+    y0 = 1 / sqrt(s)
+    return y0 * (1.5 - 0.5 * ((s * y0) * y0))
+
+
+def l2_normalize_v0(h, cols):
+    """Tiny v1 scheme: g = h.h with ONE truncation, scale = 1/sqrt(g), 0 if g == 0.
+    FAILS for small activations: g is rounded to 2^-16 resolution, so a non-zero
+    vector with sum(h^2) < 2^-17 gets g = 0 and is normalised to the zero vector."""
+    g = h.dot(h)
+    nz = g > 0
+    safe = nz.if_else(g, 1)
+    return h * nz.if_else(rsqrt_newton(safe), 0)
+
+
+def rows_max_abs(H, rows, cols):
+    """max_j |H[i][j]| for every row i at once (secret comparisons only, nothing opened).
+
+    Batched on purpose: the matrix is transposed so a binary tree over the `cols`
+    columns compares whole `rows`-wide vectors; the number of communication rounds is
+    then independent of `rows` (log2(cols) comparison layers)."""
+    assert cols & (cols - 1) == 0
+    v = H.get_vector()
+    A = sfix.Matrix(rows, cols)
+    A.assign_vector((v < 0).if_else(-v, v))
+    T = A.transpose()                              # T[j] = column j of A, rows wide
+    n = cols
+    while n > 1:
+        half = n // 2
+        x = T.get_vector(0, half * rows)
+        y = T.get_vector(half * rows, half * rows)
+        T.assign_vector((x > y).if_else(x, y), 0)
+        n = half
+    return T.get_vector(0, rows)
+
+
+def l2_normalize_rows_v1(H, rows, cols):
+    """Stable max-scaled L2 normalisation (PRESCALE-v1) of every row of H.
+
+      m = max|h|  (secret);  nz = (m > 0)
+      c = 2^8 if m < 2^-8 else 1      exact power-of-two prescale (m*c in [2^-8, 2^14))
+      u = (h c) * (1/(m c))           components of u in [-1, 1], max |u| ~ 1
+      s = u.u in [~1, cols]           no loss of the squared norm
+      out = u / sqrt(s)               (zero vector when m == 0)
+
+    1/(m c) <= 2^8 never overflows sfix(16,31) (|x| < 2^14).  Its relative error (up to
+    a few percent for m > 1000, where 1/m is only a few ulp) scales u uniformly and
+    cancels in u / ||u||.  Nothing is opened; only secret selects (if_else) and secret
+    arithmetic are used.  Returns a new rows x cols sfix Matrix."""
+    m = rows_max_abs(H, rows, cols)
+    nz = m > 0
+    small = m < 2.0 ** -8
+    c = 1 + 255 * small                           # sint 1 or 256
+    ms = nz.if_else(m * c, 1)                     # avoid 1/0 for all-zero rows
+    factor = (1 / ms) * c
+    F = sfix.Matrix(rows, cols)
+    for r in range(rows):
+        F.assign_vector(factor[r].expand_to_vector(cols), r * cols)
+    U = sfix.Matrix(rows, cols)
+    U.assign_vector(H.get_vector() * F.get_vector())
+    S = sfix.Array(rows)
+    for r in range(rows):
+        u = U.get_vector(r * cols, cols)
+        S[r] = u.dot(u)                           # one truncation per row, s >= ~1
+    y = rsqrt_newton(nz.if_else(S.get_vector(), 1))
+    N = sfix.Matrix(rows, cols)
+    for r in range(rows):
+        N.assign_vector(U.get_vector(r * cols, cols) * y[r].expand_to_vector(cols), r * cols)
+    return N
+
+
+def l2_normalize_rows_v0(H, rows, cols):
+    N = sfix.Matrix(rows, cols)
+    for r in range(rows):
+        N.assign_vector(l2_normalize_v0(H.get_vector(r * cols, cols), cols), r * cols)
+    return N
+
+
+# ---------------------------------------------------------------------------
+# Softplus / sigmoid (same formulation as ff_tiny.mpc)
+# ---------------------------------------------------------------------------
+def softplus_and_sigmoid(u):
+    pos = u > 0
+    a = pos.if_else(u, -u)
+    e = exp2_fx(-a * LOG2E, True)          # e^{-|u|}; positional arg: sfix_cisc function
+    d = 1 + e
+    inv = 1 / d
+    return pos.if_else(u, 0) + log_fx(d, math.e), pos.if_else(inv, e * inv)
+
+
+# ---------------------------------------------------------------------------
+# Secure argmax with a defined tie rule: lowest index wins (like torch/numpy argmax)
+# ---------------------------------------------------------------------------
+def argmax_first(x, n):
+    best_val = x[0]
+    best_idx = sint(0)
+    for i in range(1, n):
+        better = x[i] > best_val               # strict: ties keep the earlier index
+        best_val = better.if_else(x[i], best_val)
+        best_idx = better.if_else(i, best_idx)
+    return best_idx
+
+
+# ---------------------------------------------------------------------------
+# Secure negative label generation
+# ---------------------------------------------------------------------------
+N_BITS, TRIES = 8, 10
+MOD9_WEIGHTS = [pow(2, i, 9) for i in range(N_BITS)]     # 2^i mod 9
+
+
+def secure_offsets(n):
+    """n secret offsets r_i uniform on {1,...,9}, no party learns them.
+
+    Randomness: sint.get_random_bit() = BIT instruction; in Rep3 Ring each
+    bit is the XOR of bits contributed by two parties (Protocols/ReplicatedPrep.hpp,
+    buffer_ring_bits_without_check) -> hidden from any single semi-honest party.
+    Exact uniformity by rejection sampling on 8 random bits u in [0, 256):
+    reject u >= 252 (= 9*28), accept -> r = 1 + (u mod 9), 28 u-values per r.
+    The first accepted try of TRIES=10 is selected by secret arithmetic
+    (no secret-dependent branch).  Residual failure probability per label is
+    (4/256)^10 = 8.7e-19, reported by the second return value (secret 0/1 vector;
+    on failure r = 1 so the output is still != y, with a documented tiny bias)."""
+    none_yet = sint(1).expand_to_vector(n)
+    result = sint(0).expand_to_vector(n)
+    for _ in range(TRIES):
+        b = [sint.get_random_bit(size=n) for _ in range(N_BITS)]
+        top_all_ones = b[2] * b[3] * b[4] * b[5] * b[6] * b[7]     # u >= 252
+        accept = 1 - top_all_ones
+        w = sum(MOD9_WEIGHTS[i] * b[i] for i in range(N_BITS))      # <= 30, == u mod 9 (mod 9)
+        w = w - 9 * (1 - w.less_than(9, 6)) - 9 * (1 - w.less_than(18, 6)) \
+            - 9 * (1 - w.less_than(27, 6))
+        first = accept * none_yet
+        result = result + first * (w + 1)
+        none_yet = none_yet - first
+    result = result + none_yet                                      # failure fallback r = 1
+    return result, none_yet
+
+
+def negative_from_offset(y, r, n):
+    """(y + r) mod 10 for secret y in 0..9, r in 1..9."""
+    s = y + r
+    return s - 10 * (1 - s.less_than(10, 6))
+
+
+# ---------------------------------------------------------------------------
+# Forward pass of the 784-128-128 FF network for the rows of X
+# ---------------------------------------------------------------------------
+def load_model():
+    W1 = sfix.Matrix(784, C)
+    b1 = sfix.Array(C)
+    W2 = sfix.Matrix(C, C)
+    b2 = sfix.Array(C)
+    for p in (W1, b1, W2, b2):
+        p.input_from(0, binary=False)
+    return W1, b1, W2, b2
+
+
+def affine_relu(X, W, b, rows, cols):
+    """Z = X W + b ; H = relu(Z) with strict > 0 (PyTorch ReLU) ; returns H."""
+    Z = sfix.Matrix(rows, cols)
+    Z.assign_vector(X.direct_mul(W))
+    for r in range(rows):
+        Z.assign_vector(Z.get_vector(r * cols, cols) + b.get_vector(), r * cols)
+    H = sfix.Matrix(rows, cols)
+    z = Z.get_vector()
+    H.assign_vector(z * (z > 0))
+    return H
+
+
+def forward_all_layers(X, rows, params, normalize_rows):
+    """Returns (goodness list per layer, normalised outputs per layer).
+    Goodness uses the PRE-normalisation activations; normalisation is between layers."""
+    W1, b1, W2, b2 = params
+    goods, norms = [], []
+    cur = X
+    for W, b in ((W1, b1), (W2, b2)):
+        H = affine_relu(cur, W, b, rows, C)
+        G = sfix.Array(rows)
+        for r in range(rows):
+            h = H.get_vector(r * C, C)
+            G[r] = h.dot(h)                           # goodness from PRE-normalisation activations
+        N = normalize_rows(H, rows, C)
+        goods.append(G)
+        norms.append(N)
+        cur = N
+    return goods, norms
+
+
+# ===========================================================================
+if MODE in ('norm', 'normbench'):
+    N_ROWS = 19
+    H = sfix.Matrix(N_ROWS, C)
+    H.input_from(2, binary=False)
+    if MODE == 'norm':
+        N0 = l2_normalize_rows_v0(H, N_ROWS, C)
+        N1 = l2_normalize_rows_v1(H, N_ROWS, C)
+        for r in range(N_ROWS):
+            show('N.v0.%d' % r, [N0[r][j].reveal() for j in range(C)])
+            show('N.v1.%d' % r, [N1[r][j].reveal() for j in range(C)])
+    else:
+        if SUB == 'v0':
+            # Tiny-v1 style: independent per-row computation, no matrix write-back.
+            total = sfix(0)
+            for r in range(N_ROWS):
+                total += l2_normalize_v0(H.get_vector(r * C, C), C).sum()
+        else:
+            total = l2_normalize_rows_v1(H, N_ROWS, C).get_vector().sum()
+        show('AGG.checksum', total.reveal())   # v0: NaN expected (the g=1e6 row overflows sfix)
+
+elif MODE == 'math':
+    N_SP = 75
+    u = sfix.Array(N_SP)
+    u.input_from(0, binary=False)
+    sp, sg = softplus_and_sigmoid(u.get_vector())
+    show('M.sp_in', lst(u, N_SP))
+    show('M.softplus', lst(sp, N_SP))
+    show('M.sigmoid', lst(sg, N_SP))
+
+    N_RS = 28
+    s = sfix.Array(N_RS)
+    s.input_from(1, binary=False)
+    sv = s.get_vector()
+    y0 = 1 / sqrt(sv)
+    y1 = y0 * (1.5 - 0.5 * ((sv * y0) * y0))
+    yi = InvertSqrt(sv)
+    show('M.rs_in', lst(s, N_RS))
+    show('M.rs_y0', [y0[i].reveal() for i in range(N_RS)])
+    show('M.rs_newton', [y1[i].reveal() for i in range(N_RS)])
+    show('M.rs_invertsqrt', [yi[i].reveal() for i in range(N_RS)])
+
+    N_AM = 8
+    A = sfix.Matrix(N_AM, 10)
+    A.input_from(2, binary=False)
+    idx = [argmax_first(A[r], 10).reveal() for r in range(N_AM)]
+    show('M.am_in', [[A[r][j].reveal() for j in range(10)] for r in range(N_AM)])
+    show('M.am_out', idx)
+
+elif MODE == 'negative':
+    N_LAB = int(program.args[3])
+    y = sint.Array(N_LAB)
+    y.input_from(0, binary=False)
+    yv = y.get_vector()
+    if SUB == 'mapping':
+        # public synthetic mapping test: offsets are secret inputs of party 1
+        r = sint.Array(N_LAB)
+        r.input_from(1, binary=False)
+        neg = negative_from_offset(yv, r.get_vector(), N_LAB)
+        show('G.y', [y[i].reveal() for i in range(N_LAB)])
+        show('G.r', [r[i].reveal() for i in range(N_LAB)])
+        show('G.neg', [neg[i].reveal() for i in range(N_LAB)])
+    else:
+        r, fail = secure_offsets(N_LAB)
+        neg = negative_from_offset(yv, r, N_LAB)
+        violations = neg.equal(yv, bit_length=6).sum()
+        in_range = (neg.less_than(10, 6) * (1 - neg.less_than(0, 6))).sum()
+        hist = [r.equal(k, bit_length=6).sum() for k in range(1, 10)]
+        if DIAG:
+            # SYNTHETIC diagnostics: labels are a public test pattern, so opening them is safe here.
+            show('G.y', [y[i].reveal() for i in range(N_LAB)])
+            show('G.neg', [neg[i].reveal() for i in range(N_LAB)])
+            show('G.offsets', [r[i].reveal() for i in range(N_LAB)])
+        # Aggregates only (also the only openings in prod mode).
+        show('AGG.violations', violations.reveal())
+        show('AGG.in_range', in_range.reveal())
+        show('AGG.failures', fail.sum().reveal())
+        if DIAG:
+            show('G.hist', [h.reveal() for h in hist])
+
+elif MODE == 'forward':
+    params = load_model()
+    ROWS = 4
+    X = sfix.Matrix(ROWS, 784)
+    X.input_from(1, binary=False)           # rows: pos0 pos1 neg0 neg1 (label already embedded)
+    goods, norms = forward_all_layers(X, ROWS, params, l2_normalize_rows_v1)
+    show('F.g1', lst(goods[0], ROWS))
+    show('F.g2', lst(goods[1], ROWS))
+    show('F.norm1_row0_first16', [norms[0][0][j].reveal() for j in range(16)])
+    show('F.norm2', [[norms[1][r][j].reveal() for j in range(C)] for r in range(ROWS)])
+    show('F.norm1_sumsq', [(norms[0].get_vector(r * C, C).dot(norms[0].get_vector(r * C, C))).reveal()
+                           for r in range(ROWS)])
+
+elif MODE == 'infer':
+    K = int(program.args[3])
+    params = load_model()
+    IMG = sfix.Matrix(K, 784)
+    IMG.input_from(1, binary=False)
+    # Candidate-major batch: row c*K + k is image k with candidate label c, so one forward
+    # pass handles all 10*K candidates and the scores of candidate c are a contiguous vector.
+    X = sfix.Matrix(10 * K, 784)
+    for c in range(10):
+        for k in range(K):
+            X.assign_vector(IMG.get_vector(k * 784, 784), (c * K + k) * 784)
+            for j in range(10):
+                # add_label(): first ten pixels zero, pixel c one (public label pixels)
+                X[c * K + k][j] = sfix(1.0 if j == c else 0.0)
+    goods, _ = forward_all_layers(X, 10 * K, params, l2_normalize_rows_v1)
+    score = sfix.Array(10 * K)
+    score.assign_vector(goods[0].get_vector() + goods[1].get_vector())   # S(c,x) = sum_l g_l
+    best_val = score.get_vector(0, K)
+    best_idx = sint(0).expand_to_vector(K)
+    for c in range(1, 10):
+        cand = score.get_vector(c * K, K)
+        better = cand > best_val                    # strict: ties keep the lower label
+        best_val = better.if_else(cand, best_val)
+        best_idx = better.if_else(c, best_idx)
+    if DIAG:
+        for k in range(K):
+            show('I.score.%d' % k, [score[c * K + k].reveal() for c in range(10)])
+        show('I.pred', [best_idx[k].reveal() for k in range(K)])
+    else:
+        show('AGG.pred', [best_idx[k].reveal() for k in range(K)])

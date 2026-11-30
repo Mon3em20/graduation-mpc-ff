@@ -1,0 +1,76 @@
+$ /usr/bin/python3 scripts/verify/verify_ff_tiny.py --train-log /home/abdelmonem/graduation-mpc-ff/results/mpc/ff/tiny/SECURE-FF-TINY-v1/official_20261122_a/runs/train_diag/run_stdout.log --components-log /home/abdelmonem/graduation-mpc-ff/results/mpc/ff/tiny/SECURE-FF-TINY-v1/official_20261122_a/runs/components/run_stdout.log --prod-log /home/abdelmonem/graduation-mpc-ff/results/mpc/ff/tiny/SECURE-FF-TINY-v1/official_20261122_a/runs/train_prod/run_stdout.log --json-out /home/abdelmonem/graduation-mpc-ff/results/mpc/ff/tiny/SECURE-FF-TINY-v1/official_20261122_a/verification/verification.json
+test                        max_abs_err  max_rel_err        tol  result
+T01:relu_out                  0.000e+00    0.000e+00  0.000e+00  PASS
+T01:relu_mask                 0.000e+00    0.000e+00  0.000e+00  PASS
+T03:softplus_grid             3.591e-05    1.239e-03  1.526e-04  PASS
+T04:sigmoid_grid              1.565e-05    6.316e-04  9.155e-05  PASS
+T02:goodness_rows             0.000e+00    0.000e+00  2.594e-04  PASS
+T11:l2_norm_rows              1.953e-04    2.442e-04  3.967e-04  PASS
+T11:l2_zero_row               0.000e+00    0.000e+00  0.000e+00  PASS
+T05:L1U1                      0.000e+00    0.000e+00  2.441e-04  PASS
+T06:L1U1                      0.000e+00    0.000e+00  1.373e-04  PASS
+T02:L1U1                      0.000e+00    0.000e+00  2.594e-04  PASS
+T03:L1U1                      3.361e-05    5.592e-06  1.526e-04  PASS
+T04:L1U1                      1.597e-05    5.367e-05  9.155e-05  PASS
+T07:L1U1                      1.304e-05    1.265e-05  1.221e-04  PASS
+T08:L1U1:dz                   3.557e-05    6.278e-05  1.678e-04  PASS
+T08:L1U1:dW_db                3.755e-05    4.965e-04  1.678e-04  PASS
+T08:L1U1:fd                   3.755e-05    4.965e-04  1.678e-04  PASS
+T09:L1U1                      9.816e-06    1.941e-05  6.104e-05  PASS
+T10:L1U1                      8.524e-06    1.950e-05  6.104e-05  PASS
+T05:L1U2                      1.386e-04    4.256e-05  2.441e-04  PASS
+T06:L1U2                      7.088e-05    1.891e-04  1.373e-04  PASS
+T02:L1U2                      1.386e-04    2.539e-05  2.594e-04  PASS
+T03:L1U2                      4.692e-05    8.129e-05  1.526e-04  PASS
+T04:L1U2                      1.871e-05    3.515e-05  9.155e-05  PASS
+T07:L1U2                      1.038e-05    1.144e-05  1.221e-04  PASS
+T08:L1U2:dz                   3.917e-05    1.946e-04  1.678e-04  PASS
+T08:L1U2:dW_db                4.588e-05    5.801e-04  1.678e-04  PASS
+T08:L1U2:fd                   4.588e-05    5.801e-04  1.678e-04  PASS
+T09:L1U2                      1.468e-05    2.448e-05  6.104e-05  PASS
+T10:L1U2                      1.246e-05    5.196e-05  6.104e-05  PASS
+T05:L2U1                      9.780e-05    7.374e-05  2.441e-04  PASS
+T06:L2U1                      3.907e-05    6.219e-05  1.373e-04  PASS
+T02:L2U1                      9.780e-05    7.374e-05  2.594e-04  PASS
+T03:L2U1                      4.972e-05    1.154e-04  1.526e-04  PASS
+T04:L2U1                      1.739e-05    5.783e-05  9.155e-05  PASS
+T07:L2U1                      7.605e-06    5.984e-06  1.221e-04  PASS
+T08:L2U1:dz                   1.877e-05    1.431e-04  1.678e-04  PASS
+T08:L2U1:dW_db                2.009e-05    4.593e-04  1.678e-04  PASS
+T08:L2U1:fd                   2.009e-05    4.593e-04  1.678e-04  PASS
+T09:L2U1                      5.554e-06    6.730e-06  6.104e-05  PASS
+T10:L2U1                      6.002e-07    1.970e-06  6.104e-05  PASS
+T05:L2U2                      9.282e-05    5.834e-05  2.441e-04  PASS
+T06:L2U2                      6.182e-05    4.705e-05  1.373e-04  PASS
+T02:L2U2                      9.282e-05    5.834e-05  2.594e-04  PASS
+T03:L2U2                      5.405e-05    8.812e-05  1.526e-04  PASS
+T04:L2U2                      3.935e-05    6.549e-05  9.155e-05  PASS
+T07:L2U2                      2.946e-05    2.560e-05  1.221e-04  PASS
+T08:L2U2:dz                   1.719e-05    7.452e-05  1.678e-04  PASS
+T08:L2U2:dW_db                3.157e-05    7.985e-04  1.678e-04  PASS
+T08:L2U2:fd                   3.157e-05    7.985e-04  1.678e-04  PASS
+T09:L2U2                      1.191e-05    1.208e-05  6.104e-05  PASS
+T10:L2U2                      1.644e-05    5.487e-05  6.104e-05  PASS
+T11:L1                        2.202e-05    1.666e-04  7.629e-05  PASS
+T02:L1final                   1.973e-04    2.638e-05  2.594e-04  PASS
+T11:L2                        2.083e-05    1.874e-04  7.629e-05  PASS
+T02:L2final                   9.424e-05    4.791e-05  2.594e-04  PASS
+T12:layer1                    1.304e-05    1.265e-05  1.068e-04  PASS
+T13:layer2                    2.946e-05    2.560e-05  1.221e-04  PASS
+T14:L1W_final                 1.468e-05    2.448e-05  6.104e-05  PASS
+T14:L1b_final                 1.246e-05    5.196e-05  6.104e-05  PASS
+T14:L2W_final                 1.191e-05    1.208e-05  6.104e-05  PASS
+T14:L2b_final                 1.644e-05    5.487e-05  6.104e-05  PASS
+T14:state_consumed_L1         8.450e-06    3.613e-05  6.104e-05  PASS
+T14:state_consumed_L2         1.338e-05    3.805e-05  6.104e-05  PASS
+T16:scores                    1.491e-04    1.540e-05  3.815e-04  PASS
+T16:decision                  0.000e+00    0.000e+00  0.000e+00  PASS
+T15:stability                         -            -          -  PASS
+T17:prod_losses               1.654e-05    1.437e-05  1.526e-04  PASS
+T17:prod_disclosure                   -            -          -  PASS
+T17:prod_wins                         -            -          -  PASS
+tests=69 failed=0
+
+--- stderr ---
+
+exit_status: 0

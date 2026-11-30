@@ -1,0 +1,29 @@
+{
+  "experiment_id": "SECURE-FF-TRAIN-SMOKE-v1",
+  "fixtures_sha256": {
+    "batch.json": "08803822b102ad2d6e286f0a22ecc60673b57a99f3adf64e5aa74c042e2ac124",
+    "model_after_layer1.json": "bd253cc1f4f31e13141c68043d21601dd642264bbdb21ea46e4f8f3ea877ff18",
+    "model_after_layer2.json": "c5123bdde1cfca1d8f77f44516d482639e3445533adac5733d8a7c42638480a4",
+    "model_init.json": "789b51ee4be14132ddf2727948fc3f0428a4b90091009d5cf9f5390ef763e775",
+    "scenarios.json": "c339b5bb2779ce2fdcacc86c5b79fdf75f3a5b9b129bcd78ede3fc3f44d417fd"
+  },
+  "mode": "train",
+  "program_args": [
+    "train",
+    "prod",
+    "L12",
+    "128",
+    "secure"
+  ],
+  "scenario": "S6_init_L12_prod",
+  "sha256": {
+    "Input-P0-0": "3a5adf5d6bbdc4c19ce1db43775753a5bd642d51e2ccaf3fa66d488b6d6eee8d",
+    "Input-P1-0": "d471f9da8c22c4435b6b60f87b94f7c78a99d09209ad8f5945764100669a3a58",
+    "Input-P2-0": "cfa41918a2157fd368a9a694639458ebb4649910c632cfac0673197023bb7afb"
+  },
+  "token_counts": [
+    116992,
+    100480,
+    128
+  ]
+}

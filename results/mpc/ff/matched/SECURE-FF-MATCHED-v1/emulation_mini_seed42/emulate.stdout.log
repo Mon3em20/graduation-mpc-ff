@@ -1,0 +1,26 @@
+FFM.config profile=mini train=20 validation=10 test=10 batch=8 final_batch=4 epochs=2 chunk=5
+FFM.config loss_units_per_sample=1/4
+Starting timer 1 at 0 (0 MB, 0 rounds, 0 CPU seconds, 0 communication seconds) after 2.3901e-05
+Stopped timer 1 at 0.3046443 (0 MB, 0 rounds, 0.3046411 CPU seconds, 0 communication seconds)
+FFM.train layer=1 epoch=1 weighted_loss=9.725098
+Starting timer 1 at 0.3046443 (0 MB, 0 rounds, 0.3046411 CPU seconds, 0 communication seconds) after 0.000118964
+Stopped timer 1 at 0.5819849 (0 MB, 0 rounds, 0.5819878 CPU seconds, 0 communication seconds)
+FFM.train layer=1 epoch=2 weighted_loss=7.646866
+Starting timer 2 at 0 (0 MB, 0 rounds, 0 CPU seconds, 0 communication seconds) after 3.97e-06
+Stopped timer 2 at 0.07009465 (0 MB, 0 rounds, 0.07009955 CPU seconds, 0 communication seconds)
+FFM.train layer=2 epoch=1 weighted_loss=10.32875
+Starting timer 3 at 0 (0 MB, 0 rounds, 0 CPU seconds, 0 communication seconds) after 3.855e-06
+Stopped timer 3 at 0.05307431 (0 MB, 0 rounds, 0.05307839 CPU seconds, 0 communication seconds)
+FFM.val epoch=1 correct=1 total=10
+Starting timer 2 at 0.07009465 (0 MB, 0 rounds, 0.07009955 CPU seconds, 0 communication seconds) after 0.05340422
+Stopped timer 2 at 0.1375709 (0 MB, 0 rounds, 0.1375824 CPU seconds, 0 communication seconds)
+FFM.train layer=2 epoch=2 weighted_loss=10.24312
+Starting timer 3 at 0.05307431 (0 MB, 0 rounds, 0.05307839 CPU seconds, 0 communication seconds) after 0.06781876
+Stopped timer 3 at 0.1071911 (0 MB, 0 rounds, 0.1072034 CPU seconds, 0 communication seconds)
+FFM.val epoch=2 correct=1 total=10
+FFM.best epoch=1 val_correct=1
+Starting timer 4 at 0 (0 MB, 0 rounds, 0 CPU seconds, 0 communication seconds) after 6.901e-06
+Stopped timer 4 at 0.05696446 (0 MB, 0 rounds, 0.05696978 CPU seconds, 0 communication seconds)
+FFM.test correct=0 total=10
+FFM.failures count=0
+FFM.done
