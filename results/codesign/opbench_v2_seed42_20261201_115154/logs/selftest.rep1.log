@@ -1,0 +1,23 @@
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 0 ffob_selftest -pn 12508 -h localhost
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 1 ffob_selftest -pn 12508 -h localhost
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 2 ffob_selftest -pn 12508 -h localhost
+Trying to run 64-bit computation
+FFOB.st name=relu values 0 0.7773438 0 0 0 0.2617188 0.703125 0 0 0.8476563 0 0.7421875 0 0 0 0.7460938 0.4609375 0 0.9335938 0 0.3867188 0.4140625 0.5234375 0.4453125 0.2578125 0.5 0 0 0.3085938 0.34375 0 0
+FFOB.st name=rows_max_abs values 0.9765625 0.9335938 0.90625 0
+FFOB.st name=l2_normalize_rows values 0.1547089 0.2011261 0.1572876 0.6446228 0.6420441 0.2527008 0.07220459 0.1186066 0.4204102 0.05743408 0.1998749 0.2825623 0.3928375 0.549057 0.02067566 0.493927 0.2676086 0.5593567 0.352005 0.2989655 0.3278961 0.4749756 0.2627869 0.007232666 0 0 0 0 0 0 0 0
+FFOB.st name=softplus values 0.02323914 0.01268005 7.781647 4.577637e-05 0.002487183 7.266327 0.1625824 0.06382751
+FFOB.st name=sigmoid_of_softplus_fn values 0.02297974 0.01261902 0.9996033 4.577637e-05 0.002471924 0.9993134 0.1500397 0.06188965
+FFOB.st name=sigmoid_only values 0.022995 0.01263428 0.9995728 3.051758e-05 0.002471924 0.9993134 0.1500397 0.06185913
+FFOB.st name=onehot values 1 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 1
+FFOB.st name=negative_from_offset values 9 3 1 1 0 8 3 1 4 1
+FFOB.st name=neg_onehot_baseline values 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0
+FFOB.st name=neg_onehot_public_shift values 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0
+FFOB.st name=fixed_scale_fold values 0.03329468 -0.1605072 -0.1602173 0.1653442 0.03416443 0.1793671 -0.05999756 -0.1179962 0.2844696 -0.1439362 -0.3129272 -0.1927185 0.1828461 -0.1034698 0.1278076 -0.06668091 0.09558105 0.2003326 0.09301758 -0.1765442 0.08984375 -0.2073669 -0.02624512 -0.05091858
+FFOB.st name=weight_update_chain values 0.9862366 0.3065338 -0.2787933 -0.5372772 0.04446411 0.3114319 -0.8540039 0.1805725 -0.4785461 0.5233154 -0.5705719 0.07655334
+FFOB.st name=goodness_dots values 3.84285 3.547211 3.097733 3.882111
+FFOB.st_done
+The following benchmarks are including preprocessing (offline phase).
+Time = 0.114321 seconds 
+Data sent = 0.044372 MB in ~782 rounds (party 0 only; use '-v' for more details)
+Global data sent = 0.140764 MB (all parties)
+The computation domain is too small for low-round truncation; it would need to have at least 103 bits.

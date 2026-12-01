@@ -1,0 +1,14 @@
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 0 ffob_neg_onehot_public_shift-op -pn 10496 -h localhost
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 1 ffob_neg_onehot_public_shift-op -pn 10496 -h localhost
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 2 ffob_neg_onehot_public_shift-op -pn 10496 -h localhost
+Trying to run 64-bit computation
+FFOB.config group=neg_onehot_public_shift mode=op
+Starting timer 1 at 0 (0 MB, 0 rounds, 0 CPU seconds, 0 communication seconds) after 2.968e-05
+Stopped timer 1 at 0.000725774 (0 MB, 0 rounds, 0.000731745 CPU seconds, 0 communication seconds)
+FFOB.check group=neg_onehot_public_shift mode=op n=1280 sum=128 sumsq=128
+FFOB.done group=neg_onehot_public_shift mode=op
+The following benchmarks are including preprocessing (offline phase).
+Time = 0.00338279 seconds 
+Time1 = 0.000725774 seconds (0 MB, 0 rounds, 0.000731745 CPU seconds, 0 communication seconds)
+Data sent = 0.023696 MB in ~11 rounds (party 0 only; use '-v' for more details)
+Global data sent = 0.071088 MB (all parties)

@@ -1,0 +1,26 @@
+Default bit length for compilation: 63
+Default security parameter for compilation: 40
+Compiling file Programs/Source/ffob_weight_update_l1.mpc
+Writing to Programs/Bytecode/ffob_weight_update_l1-null-TruncPr(100352)_46_15-1.bc
+Writing to Programs/Bytecode/ffob_weight_update_l1-null-TruncPr(100352)_47_16-3.bc
+Writing to Programs/Bytecode/ffob_weight_update_l1-null-TruncPr(1)_47_16-5.bc
+Writing to Programs/Schedules/ffob_weight_update_l1-null.sch
+Writing to Programs/Bytecode/ffob_weight_update_l1-null-0.bc
+Hash: 6190ed576709f1e865969477d14a2a3fd80375567d93aedc031797644f257918
+Program requires at most:
+      200704 integer cut randoms
+      200704 integer 3-way splits
+           2 integer 3-way split rounds
+      200704 integer bits
+     9934848 bit triples
+      401408 integer bit2As
+           4 integer bit2A rounds
+      200705 integer probabilistic truncations
+      301056 integer triples
+      200704 integer simple multiplications
+           1 matrix multiplications (1x100352 * 100352x1)
+           1 integer dot products
+           2 integer opens
+          16 virtual machine rounds
+Expected communication is 29.4158 MB online and 0 MB offline.
+compile_wall_s=0.35

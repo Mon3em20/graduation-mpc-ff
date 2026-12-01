@@ -1,0 +1,15 @@
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 0 ffob_relu-op -pn 10757 -h localhost
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 1 ffob_relu-op -pn 10757 -h localhost
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 2 ffob_relu-op -pn 10757 -h localhost
+Trying to run 64-bit computation
+FFOB.config group=relu mode=op
+Starting timer 1 at 0 (0 MB, 0 rounds, 0 CPU seconds, 0 communication seconds) after 2.1418e-05
+Stopped timer 1 at 0.005574356 (0.995328 MB, 9 rounds, 0.005617372 CPU seconds, 0.002409032 communication seconds)
+FFOB.check group=relu mode=op n=32768 sum=8171.905 sumsq=5434.763
+FFOB.done group=relu mode=op
+The following benchmarks are including preprocessing (offline phase).
+Time = 0.0200809 seconds 
+Time1 = 0.00557436 seconds (0.995328 MB, 9 rounds, 0.00561737 CPU seconds, 0.00240903 communication seconds)
+Data sent = 2.54774 MB in ~34 rounds (party 0 only; use '-v' for more details)
+Global data sent = 7.90538 MB (all parties)
+The computation domain is too small for low-round truncation; it would need to have at least 87 bits.

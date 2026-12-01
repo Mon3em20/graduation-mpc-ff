@@ -1,0 +1,33 @@
+Default bit length for compilation: 63
+Default security parameter for compilation: 40
+Compiling file Programs/Source/ffob_softplus_sigmoid.mpc
+Writing to Programs/Bytecode/ffob_softplus_sigmoid-op-TruncPr(256)_32_1-1.bc
+Writing to Programs/Bytecode/ffob_softplus_sigmoid-op-LTZ(256)_32-3.bc
+Writing to Programs/Bytecode/ffob_softplus_sigmoid-op-TruncPr(256)_45_14-5.bc
+Writing to Programs/Bytecode/ffob_softplus_sigmoid-op-exp2_fx(256)_31_16_True-7.bc
+Writing to Programs/Bytecode/ffob_softplus_sigmoid-op-FPDiv(256)_31_16-9.bc
+Writing to Programs/Bytecode/ffob_softplus_sigmoid-op-log2_fx(256)_31_16-11.bc
+Writing to Programs/Bytecode/ffob_softplus_sigmoid-op-TruncPr(256)_46_15-13.bc
+Writing to Programs/Bytecode/ffob_softplus_sigmoid-op-TruncPr(256)_47_16-15.bc
+Writing to Programs/Bytecode/ffob_softplus_sigmoid-op-TruncPr(1)_47_16-17.bc
+Writing to Programs/Schedules/ffob_softplus_sigmoid-op.sch
+Writing to Programs/Bytecode/ffob_softplus_sigmoid-op-0.bc
+Hash: 1515a606094bea4af633643920daf5ad0c4c11cb061ad5f6d8648cea86808c5d
+Program requires at most:
+         768 integer cut randoms
+        3328 integer 3-way splits
+          13 integer 3-way split rounds
+      512768 bit triples
+       14080 integer bit2As
+          55 integer bit2A rounds
+       11777 integer probabilistic truncations
+         256 integer bits
+       33280 integer triples
+       33024 integer simple multiplications
+        1984 bit opens
+           1 matrix multiplications (1x256 * 256x1)
+           1 integer dot products
+           2 integer opens
+         188 virtual machine rounds
+Expected communication is 1.71182 MB online and 0 MB offline.
+compile_wall_s=1.04

@@ -1,0 +1,15 @@
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 0 ffob_softplus_sigmoid-op -pn 16181 -h localhost
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 1 ffob_softplus_sigmoid-op -pn 16181 -h localhost
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 2 ffob_softplus_sigmoid-op -pn 16181 -h localhost
+Trying to run 64-bit computation
+FFOB.config group=softplus_sigmoid mode=op
+Starting timer 1 at 0 (0 MB, 0 rounds, 0 CPU seconds, 0 communication seconds) after 1.1764e-05
+Stopped timer 1 at 0.03168353 (0.526912 MB, 299 rounds, 0.03052363 CPU seconds, 0.0292845 communication seconds)
+FFOB.check group=softplus_sigmoid mode=op n=256 sum=260.8243 sumsq=455.9256
+FFOB.done group=softplus_sigmoid mode=op
+The following benchmarks are including preprocessing (offline phase).
+Time = 0.0346405 seconds 
+Time1 = 0.0316835 seconds (0.526912 MB, 299 rounds, 0.0305236 CPU seconds, 0.0292845 communication seconds)
+Data sent = 0.5392 MB in ~318 rounds (party 0 only; use '-v' for more details)
+Global data sent = 1.71182 MB (all parties)
+The computation domain is too small for low-round truncation; it would need to have at least 103 bits.

@@ -1,0 +1,7 @@
+date: 2026-12-01T11:53:16Z
+variant: A
+cwd: /home/abdelmonem/MP-SPDZ
+compile_command: env -u DEBUG python3 compile.py -M -E ring ff_codesign_base
+source: /home/abdelmonem/graduation-mpc-ff/mpc/programs/ff/ff_codesign_base.mpc
+source_sha256: 73417a2b72bc0baa1f8a741024d9c80622a0a3e1c96bdb971473f6722377ba5f
+compile_exit_status: 0

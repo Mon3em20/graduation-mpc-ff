@@ -1,0 +1,47 @@
+Default bit length for compilation: 63
+Default security parameter for compilation: 40
+Compiling file Programs/Source/ffob_selftest.mpc
+Writing to Programs/Bytecode/ffob_selftest-LTZ(64)_32-1.bc
+Writing to Programs/Bytecode/ffob_selftest-LTZ(16)_32-3.bc
+Writing to Programs/Bytecode/ffob_selftest-LTZ(8)_32-4.bc
+Writing to Programs/Bytecode/ffob_selftest-LTZ(4)_32-5.bc
+Writing to Programs/Bytecode/ffob_selftest-LTZ(32)_32-6.bc
+Writing to Programs/Bytecode/ffob_selftest-FPDiv(4)_31_16-7.bc
+Writing to Programs/Bytecode/ffob_selftest-TruncPr(32)_47_16-9.bc
+Writing to Programs/Bytecode/ffob_selftest-TruncPr(1)_47_16-11.bc
+Writing to Programs/Bytecode/ffob_selftest-sqrt(4)_31_16-12.bc
+Writing to Programs/Bytecode/ffob_selftest-TruncPr(4)_47_16-14.bc
+Writing to Programs/Bytecode/ffob_selftest-TruncPr(4)_32_1-15.bc
+Writing to Programs/Bytecode/ffob_selftest-TruncPr(8)_47_16-17.bc
+Writing to Programs/Bytecode/ffob_selftest-TruncPr(16)_45_14-18.bc
+Writing to Programs/Bytecode/ffob_selftest-exp2_fx(16)_31_16_True-20.bc
+Writing to Programs/Bytecode/ffob_selftest-log2_fx(8)_31_16-22.bc
+Writing to Programs/Bytecode/ffob_selftest-TruncPr(8)_46_15-24.bc
+Writing to Programs/Bytecode/ffob_selftest-FPDiv(16)_31_16-26.bc
+Writing to Programs/Bytecode/ffob_selftest-TruncPr(16)_47_16-27.bc
+Writing to Programs/Bytecode/ffob_selftest-EQZ(100)_6-28.bc
+Writing to Programs/Bytecode/ffob_selftest-LTZ(10)_7-30.bc
+Writing to Programs/Bytecode/ffob_selftest-TruncPr(48)_47_16-32.bc
+Writing to Programs/Bytecode/ffob_selftest-TruncPr(36)_47_16-33.bc
+Writing to Programs/Bytecode/ffob_selftest-TruncPr(12)_47_16-34.bc
+Writing to Programs/Schedules/ffob_selftest.sch
+Writing to Programs/Bytecode/ffob_selftest-0.bc
+Hash: ad4e93eb09a3b3bd17b1aa778116603faada45da9151216c3dc8b3a3021bb6f9
+Program requires at most:
+         550 integer 3-way splits
+          35 integer 3-way split rounds
+       51682 bit triples
+        1074 integer bit2As
+         109 integer bit2A rounds
+        2328 integer triples
+        2072 integer simple multiplications
+         442 integer opens
+          36 integer cut randoms
+        1240 bit opens
+         956 integer probabilistic truncations
+           8 matrix multiplications (1x8 * 8x1)
+          32 integer dot products
+           1 matrix multiplications (4x8 * 8x6)
+         529 virtual machine rounds
+Expected communication is 0.140573 MB online and 0 MB offline.
+compile_wall_s=2.28

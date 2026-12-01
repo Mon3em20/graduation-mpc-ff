@@ -1,0 +1,12 @@
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 0 ffob_fwd_l2_infer_baseline-null -pn 13918 -h localhost
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 1 ffob_fwd_l2_infer_baseline-null -pn 13918 -h localhost
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 2 ffob_fwd_l2_infer_baseline-null -pn 13918 -h localhost
+Trying to run 64-bit computation
+FFOB.config group=fwd_l2_infer_baseline mode=null
+FFOB.check group=fwd_l2_infer_baseline mode=null n=500 sum=0 sumsq=0
+FFOB.done group=fwd_l2_infer_baseline mode=null
+The following benchmarks are including preprocessing (offline phase).
+Time = 0.269279 seconds 
+Data sent = 23.7163 MB in ~137 rounds (party 0 only; use '-v' for more details)
+Global data sent = 75.2209 MB (all parties)
+The computation domain is too small for low-round truncation; it would need to have at least 87 bits.

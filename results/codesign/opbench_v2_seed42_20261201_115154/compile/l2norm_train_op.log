@@ -1,0 +1,39 @@
+Default bit length for compilation: 63
+Default security parameter for compilation: 40
+Compiling file Programs/Source/ffob_l2norm_train.mpc
+Writing to Programs/Bytecode/ffob_l2norm_train-op-TruncPr(32768)_47_16-1.bc
+Writing to Programs/Bytecode/ffob_l2norm_train-op-LTZ(32768)_32-3.bc
+Writing to Programs/Bytecode/ffob_l2norm_train-op-LTZ(16384)_32-5.bc
+Writing to Programs/Bytecode/ffob_l2norm_train-op-LTZ(8192)_32-6.bc
+Writing to Programs/Bytecode/ffob_l2norm_train-op-LTZ(4096)_32-7.bc
+Writing to Programs/Bytecode/ffob_l2norm_train-op-LTZ(2048)_32-8.bc
+Writing to Programs/Bytecode/ffob_l2norm_train-op-LTZ(1024)_32-9.bc
+Writing to Programs/Bytecode/ffob_l2norm_train-op-LTZ(512)_32-10.bc
+Writing to Programs/Bytecode/ffob_l2norm_train-op-LTZ(256)_32-11.bc
+Writing to Programs/Bytecode/ffob_l2norm_train-op-FPDiv(256)_31_16-12.bc
+Writing to Programs/Bytecode/ffob_l2norm_train-op-TruncPr(1)_47_16-14.bc
+Writing to Programs/Bytecode/ffob_l2norm_train-op-sqrt(256)_31_16-15.bc
+Writing to Programs/Bytecode/ffob_l2norm_train-op-TruncPr(256)_47_16-17.bc
+Writing to Programs/Bytecode/ffob_l2norm_train-op-TruncPr(256)_32_1-18.bc
+Writing to Programs/Bytecode/ffob_l2norm_train-op-TruncPr(128)_47_16-20.bc
+Writing to Programs/Schedules/ffob_l2norm_train-op.sch
+Writing to Programs/Bytecode/ffob_l2norm_train-op-0.bc
+Hash: a8ee51d672cba48245fe4458fcedfc3ad5486177d26f349d2619db6215cdc3bc
+Program requires at most:
+         inf integer cut randoms
+         inf integer 3-way splits
+         inf integer 3-way split rounds
+         inf bit triples
+         inf integer bit2As
+         inf integer bit2A rounds
+         inf integer probabilistic truncations
+       32768 integer bits
+         inf integer triples
+         inf integer simple multiplications
+         inf bit opens
+         inf matrix multiplications (1x128 * 128x1)
+         inf integer dot products
+         inf matrix multiplications (1x32768 * 32768x1)
+         inf integer opens
+         inf virtual machine rounds
+compile_wall_s=1.27

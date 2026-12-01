@@ -1,0 +1,25 @@
+Default bit length for compilation: 63
+Default security parameter for compilation: 40
+Compiling file Programs/Source/ffob_softplus_sigmoid.mpc
+Writing to Programs/Bytecode/ffob_softplus_sigmoid-null-TruncPr(256)_32_1-1.bc
+Writing to Programs/Bytecode/ffob_softplus_sigmoid-null-TruncPr(1)_47_16-3.bc
+Writing to Programs/Schedules/ffob_softplus_sigmoid-null.sch
+Writing to Programs/Bytecode/ffob_softplus_sigmoid-null-0.bc
+Hash: da71bddfc0ef3ab71dc9b4550bd04abb12f4303b7b62fae82d295fb7f18a9efa
+Program requires at most:
+         256 integer cut randoms
+         256 integer 3-way splits
+           1 integer 3-way split rounds
+       16128 bit triples
+         512 integer bit2As
+           2 integer bit2A rounds
+         257 integer probabilistic truncations
+         256 integer bits
+         512 integer triples
+         256 integer simple multiplications
+           1 matrix multiplications (1x256 * 256x1)
+           1 integer dot products
+           2 integer opens
+          13 virtual machine rounds
+Expected communication is 0.03892 MB online and 0 MB offline.
+compile_wall_s=0.32

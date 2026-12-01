@@ -1,0 +1,26 @@
+Default bit length for compilation: 63
+Default security parameter for compilation: 40
+Compiling file Programs/Source/ffob_relu.mpc
+Writing to Programs/Bytecode/ffob_relu-op-TruncPr(32768)_47_16-1.bc
+Writing to Programs/Bytecode/ffob_relu-op-LTZ(32768)_32-3.bc
+Writing to Programs/Bytecode/ffob_relu-op-TruncPr(1)_47_16-5.bc
+Writing to Programs/Schedules/ffob_relu-op.sch
+Writing to Programs/Bytecode/ffob_relu-op-0.bc
+Hash: e51d506d548d9dd5db3a93960544731223becc30a754600372e2f29ab6414f02
+Program requires at most:
+       32768 integer cut randoms
+       65536 integer 3-way splits
+           2 integer 3-way split rounds
+     5701632 bit triples
+       98304 integer bit2As
+           3 integer bit2A rounds
+       32769 integer probabilistic truncations
+       32768 integer bits
+       98304 integer triples
+       65536 integer simple multiplications
+           1 matrix multiplications (1x32768 * 32768x1)
+           1 integer dot products
+           2 integer opens
+          21 virtual machine rounds
+Expected communication is 7.90538 MB online and 0 MB offline.
+compile_wall_s=0.40

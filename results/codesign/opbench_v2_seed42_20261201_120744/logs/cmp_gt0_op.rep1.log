@@ -1,0 +1,15 @@
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 0 ffob_cmp_gt0-op -pn 11062 -h localhost
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 1 ffob_cmp_gt0-op -pn 11062 -h localhost
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 2 ffob_cmp_gt0-op -pn 11062 -h localhost
+Trying to run 64-bit computation
+FFOB.config group=cmp_gt0 mode=op
+Starting timer 1 at 0 (0 MB, 0 rounds, 0 CPU seconds, 0 communication seconds) after 2.359e-05
+Stopped timer 1 at 0.007896518 (0.733184 MB, 8 rounds, 0.007851675 CPU seconds, 0.002470823 communication seconds)
+FFOB.check group=cmp_gt0 mode=op n=32768 sum=16455 sumsq=16455
+FFOB.done group=cmp_gt0 mode=op
+The following benchmarks are including preprocessing (offline phase).
+Time = 0.030942 seconds 
+Time1 = 0.00789652 seconds (0.733184 MB, 8 rounds, 0.00785168 CPU seconds, 0.00247082 communication seconds)
+Data sent = 2.54773 MB in ~31 rounds (party 0 only; use '-v' for more details)
+Global data sent = 7.90533 MB (all parties)
+The computation domain is too small for low-round truncation; it would need to have at least 87 bits.

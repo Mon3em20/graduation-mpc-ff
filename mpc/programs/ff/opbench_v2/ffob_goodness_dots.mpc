@@ -202,6 +202,7 @@ else:
 
 # ---- sanity check on the synthetic result: identical shape/cost in both modes; two scalars are opened ----
 RV = RES if not hasattr(RES, 'get_vector') else RES.get_vector()
+RV = RV * cfix(0.015625)   # check-only scaling (sum of squares would overflow sfix(16,31)); identical in both modes
 SQ = RV.dot(RV)
 print_ln('FFOB.check group=goodness_dots mode=' + MODE + ' n=%s sum=%s sumsq=%s', ROWS, RV.sum().reveal(), SQ.reveal())
 print_ln('FFOB.done group=goodness_dots mode=' + MODE)

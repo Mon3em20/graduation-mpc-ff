@@ -1,0 +1,31 @@
+Default bit length for compilation: 63
+Default security parameter for compilation: 40
+Compiling file Programs/Source/ffob_symba_sigmoid.mpc
+Writing to Programs/Bytecode/ffob_symba_sigmoid-op-TruncPr(128)_32_1-1.bc
+Writing to Programs/Bytecode/ffob_symba_sigmoid-op-LTZ(128)_32-3.bc
+Writing to Programs/Bytecode/ffob_symba_sigmoid-op-TruncPr(128)_45_14-5.bc
+Writing to Programs/Bytecode/ffob_symba_sigmoid-op-exp2_fx(128)_31_16_True-7.bc
+Writing to Programs/Bytecode/ffob_symba_sigmoid-op-FPDiv(128)_31_16-9.bc
+Writing to Programs/Bytecode/ffob_symba_sigmoid-op-TruncPr(128)_47_16-11.bc
+Writing to Programs/Bytecode/ffob_symba_sigmoid-op-TruncPr(1)_47_16-13.bc
+Writing to Programs/Schedules/ffob_symba_sigmoid-op.sch
+Writing to Programs/Bytecode/ffob_symba_sigmoid-op-0.bc
+Hash: cd52ac7ccf02effdebb5b5390d8ddff74d11cb3ac781330df6da2e406f4ece9f
+Program requires at most:
+         256 integer cut randoms
+         768 integer 3-way splits
+           6 integer 3-way split rounds
+      110080 bit triples
+        1920 integer bit2As
+          15 integer bit2A rounds
+        3841 integer probabilistic truncations
+         128 integer bits
+        4864 integer triples
+        4736 integer simple multiplications
+         496 bit opens
+           1 matrix multiplications (1x128 * 128x1)
+           1 integer dot products
+           2 integer opens
+          99 virtual machine rounds
+Expected communication is 0.328568 MB online and 0 MB offline.
+compile_wall_s=0.69

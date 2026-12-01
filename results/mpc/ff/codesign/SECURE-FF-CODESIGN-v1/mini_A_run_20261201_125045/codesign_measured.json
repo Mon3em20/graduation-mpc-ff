@@ -1,0 +1,139 @@
+{
+ "mp_spdz_time_seconds": 6.31654,
+ "party0_data_sent_mb": 35.0012,
+ "party0_runtime_rounds": 14344,
+ "global_data_sent_mb": 121.934,
+ "run_wall_seconds": {
+  "run_wall_seconds": "8.12"
+ },
+ "compile": {
+  "compile_wall_seconds": "39.15",
+  "compile_peak_rss_kb": "690480"
+ },
+ "party_peak_rss_mb": [
+  118.8,
+  119.0,
+  119.8
+ ],
+ "phases": {
+  "layer1_training_epoch": [
+   {
+    "seconds": 1.239007,
+    "mb": 10.16031,
+    "rounds": 1341,
+    "cpu": 0.3177345,
+    "comm_seconds": 1.006796
+   },
+   {
+    "seconds": 0.9839989999999998,
+    "mb": 10.1091,
+    "rounds": 1339,
+    "cpu": 0.24778640000000002,
+    "comm_seconds": 0.8361829999999999
+   }
+  ],
+  "layer2_training_epoch": [
+   {
+    "seconds": 0.9366221,
+    "mb": 2.846246,
+    "rounds": 2833,
+    "cpu": 0.2648435,
+    "comm_seconds": 0.8683917
+   },
+   {
+    "seconds": 0.7370618999999999,
+    "mb": 2.846246,
+    "rounds": 2833,
+    "cpu": 0.234753,
+    "comm_seconds": 0.6820083
+   }
+  ],
+  "validation_inference": [
+   {
+    "seconds": 0.8161759,
+    "mb": 2.596254,
+    "rounds": 1940,
+    "cpu": 0.2152812,
+    "comm_seconds": 0.6875696
+   },
+   {
+    "seconds": 0.7106431,
+    "mb": 2.596254,
+    "rounds": 1940,
+    "cpu": 0.17214259999999998,
+    "comm_seconds": 0.6232834
+   }
+  ],
+  "test_inference": [
+   {
+    "seconds": 0.6790275,
+    "mb": 2.596254,
+    "rounds": 1940,
+    "cpu": 0.1823812,
+    "comm_seconds": 0.5722575
+   }
+  ]
+ },
+ "phase_totals": {
+  "layer1_training_epoch": {
+   "seconds": 2.223006,
+   "mb": 20.26941,
+   "rounds": 2680
+  },
+  "layer2_training_epoch": {
+   "seconds": 1.673684,
+   "mb": 5.692492,
+   "rounds": 5666
+  },
+  "validation_inference": {
+   "seconds": 1.526819,
+   "mb": 5.192508,
+   "rounds": 3880
+  },
+  "test_inference": {
+   "seconds": 0.6790275,
+   "mb": 2.596254,
+   "rounds": 1940
+  }
+ },
+ "training_loss_per_sample": [
+  {
+   "layer": 1,
+   "epoch": 1,
+   "loss": 2.13245
+  },
+  {
+   "layer": 1,
+   "epoch": 2,
+   "loss": 1.8149384000000002
+  },
+  {
+   "layer": 2,
+   "epoch": 1,
+   "loss": 2.066348
+  },
+  {
+   "layer": 2,
+   "epoch": 2,
+   "loss": 2.023414
+  }
+ ],
+ "validation_accuracy_pct": [
+  {
+   "epoch": 1,
+   "accuracy": 20.0
+  },
+  {
+   "epoch": 2,
+   "accuracy": 20.0
+  }
+ ],
+ "test_accuracy_pct": 10.0,
+ "selected_checkpoint": {
+  "epoch": 1,
+  "validation_correct": 2,
+  "validation_total": 10,
+  "validation_accuracy_pct": 20.0
+ },
+ "scope_note": "MB/rounds of timers are party-0 counters; `Time` includes live preprocessing; global MB is all parties; wall time is external. Not interchangeable."
+}

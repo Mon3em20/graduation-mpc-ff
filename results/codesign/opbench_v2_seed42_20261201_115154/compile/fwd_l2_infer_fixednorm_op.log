@@ -1,0 +1,32 @@
+Default bit length for compilation: 63
+Default security parameter for compilation: 40
+Compiling file Programs/Source/ffob_fwd_l2_infer_fixednorm.mpc
+Writing to Programs/Bytecode/ffob_fwd_l2_infer_fixednorm-op-TruncPr(392000)_47_16-1.bc
+Writing to Programs/Bytecode/ffob_fwd_l2_infer_fixednorm-op-TruncPr(116992)_46_15-3.bc
+Writing to Programs/Bytecode/ffob_fwd_l2_infer_fixednorm-op-TruncPr(64000)_47_16-5.bc
+Writing to Programs/Bytecode/ffob_fwd_l2_infer_fixednorm-op-LTZ(64000)_32-6.bc
+Writing to Programs/Bytecode/ffob_fwd_l2_infer_fixednorm-op-TruncPr(2)_47_16-8.bc
+Writing to Programs/Bytecode/ffob_fwd_l2_infer_fixednorm-op-TruncPr(1)_47_16-9.bc
+Writing to Programs/Schedules/ffob_fwd_l2_infer_fixednorm-op.sch
+Writing to Programs/Bytecode/ffob_fwd_l2_infer_fixednorm-op-0.bc
+Hash: ab582ce27fb8bbdeb7576960e2b756798c4aba102f02844ab302cf57f3582b32
+Program requires at most:
+      508992 integer cut randoms
+      636992 integer 3-way splits
+           7 integer 3-way split rounds
+      508992 integer bits
+    41351680 bit triples
+     1145984 integer bit2As
+          12 integer bit2A rounds
+      637993 integer probabilistic truncations
+    59133492 integer triples
+      636992 integer simple multiplications
+           1 matrix multiplications (500x784 * 784x128)
+      129001 integer dot products
+           1 matrix multiplications (500x128 * 128x128)
+        1000 matrix multiplications (1x128 * 128x1)
+           1 matrix multiplications (1x500 * 500x1)
+           2 integer opens
+        1537 virtual machine rounds
+Expected communication is 94.026 MB online and 0 MB offline.
+compile_wall_s=0.99

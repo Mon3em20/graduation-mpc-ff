@@ -1,0 +1,26 @@
+Default bit length for compilation: 63
+Default security parameter for compilation: 40
+Compiling file Programs/Source/ffob_matmul_bwd_l2.mpc
+Writing to Programs/Bytecode/ffob_matmul_bwd_l2-null-TruncPr(32768)_47_16-1.bc
+Writing to Programs/Bytecode/ffob_matmul_bwd_l2-null-TruncPr(32768)_45_14-3.bc
+Writing to Programs/Bytecode/ffob_matmul_bwd_l2-null-TruncPr(1)_47_16-5.bc
+Writing to Programs/Schedules/ffob_matmul_bwd_l2-null.sch
+Writing to Programs/Bytecode/ffob_matmul_bwd_l2-null-0.bc
+Hash: b14723143c84819c5165c0404192dfcad7ee93792120482a157ca737be618f19
+Program requires at most:
+       65536 integer cut randoms
+       65536 integer 3-way splits
+           2 integer 3-way split rounds
+       65536 integer bits
+     3014656 bit triples
+      131072 integer bit2As
+           4 integer bit2A rounds
+       65537 integer probabilistic truncations
+       81920 integer triples
+       65536 integer simple multiplications
+           1 matrix multiplications (1x16384 * 16384x1)
+           1 integer dot products
+           2 integer opens
+          15 virtual machine rounds
+Expected communication is 9.51921 MB online and 0 MB offline.
+compile_wall_s=0.41

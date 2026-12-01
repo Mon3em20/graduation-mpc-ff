@@ -1,0 +1,15 @@
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 0 ffob_fwd_l2_infer_fixednorm-op -pn 10587 -h localhost
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 1 ffob_fwd_l2_infer_fixednorm-op -pn 10587 -h localhost
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 2 ffob_fwd_l2_infer_fixednorm-op -pn 10587 -h localhost
+Trying to run 64-bit computation
+FFOB.config group=fwd_l2_infer_fixednorm mode=op
+Starting timer 1 at 0 (0 MB, 0 rounds, 0 CPU seconds, 0 communication seconds) after 2.4558e-05
+Stopped timer 1 at 0.377205 (5.952 MB, 1524 rounds, 0.3556769 CPU seconds, 0.1826252 communication seconds)
+FFOB.check group=fwd_l2_infer_fixednorm mode=op n=500 sum=2410.056 sumsq=11797.88
+FFOB.done group=fwd_l2_infer_fixednorm mode=op
+The following benchmarks are including preprocessing (offline phase).
+Time = 0.612439 seconds 
+Time1 = 0.377205 seconds (5.952 MB, 1524 rounds, 0.355677 CPU seconds, 0.182625 communication seconds)
+Data sent = 29.6683 MB in ~1661 rounds (party 0 only; use '-v' for more details)
+Global data sent = 94.1089 MB (all parties)
+The computation domain is too small for low-round truncation; it would need to have at least 87 bits.

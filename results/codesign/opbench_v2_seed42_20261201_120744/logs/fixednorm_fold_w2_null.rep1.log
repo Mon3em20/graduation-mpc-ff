@@ -1,0 +1,12 @@
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 0 ffob_fixednorm_fold_w2-null -pn 13063 -h localhost
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 1 ffob_fixednorm_fold_w2-null -pn 13063 -h localhost
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 2 ffob_fixednorm_fold_w2-null -pn 13063 -h localhost
+Trying to run 64-bit computation
+FFOB.config group=fixednorm_fold_w2 mode=null
+FFOB.check group=fixednorm_fold_w2 mode=null n=16384 sum=0 sumsq=0
+FFOB.done group=fixednorm_fold_w2 mode=null
+The following benchmarks are including preprocessing (offline phase).
+Time = 0.00896673 seconds 
+Data sent = 0.737312 MB in ~20 rounds (party 0 only; use '-v' for more details)
+Global data sent = 2.34302 MB (all parties)
+The computation domain is too small for low-round truncation; it would need to have at least 87 bits.

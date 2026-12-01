@@ -1,0 +1,19 @@
+Default bit length for compilation: 63
+Default security parameter for compilation: 40
+Compiling file Programs/Source/ffob_neg_from_offset.mpc
+Writing to Programs/Bytecode/ffob_neg_from_offset-op-LTZ(128)_7-1.bc
+Writing to Programs/Schedules/ffob_neg_from_offset-op.sch
+Writing to Programs/Bytecode/ffob_neg_from_offset-op-0.bc
+Hash: 7a3e902dc6109ebb8f0a9170223733dd0faaede1ec6e3424da6292fbda9181fb
+Program requires at most:
+         128 integer 3-way splits
+           1 integer 3-way split rounds
+        2176 bit triples
+         128 integer bit2As
+           1 integer bit2A rounds
+         128 integer triples
+         128 integer simple multiplications
+           2 integer opens
+           7 virtual machine rounds
+Expected communication is 0.007008 MB online and 0 MB offline.
+compile_wall_s=0.33

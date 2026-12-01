@@ -1,0 +1,7 @@
+date: 2026-12-01T11:53:38Z
+variant: B
+cwd: /home/abdelmonem/MP-SPDZ
+compile_command: env -u DEBUG python3 compile.py -M -E ring ff_codesign_fixednorm
+source: /home/abdelmonem/graduation-mpc-ff/mpc/programs/ff/ff_codesign_fixednorm.mpc
+source_sha256: 29ab8a27998679204bbc24b3672c4aef2033f2f287a5db0ea5576d82a4c3a1e4
+compile_exit_status: 0

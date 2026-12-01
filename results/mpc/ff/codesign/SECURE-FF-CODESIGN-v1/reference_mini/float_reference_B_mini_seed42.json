@@ -1,0 +1,33 @@
+{
+ "variant": "B",
+ "kind": "float64 reference, baseline negative stream (not the MPC stream)",
+ "history": [
+  {
+   "layer": 1,
+   "epoch": 1,
+   "loss_weighted_sum": 42.96397854243797,
+   "val_correct": null
+  },
+  {
+   "layer": 1,
+   "epoch": 2,
+   "loss_weighted_sum": 34.399292553134956,
+   "val_correct": null
+  },
+  {
+   "layer": 2,
+   "epoch": 1,
+   "loss_weighted_sum": 42.72767436092333,
+   "val_correct": 0
+  },
+  {
+   "layer": 2,
+   "epoch": 2,
+   "loss_weighted_sum": 42.1170610390159,
+   "val_correct": 0
+  }
+ ],
+ "best_epoch": 1,
+ "best_val_correct": 0,
+ "test_correct": 1
+}

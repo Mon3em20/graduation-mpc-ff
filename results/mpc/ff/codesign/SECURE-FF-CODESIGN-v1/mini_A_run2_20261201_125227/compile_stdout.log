@@ -1,0 +1,94 @@
+Default bit length for compilation: 63
+Default security parameter for compilation: 40
+Compiling file Programs/Source/ff_codesign_base.mpc
+Compiled 100000 lines at Tue Dec  1 12:52:28 2026
+Compiled 200000 lines at Tue Dec  1 12:52:29 2026
+Compiled 300000 lines at Tue Dec  1 12:52:29 2026
+Compiled 400000 lines at Tue Dec  1 12:52:30 2026
+Writing to Programs/Bytecode/ff_codesign_base-mini-LTZ(240)_7-1.bc
+Writing to Programs/Bytecode/ff_codesign_base-mini-LTZ(8)_7-3.bc
+Writing to Programs/Bytecode/ff_codesign_base-mini-EQZ(160)_6-4.bc
+Writing to Programs/Bytecode/ff_codesign_base-mini-TruncPr(2048)_47_16-6.bc
+Writing to Programs/Bytecode/ff_codesign_base-mini-LTZ(2048)_32-8.bc
+Writing to Programs/Bytecode/ff_codesign_base-mini-TruncPr(1)_47_16-10.bc
+Writing to Programs/Bytecode/ff_codesign_base-mini-LTZ(16)_32-11.bc
+Writing to Programs/Bytecode/ff_codesign_base-mini-TruncPr(16)_45_14-12.bc
+Writing to Programs/Bytecode/ff_codesign_base-mini-exp2_fx(16)_31_16_True-14.bc
+Writing to Programs/Bytecode/ff_codesign_base-mini-FPDiv(16)_31_16-16.bc
+Writing to Programs/Bytecode/ff_codesign_base-mini-log2_fx(16)_31_16-18.bc
+Writing to Programs/Bytecode/ff_codesign_base-mini-TruncPr(16)_46_15-20.bc
+Writing to Programs/Bytecode/ff_codesign_base-mini-TruncPr(16)_47_16-22.bc
+Writing to Programs/Bytecode/ff_codesign_base-mini-TruncPr(128)_47_16-23.bc
+Writing to Programs/Bytecode/ff_codesign_base-mini-TruncPr(100480)_47_16-24.bc
+Writing to Programs/Bytecode/ff_codesign_base-mini-TruncPr(100352)_47_16-25.bc
+Writing to Programs/Bytecode/ff_codesign_base-mini-LTZ(120)_7-26.bc
+Writing to Programs/Bytecode/ff_codesign_base-mini-LTZ(4)_7-27.bc
+Writing to Programs/Bytecode/ff_codesign_base-mini-EQZ(80)_6-28.bc
+Writing to Programs/Bytecode/ff_codesign_base-mini-TruncPr(1024)_47_16-29.bc
+Writing to Programs/Bytecode/ff_codesign_base-mini-LTZ(1024)_32-30.bc
+Writing to Programs/Bytecode/ff_codesign_base-mini-LTZ(8)_32-31.bc
+Writing to Programs/Bytecode/ff_codesign_base-mini-TruncPr(8)_45_14-32.bc
+Writing to Programs/Bytecode/ff_codesign_base-mini-exp2_fx(8)_31_16_True-33.bc
+Writing to Programs/Bytecode/ff_codesign_base-mini-FPDiv(8)_31_16-34.bc
+Writing to Programs/Bytecode/ff_codesign_base-mini-log2_fx(8)_31_16-35.bc
+Writing to Programs/Bytecode/ff_codesign_base-mini-TruncPr(8)_46_15-36.bc
+Writing to Programs/Bytecode/ff_codesign_base-mini-TruncPr(8)_47_16-37.bc
+Writing to Programs/Bytecode/ff_codesign_base-mini-LTZ(512)_32-38.bc
+Writing to Programs/Bytecode/ff_codesign_base-mini-LTZ(256)_32-39.bc
+Writing to Programs/Bytecode/ff_codesign_base-mini-LTZ(128)_32-40.bc
+Writing to Programs/Bytecode/ff_codesign_base-mini-LTZ(64)_32-41.bc
+Writing to Programs/Bytecode/ff_codesign_base-mini-LTZ(32)_32-42.bc
+Compiled 500000 lines at Tue Dec  1 12:52:38 2026
+Writing to Programs/Bytecode/ff_codesign_base-mini-sqrt(16)_31_16-43.bc
+Writing to Programs/Bytecode/ff_codesign_base-mini-TruncPr(16)_32_1-45.bc
+Writing to Programs/Bytecode/ff_codesign_base-mini-TruncPr(16512)_47_16-47.bc
+Writing to Programs/Bytecode/ff_codesign_base-mini-TruncPr(16384)_47_16-48.bc
+Writing to Programs/Bytecode/ff_codesign_base-mini-sqrt(8)_31_16-49.bc
+Writing to Programs/Bytecode/ff_codesign_base-mini-TruncPr(8)_32_1-50.bc
+Writing to Programs/Bytecode/ff_codesign_base-mini-TruncPr(6400)_47_16-51.bc
+Writing to Programs/Bytecode/ff_codesign_base-mini-LTZ(6400)_32-52.bc
+Writing to Programs/Bytecode/ff_codesign_base-mini-LTZ(3200)_32-53.bc
+Writing to Programs/Bytecode/ff_codesign_base-mini-LTZ(1600)_32-54.bc
+Writing to Programs/Bytecode/ff_codesign_base-mini-LTZ(800)_32-55.bc
+Writing to Programs/Bytecode/ff_codesign_base-mini-LTZ(400)_32-56.bc
+Writing to Programs/Bytecode/ff_codesign_base-mini-LTZ(200)_32-57.bc
+Writing to Programs/Bytecode/ff_codesign_base-mini-LTZ(100)_32-58.bc
+Writing to Programs/Bytecode/ff_codesign_base-mini-LTZ(50)_32-59.bc
+Writing to Programs/Bytecode/ff_codesign_base-mini-FPDiv(50)_31_16-60.bc
+Writing to Programs/Bytecode/ff_codesign_base-mini-sqrt(50)_31_16-61.bc
+Writing to Programs/Bytecode/ff_codesign_base-mini-TruncPr(50)_47_16-62.bc
+Writing to Programs/Bytecode/ff_codesign_base-mini-TruncPr(50)_32_1-63.bc
+Writing to Programs/Bytecode/ff_codesign_base-mini-TruncPr(2)_47_16-64.bc
+Writing to Programs/Bytecode/ff_codesign_base-mini-LTZ(5)_32-65.bc
+Writing to Programs/Bytecode/ff_codesign_base-mini-EQZ(5)_6-66.bc
+Writing to Programs/Bytecode/ff_codesign_base-mini-LTZ(1)_13-67.bc
+Writing to Programs/Schedules/ff_codesign_base-mini.sch
+Writing to Programs/Bytecode/ff_codesign_base-mini-0.bc
+Hash: ded2d97ce71bd3a2bbf51e3b9b6c8ea892b11afff14f83ac393e389b0451f2f6
+Program requires at most:
+         inf integer inputs from player 0
+         inf integer opens
+        6400 integer bits
+         inf integer triples
+         inf integer simple multiplications
+         inf integer 3-way splits
+         inf integer 3-way split rounds
+         inf bit triples
+         inf integer bit2As
+         inf integer bit2A rounds
+           4 matrix multiplications (8x784 * 784x128)
+         inf integer dot products
+         inf integer probabilistic truncations
+         inf matrix multiplications (1x128 * 128x1)
+         inf integer cut randoms
+         inf bit opens
+           2 matrix multiplications (784x8 * 8x128)
+           8 matrix multiplications (16x784 * 784x128)
+           4 matrix multiplications (784x16 * 16x128)
+         inf matrix multiplications (16x128 * 128x128)
+         inf matrix multiplications (128x16 * 16x128)
+         inf matrix multiplications (8x128 * 128x128)
+         inf matrix multiplications (128x8 * 8x128)
+         inf matrix multiplications (50x784 * 784x128)
+         inf matrix multiplications (50x128 * 128x128)
+         inf virtual machine rounds

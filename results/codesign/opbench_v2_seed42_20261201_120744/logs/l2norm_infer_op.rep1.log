@@ -1,0 +1,15 @@
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 0 ffob_l2norm_infer-op -pn 17863 -h localhost
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 1 ffob_l2norm_infer-op -pn 17863 -h localhost
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 2 ffob_l2norm_infer-op -pn 17863 -h localhost
+Trying to run 64-bit computation
+FFOB.config group=l2norm_infer mode=op
+Starting timer 1 at 0 (0 MB, 0 rounds, 0 CPU seconds, 0 communication seconds) after 2.7464e-05
+Stopped timer 1 at 0.4262028 (6.988689 MB, 3406 rounds, 0.3951839 CPU seconds, 0.3914521 communication seconds)
+FFOB.check group=l2norm_infer mode=op n=64000 sum=4907.47 sumsq=500.0012
+FFOB.done group=l2norm_infer mode=op
+The following benchmarks are including preprocessing (offline phase).
+Time = 0.458342 seconds 
+Time1 = 0.426203 seconds (6.98869 MB, 3406 rounds, 0.395184 CPU seconds, 0.391452 communication seconds)
+Data sent = 9.99723 MB in ~3436 rounds (party 0 only; use '-v' for more details)
+Global data sent = 31.7277 MB (all parties)
+The computation domain is too small for low-round truncation; it would need to have at least 103 bits.

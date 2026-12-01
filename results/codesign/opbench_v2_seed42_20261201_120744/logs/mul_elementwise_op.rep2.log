@@ -1,0 +1,15 @@
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 0 ffob_mul_elementwise-op -pn 16315 -h localhost
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 1 ffob_mul_elementwise-op -pn 16315 -h localhost
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 2 ffob_mul_elementwise-op -pn 16315 -h localhost
+Trying to run 64-bit computation
+FFOB.config group=mul_elementwise mode=op
+Starting timer 1 at 0 (0 MB, 0 rounds, 0 CPU seconds, 0 communication seconds) after 2.224e-05
+Stopped timer 1 at 0.003054117 (0.524288 MB, 3 rounds, 0.002640633 CPU seconds, 0.00200852 communication seconds)
+FFOB.check group=mul_elementwise mode=op n=32768 sum=75.39601 sumsq=3622.031
+FFOB.done group=mul_elementwise mode=op
+The following benchmarks are including preprocessing (offline phase).
+Time = 0.0350417 seconds 
+Time1 = 0.00305412 seconds (0.524288 MB, 3 rounds, 0.00264063 CPU seconds, 0.00200852 communication seconds)
+Data sent = 3.63165 MB in ~38 rounds (party 0 only; use '-v' for more details)
+Global data sent = 11.6814 MB (all parties)
+The computation domain is too small for low-round truncation; it would need to have at least 87 bits.

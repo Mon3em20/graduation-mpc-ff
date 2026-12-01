@@ -1,0 +1,25 @@
+Default bit length for compilation: 63
+Default security parameter for compilation: 40
+Compiling file Programs/Source/ffob_fixednorm_fold_w2.mpc
+Writing to Programs/Bytecode/ffob_fixednorm_fold_w2-null-TruncPr(16384)_46_15-1.bc
+Writing to Programs/Bytecode/ffob_fixednorm_fold_w2-null-TruncPr(1)_47_16-3.bc
+Writing to Programs/Schedules/ffob_fixednorm_fold_w2-null.sch
+Writing to Programs/Bytecode/ffob_fixednorm_fold_w2-null-0.bc
+Hash: 50747ca7c0201340c89a5a1906a9fc88af8066544ea5fd7603320db16073b8de
+Program requires at most:
+       16384 integer cut randoms
+       16384 integer 3-way splits
+           1 integer 3-way split rounds
+      655360 bit triples
+       32768 integer bit2As
+           2 integer bit2A rounds
+       16385 integer probabilistic truncations
+       16384 integer bits
+       32768 integer triples
+       16384 integer simple multiplications
+           1 matrix multiplications (1x16384 * 16384x1)
+           1 integer dot products
+           2 integer opens
+          12 virtual machine rounds
+Expected communication is 2.34302 MB online and 0 MB offline.
+compile_wall_s=0.41

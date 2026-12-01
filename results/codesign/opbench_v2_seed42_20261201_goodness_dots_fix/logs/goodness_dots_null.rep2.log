@@ -1,0 +1,12 @@
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 0 ffob_goodness_dots-null -pn 18952 -h localhost
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 1 ffob_goodness_dots-null -pn 18952 -h localhost
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 2 ffob_goodness_dots-null -pn 18952 -h localhost
+Trying to run 64-bit computation
+FFOB.config group=goodness_dots mode=null
+FFOB.check group=goodness_dots mode=null n=256 sum=0 sumsq=0
+FFOB.done group=goodness_dots mode=null
+The following benchmarks are including preprocessing (offline phase).
+Time = 0.0147176 seconds 
+Data sent = 1.54218 MB in ~26 rounds (party 0 only; use '-v' for more details)
+Global data sent = 4.89073 MB (all parties)
+The computation domain is too small for low-round truncation; it would need to have at least 87 bits.

@@ -1,0 +1,74 @@
+Default bit length for compilation: 63
+Default security parameter for compilation: 40
+Compiling file Programs/Source/ff_codesign_fixednorm.mpc
+Compiled 100000 lines at Tue Dec  1 12:53:39 2026
+Compiled 200000 lines at Tue Dec  1 12:53:39 2026
+Compiled 300000 lines at Tue Dec  1 12:53:40 2026
+Compiled 400000 lines at Tue Dec  1 12:53:41 2026
+Compiled 500000 lines at Tue Dec  1 12:53:41 2026
+Writing to Programs/Bytecode/ff_codesign_fixednorm-TruncPr(16384)_47_16-1.bc
+Writing to Programs/Bytecode/ff_codesign_fixednorm-LTZ(3840)_7-3.bc
+Writing to Programs/Bytecode/ff_codesign_fixednorm-LTZ(128)_7-5.bc
+Writing to Programs/Bytecode/ff_codesign_fixednorm-EQZ(2560)_6-6.bc
+Writing to Programs/Bytecode/ff_codesign_fixednorm-TruncPr(32768)_47_16-8.bc
+Writing to Programs/Bytecode/ff_codesign_fixednorm-LTZ(32768)_32-9.bc
+Writing to Programs/Bytecode/ff_codesign_fixednorm-TruncPr(1)_47_16-11.bc
+Writing to Programs/Bytecode/ff_codesign_fixednorm-LTZ(256)_32-12.bc
+Writing to Programs/Bytecode/ff_codesign_fixednorm-TruncPr(256)_45_14-13.bc
+Writing to Programs/Bytecode/ff_codesign_fixednorm-exp2_fx(256)_31_16_True-15.bc
+Writing to Programs/Bytecode/ff_codesign_fixednorm-FPDiv(256)_31_16-17.bc
+Writing to Programs/Bytecode/ff_codesign_fixednorm-log2_fx(256)_31_16-19.bc
+Writing to Programs/Bytecode/ff_codesign_fixednorm-TruncPr(256)_46_15-21.bc
+Writing to Programs/Bytecode/ff_codesign_fixednorm-TruncPr(256)_47_16-23.bc
+Writing to Programs/Bytecode/ff_codesign_fixednorm-TruncPr(128)_47_16-24.bc
+Writing to Programs/Bytecode/ff_codesign_fixednorm-TruncPr(100480)_47_16-25.bc
+Writing to Programs/Bytecode/ff_codesign_fixednorm-TruncPr(100352)_47_16-26.bc
+Writing to Programs/Bytecode/ff_codesign_fixednorm-LTZ(240)_7-27.bc
+Writing to Programs/Bytecode/ff_codesign_fixednorm-LTZ(8)_7-28.bc
+Writing to Programs/Bytecode/ff_codesign_fixednorm-EQZ(160)_6-29.bc
+Writing to Programs/Bytecode/ff_codesign_fixednorm-TruncPr(2048)_47_16-30.bc
+Writing to Programs/Bytecode/ff_codesign_fixednorm-LTZ(2048)_32-31.bc
+Writing to Programs/Bytecode/ff_codesign_fixednorm-LTZ(16)_32-32.bc
+Writing to Programs/Bytecode/ff_codesign_fixednorm-TruncPr(16)_45_14-33.bc
+Writing to Programs/Bytecode/ff_codesign_fixednorm-exp2_fx(16)_31_16_True-34.bc
+Writing to Programs/Bytecode/ff_codesign_fixednorm-FPDiv(16)_31_16-35.bc
+Writing to Programs/Bytecode/ff_codesign_fixednorm-log2_fx(16)_31_16-36.bc
+Writing to Programs/Bytecode/ff_codesign_fixednorm-TruncPr(16)_46_15-37.bc
+Writing to Programs/Bytecode/ff_codesign_fixednorm-TruncPr(16)_47_16-38.bc
+Writing to Programs/Bytecode/ff_codesign_fixednorm-TruncPr(16512)_47_16-39.bc
+Writing to Programs/Bytecode/ff_codesign_fixednorm-TruncPr(64000)_47_16-40.bc
+Writing to Programs/Bytecode/ff_codesign_fixednorm-LTZ(64000)_32-41.bc
+Writing to Programs/Bytecode/ff_codesign_fixednorm-TruncPr(2)_47_16-42.bc
+Writing to Programs/Bytecode/ff_codesign_fixednorm-LTZ(50)_32-43.bc
+Writing to Programs/Bytecode/ff_codesign_fixednorm-EQZ(50)_6-44.bc
+Writing to Programs/Bytecode/ff_codesign_fixednorm-LTZ(1)_13-45.bc
+Writing to Programs/Schedules/ff_codesign_fixednorm.sch
+Writing to Programs/Bytecode/ff_codesign_fixednorm-0.bc
+Hash: 61560583f71369be32381d81974451a92447d4f94694766b18e601953a8852bc
+Program requires at most:
+         inf integer inputs from player 0
+   122240784 integer probabilistic truncations
+          19 integer opens
+     4000000 integer bits
+ 23787370570 integer triples
+    63850570 integer simple multiplications
+    38370005 integer 3-way splits
+        8045 integer 3-way split rounds
+  4221080200 bit triples
+    42470005 integer bit2As
+       24445 integer bit2A rounds
+          10 matrix multiplications (16x784 * 784x128)
+    58127200 integer dot products
+      220000 matrix multiplications (1x128 * 128x1)
+      200000 integer cut randoms
+      778720 bit opens
+           5 matrix multiplications (784x16 * 16x128)
+         390 matrix multiplications (256x784 * 784x128)
+         195 matrix multiplications (784x256 * 256x128)
+           5 matrix multiplications (16x128 * 128x128)
+           5 matrix multiplications (128x16 * 16x128)
+         195 matrix multiplications (256x128 * 128x128)
+         195 matrix multiplications (128x256 * 256x128)
+         120 matrix multiplications (500x784 * 784x128)
+         120 matrix multiplications (500x128 * 128x128)
+      886229 virtual machine rounds

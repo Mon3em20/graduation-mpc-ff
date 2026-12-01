@@ -147,7 +147,7 @@
   "mean_square": {
    "cmp_gt0": 0.5,
    "fixednorm_fold_w2": 0.00015000000000000001,
-   "goodness_dots": 1831.822222222222,
+   "goodness_dots": 0.4472222222222222,
    "l2norm_infer": 0.0078125,
    "l2norm_train": 0.0078125,
    "matmul_bwd_l1": 0.0028444444444444446,

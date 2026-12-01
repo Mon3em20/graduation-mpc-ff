@@ -1,0 +1,69 @@
+{
+ "variant": "A",
+ "kind": "float64 reference, baseline negative stream (not the MPC stream)",
+ "history": [
+  {
+   "layer": 1,
+   "epoch": 1,
+   "loss_weighted_sum": 7144.288850897288,
+   "val_correct": null
+  },
+  {
+   "layer": 1,
+   "epoch": 2,
+   "loss_weighted_sum": 6674.916147218294,
+   "val_correct": null
+  },
+  {
+   "layer": 1,
+   "epoch": 3,
+   "loss_weighted_sum": 6371.00438267688,
+   "val_correct": null
+  },
+  {
+   "layer": 1,
+   "epoch": 4,
+   "loss_weighted_sum": 6105.629189526468,
+   "val_correct": null
+  },
+  {
+   "layer": 1,
+   "epoch": 5,
+   "loss_weighted_sum": 5859.986236813216,
+   "val_correct": null
+  },
+  {
+   "layer": 2,
+   "epoch": 1,
+   "loss_weighted_sum": 8355.617512562394,
+   "val_correct": 757
+  },
+  {
+   "layer": 2,
+   "epoch": 2,
+   "loss_weighted_sum": 6983.185996234927,
+   "val_correct": 763
+  },
+  {
+   "layer": 2,
+   "epoch": 3,
+   "loss_weighted_sum": 6967.517171189552,
+   "val_correct": 764
+  },
+  {
+   "layer": 2,
+   "epoch": 4,
+   "loss_weighted_sum": 6959.435750963052,
+   "val_correct": 764
+  },
+  {
+   "layer": 2,
+   "epoch": 5,
+   "loss_weighted_sum": 6947.665506393229,
+   "val_correct": 764
+  }
+ ],
+ "best_epoch": 3,
+ "best_val_correct": 764,
+ "test_correct": 751
+}

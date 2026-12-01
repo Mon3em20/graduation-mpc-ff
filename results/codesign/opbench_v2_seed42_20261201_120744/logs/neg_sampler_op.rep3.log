@@ -1,0 +1,14 @@
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 0 ffob_neg_sampler-op -pn 15742 -h localhost
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 1 ffob_neg_sampler-op -pn 15742 -h localhost
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 2 ffob_neg_sampler-op -pn 15742 -h localhost
+Trying to run 64-bit computation
+FFOB.config group=neg_sampler mode=op
+Starting timer 1 at 0 (0 MB, 0 rounds, 0 CPU seconds, 0 communication seconds) after 1.2069e-05
+Stopped timer 1 at 0.004793836 (0.19248 MB, 26 rounds, 0.004410132 CPU seconds, 0.003612971 communication seconds)
+FFOB.check group=neg_sampler mode=op n=128 sum=629 sumsq=4027
+FFOB.done group=neg_sampler mode=op
+The following benchmarks are including preprocessing (offline phase).
+Time = 0.00633155 seconds 
+Time1 = 0.00479384 seconds (0.19248 MB, 26 rounds, 0.00441013 CPU seconds, 0.00361297 communication seconds)
+Data sent = 0.19352 MB in ~28 rounds (party 0 only; use '-v' for more details)
+Global data sent = 0.58056 MB (all parties)

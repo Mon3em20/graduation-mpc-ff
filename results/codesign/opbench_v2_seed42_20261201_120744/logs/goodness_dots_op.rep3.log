@@ -1,0 +1,16 @@
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 0 ffob_goodness_dots-op -pn 10794 -h localhost
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 1 ffob_goodness_dots-op -pn 10794 -h localhost
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 2 ffob_goodness_dots-op -pn 10794 -h localhost
+Trying to run 64-bit computation
+FFOB.config group=goodness_dots mode=op
+Starting timer 1 at 0 (0 MB, 0 rounds, 0 CPU seconds, 0 communication seconds) after 3.4175e-05
+Stopped timer 1 at 0.08746337 (0.004096 MB, 768 rounds, 0.08268965 CPU seconds, 0.08466483 communication seconds)
+FFOB.check group=goodness_dots mode=op n=256 sum=10904.14 sumsq=NaN
+FFOB.done group=goodness_dots mode=op
+The following benchmarks are including preprocessing (offline phase).
+Time = 0.104273 seconds 
+Time1 = 0.0874634 seconds (0.004096 MB, 768 rounds, 0.0826897 CPU seconds, 0.0846648 communication seconds)
+Data sent = 1.54422 MB in ~792 rounds (party 0 only; use '-v' for more details)
+Global data sent = 4.89687 MB (all parties)
+The computation domain is too small for low-round truncation; it would need to have at least 87 bits.
+Outputs of 'NaN' might be related to exceeding the sfix range. See https://mp-spdz.readthedocs.io/en/latest/Compiler.html#Compiler.types.sfix for details
