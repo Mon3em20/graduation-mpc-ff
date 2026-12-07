@@ -1,0 +1,59 @@
+{
+  "experiment_id": "PARITY-v2-BP",
+  "profile": "mini",
+  "architecture": "784-128-128-10",
+  "parameter_count": 118282,
+  "split_seed": 42,
+  "utility_seed": 42,
+  "initialization_seed": 42,
+  "train": 20,
+  "validation": 10,
+  "test": 10,
+  "batch": 8,
+  "epochs": 2,
+  "batch_sizes": [
+    8,
+    8,
+    4
+  ],
+  "stream_order": "P0 parameters W1[in,out] b1 W2 b2 W3 b3 | validation | test | training epochs; record = 784 pixel floats + 10 one-hot floats; owner = position mod 3",
+  "records_from": "scripts/prepare_secure_bp_matched.py (imported): parameters, DataLoader orders, record writer",
+  "epoch_order_mnist_index_sha256": [
+    "90cfb37c228e43ff3ae9cc426a22c4e2792eb7320688057159e29603ef17d898",
+    "f939e7551afa3fd9a54faa599b13284aeae445cb13cce7fe4ff2f0f459def84a"
+  ],
+  "labels": {
+    "validation": [
+      4,
+      1,
+      4,
+      7,
+      3,
+      8,
+      5,
+      3,
+      6,
+      0
+    ],
+    "test": [
+      2,
+      1,
+      1,
+      3,
+      7,
+      6,
+      8,
+      3,
+      1,
+      8
+    ]
+  },
+  "sha256": {
+    "Input-P0-0": "d5f14baa332c15c5120a4e49fbf2cbae1bc39aad8fd4f4c91ed0a5b3e204a812",
+    "Input-P1-0": "99c93c80c8c575c633bd6207241d9f133df1b42d7d960fad1c3ec9a03e7ea04e",
+    "Input-P2-0": "34f0af150ee8d3d75f18a424bd5f4559bab5bda11d1279a937c006fbeaba1b16"
+  },
+  "generator_sha256": "ac546f6083152c2213302a3502217a56555e3239717296ebe81b674f16d98e0c",
+  "v1_generator_sha256": "2bbd7ef4d0b1f44bf9a21cc684959385bb04bf27deed3d3901f5d26c22c61195",
+  "source_commit": "0ead335ee9436e34a99cd352c238548d23a81a98"
+}

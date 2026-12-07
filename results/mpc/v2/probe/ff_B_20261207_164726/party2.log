@@ -1,0 +1,21 @@
+Trying to run 64-bit computation
+Starting timer 1 at 0 (0 MB, 0 rounds, 0 CPU seconds, 0 communication seconds) after 3.9866e-05
+Stopped timer 1 at 0.723787 (13.5811 MB, 1348 rounds, 0.669569 CPU seconds, 0.239519 communication seconds)
+Starting timer 2 at 0 (0 MB, 0 rounds, 0 CPU seconds, 0 communication seconds) after 1.2901e-05
+Stopped timer 2 at 0.559293 (10.602 MB, 1379 rounds, 0.514533 CPU seconds, 0.245474 communication seconds)
+Starting timer 3 at 0 (0 MB, 0 rounds, 0 CPU seconds, 0 communication seconds) after 1.325e-05
+Stopped timer 3 at 0.483036 (11.9242 MB, 138 rounds, 0.457092 CPU seconds, 0.0655095 communication seconds)
+Starting timer 5 at 0 (0 MB, 0 rounds, 0 CPU seconds, 0 communication seconds) after 7.789e-06
+Stopped timer 5 at 0.00202566 (0.132127 MB, 11 rounds, 0.00214216 CPU seconds, 0.0013423 communication seconds)
+Starting timer 4 at 0 (0 MB, 0 rounds, 0 CPU seconds, 0 communication seconds) after 5.761e-06
+Stopped timer 4 at 0.215556 (5.96212 MB, 69 rounds, 0.189349 CPU seconds, 0.0430336 communication seconds)
+The following benchmarks are including preprocessing (offline phase).
+Time = 2.14351 seconds 
+Time1 = 0.723787 seconds (13.5811 MB, 1348 rounds, 0.669569 CPU seconds, 0.239519 communication seconds)
+Time2 = 0.559293 seconds (10.602 MB, 1379 rounds, 0.514533 CPU seconds, 0.245474 communication seconds)
+Time3 = 0.483036 seconds (11.9242 MB, 138 rounds, 0.457092 CPU seconds, 0.0655095 communication seconds)
+Time4 = 0.215556 seconds (5.96212 MB, 69 rounds, 0.189349 CPU seconds, 0.0430336 communication seconds)
+Time5 = 0.00202566 seconds (0.132127 MB, 11 rounds, 0.00214216 CPU seconds, 0.0013423 communication seconds)
+Data sent = 42.6405 MB in ~3271 rounds (party 2 only; use '-v' for more details)
+Global data sent = 140.793 MB (all parties)
+The computation domain is too small for low-round truncation; it would need to have at least 103 bits.

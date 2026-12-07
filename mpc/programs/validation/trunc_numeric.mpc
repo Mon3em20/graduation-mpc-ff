@@ -1,0 +1,78 @@
+"""TRUNC-INV numerical-accuracy program (Rep3 Ring, sfix(16,31)).  SYNTHETIC deterministic inputs from scripts/validation/trunc_vectors.py
+(no dataset, no Player-Data).  Reveals each result (synthetic => public by construction) so that the offline analysis can compare with an
+exact reference.  Optional program argument `rn` sets sfix.round_nearest = True.  The helper functions rsqrt_newton, rows_max_abs,
+l2_normalize_rows_v1, softplus_and_sigmoid are EXECUTED FROM the repository's ff_matched.mpc text (not re-typed)."""
+import math, re, sys
+sys.path.insert(0, '/home/abdelmonem/graduation-mpc-ff/scripts/validation')
+import trunc_vectors as TV
+from Compiler.library import print_ln, start_timer, stop_timer
+from Compiler.mpc_math import log_fx, exp2_fx, sqrt
+
+program.unlimited_compilation()
+sfix.set_precision(16, 31)
+print_float_precision(12)
+RN = 'rn' in program.args[1:]
+if RN:
+    sfix.round_nearest = True
+LOG2E = math.log(math.e, 2)
+_src = open('/home/abdelmonem/graduation-mpc-ff/mpc/programs/ff/ff_matched.mpc').read()
+for fn in ('rsqrt_newton', 'rows_max_abs', 'l2_normalize_rows_v1', 'softplus_and_sigmoid'):
+    m = re.search(r'^def %s\(.*?(?=^\S)' % fn, _src, re.M | re.S)
+    exec(m.group(0), globals())
+
+
+def S(raw):                                   # secret sfix constant with an exact grid value
+    return sfix(raw / 65536.0)
+
+
+def vec(raws):
+    v = sfix.Array(len(raws))
+    v.assign([S(x) for x in raws])
+    return v.get_vector()
+
+
+def emit(name, r):
+    print_ln('TRUNC.R %s %s', name, r.reveal())
+    print_ln('TRUNC.RAW %s %s', name, r.v.reveal())
+
+
+T = TV.build()
+timer = 0
+for name, t in T.items():
+    timer += 1
+    op = t['op']
+    start_timer(timer)
+    if op == 'mul':
+        r = vec(t['a']) * vec(t['b'])
+    elif op == 'dot':
+        r = vec(t['a']).dot(vec(t['b']))
+    elif op == 'matmul':
+        A = sfix.Matrix(len(t['A']), len(t['A'][0])); Bm = sfix.Matrix(len(t['B']), len(t['B'][0]))
+        A.assign_vector(vec([x for row in t['A'] for x in row])); Bm.assign_vector(vec([x for row in t['B'] for x in row]))
+        r = A.direct_mul(Bm).get_vector()
+    elif op == 'chain':
+        x = S(t['a'][0]); c = S(t['c']); outs = []
+        for i in range(t['steps']):
+            x = x * c
+            if (i + 1) % 20 == 0:
+                outs.append(x)
+        r = sfix.Array(len(outs)); r.assign(outs); r = r.get_vector()
+    elif op == 'div':
+        r = 1 / vec(t['a'])
+    elif op == 'sqrt':
+        r = sqrt(vec(t['a']))
+    elif op == 'rsqrt':
+        r = rsqrt_newton(vec(t['a']))
+    elif op == 'expneg':
+        r = exp2_fx(-vec(t['a']) * LOG2E, True)
+    elif op == 'log1pexp':
+        r = softplus_and_sigmoid(vec(t['a']))[0]
+    elif op == 'l2norm':
+        rows, cols = len(t['A']), len(t['A'][0])
+        H = sfix.Matrix(rows, cols); H.assign_vector(vec([x for row in t['A'] for x in row]))
+        r = l2_normalize_rows_v1(H, rows, cols).get_vector()
+    else:
+        raise ValueError(op)
+    stop_timer(timer)
+    emit(name, r)
+print_ln('TRUNC.done')

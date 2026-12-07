@@ -1,0 +1,3 @@
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 0 trunc_numeric-rn -pn 11760 -h localhost
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 1 trunc_numeric-rn -pn 11760 -h localhost
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 2 trunc_numeric-rn -pn 11760 -h localhost

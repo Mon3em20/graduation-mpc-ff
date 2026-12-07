@@ -1,0 +1,146 @@
+{
+ "B": {
+  "runs": [
+   {
+    "seed": 42,
+    "best_epoch": 4,
+    "val": 76.7,
+    "test": 74.8
+   },
+   {
+    "seed": 43,
+    "best_epoch": 1,
+    "val": 75.9,
+    "test": 73.2
+   },
+   {
+    "seed": 44,
+    "best_epoch": 2,
+    "val": 78.1,
+    "test": 73.4
+   },
+   {
+    "seed": 45,
+    "best_epoch": 2,
+    "val": 73.3,
+    "test": 71.4
+   },
+   {
+    "seed": 46,
+    "best_epoch": 1,
+    "val": 79.8,
+    "test": 75.8
+   }
+  ],
+  "test_mean": 73.72,
+  "test_sd": 1.6769019053003629
+ },
+ "B_C2": {
+  "runs": [
+   {
+    "seed": 42,
+    "best_epoch": 1,
+    "val": 83.6,
+    "test": 81.6
+   },
+   {
+    "seed": 43,
+    "best_epoch": 1,
+    "val": 83.7,
+    "test": 82.0
+   },
+   {
+    "seed": 44,
+    "best_epoch": 1,
+    "val": 84.6,
+    "test": 82.1
+   },
+   {
+    "seed": 45,
+    "best_epoch": 2,
+    "val": 80.0,
+    "test": 80.3
+   },
+   {
+    "seed": 46,
+    "best_epoch": 2,
+    "val": 83.7,
+    "test": 83.8
+   }
+  ],
+  "test_mean": 81.96,
+  "test_sd": 1.254192967609052
+ },
+ "B_C3": {
+  "runs": [
+   {
+    "seed": 42,
+    "best_epoch": 5,
+    "val": 77.8,
+    "test": 76.2
+   },
+   {
+    "seed": 43,
+    "best_epoch": 5,
+    "val": 75.9,
+    "test": 74.8
+   },
+   {
+    "seed": 44,
+    "best_epoch": 5,
+    "val": 78.8,
+    "test": 74.5
+   },
+   {
+    "seed": 45,
+    "best_epoch": 5,
+    "val": 74.3,
+    "test": 73.2
+   },
+   {
+    "seed": 46,
+    "best_epoch": 4,
+    "val": 80.6,
+    "test": 76.5
+   }
+  ],
+  "test_mean": 75.04,
+  "test_sd": 1.3427583550289306
+ },
+ "B_C2_C3": {
+  "runs": [
+   {
+    "seed": 42,
+    "best_epoch": 5,
+    "val": 82.6,
+    "test": 82.6
+   },
+   {
+    "seed": 43,
+    "best_epoch": 5,
+    "val": 83.4,
+    "test": 82.3
+   },
+   {
+    "seed": 44,
+    "best_epoch": 5,
+    "val": 85.1,
+    "test": 83.0
+   },
+   {
+    "seed": 45,
+    "best_epoch": 4,
+    "val": 81.4,
+    "test": 81.2
+   },
+   {
+    "seed": 46,
+    "best_epoch": 5,
+    "val": 83.8,
+    "test": 84.1
+   }
+  ],
+  "test_mean": 82.64,
+  "test_sd": 1.0549881515922321
+ }
+}

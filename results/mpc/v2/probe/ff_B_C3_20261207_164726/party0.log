@@ -1,0 +1,26 @@
+Trying to run 64-bit computation
+FFM.config profile=probe variant=B_C3 train=264 validation=100 test=50 batch=128 final_batch=8 epochs=1 chunk=50
+FFM.config loss_units_per_sample=1/8 lr=0.03 lr_w2=0.015000000000000003 symba=False shared_l1=False depth1=True
+Starting timer 1 at 0 (0 MB, 0 rounds, 0 CPU seconds, 0 communication seconds) after 2.1414e-05
+Stopped timer 1 at 0.5524557 (13.54731 MB, 1441 rounds, 0.5070864 CPU seconds, 0.2078911 communication seconds)
+FFM.train layer=1 epoch=1 weighted_loss=60.44621
+Starting timer 3 at 0 (0 MB, 0 rounds, 0 CPU seconds, 0 communication seconds) after 7.494e-06
+Stopped timer 3 at 0.3410287 (5.98825 MB, 120 rounds, 0.3369178 CPU seconds, 0.02733688 communication seconds)
+FFM.val epoch=1 correct=12 total=100
+Starting timer 5 at 0 (0 MB, 0 rounds, 0 CPU seconds, 0 communication seconds) after 8.625e-06
+Stopped timer 5 at 0.008155699 (0.803871 MB, 11 rounds, 0.008793145 CPU seconds, 0.002730706 communication seconds)
+FFM.best epoch=1 val_correct=12
+Starting timer 4 at 0 (0 MB, 0 rounds, 0 CPU seconds, 0 communication seconds) after 8.825e-06
+Stopped timer 4 at 0.1679074 (2.994125 MB, 60 rounds, 0.1673238 CPU seconds, 0.01239433 communication seconds)
+FFM.test correct=5 total=50
+FFM.failures count=0
+FFM.done
+The following benchmarks are including preprocessing (offline phase).
+Time = 1.17624 seconds 
+Time1 = 0.552456 seconds (13.5473 MB, 1441 rounds, 0.507086 CPU seconds, 0.207891 communication seconds)
+Time3 = 0.341029 seconds (5.98825 MB, 120 rounds, 0.336918 CPU seconds, 0.0273369 communication seconds)
+Time4 = 0.167907 seconds (2.99412 MB, 60 rounds, 0.167324 CPU seconds, 0.0123943 communication seconds)
+Time5 = 0.0081557 seconds (0.803871 MB, 11 rounds, 0.00879315 CPU seconds, 0.00273071 communication seconds)
+Data sent = 24.7209 MB in ~1960 rounds (party 0 only; use '-v' for more details)
+Global data sent = 80.0467 MB (all parties)
+The computation domain is too small for low-round truncation; it would need to have at least 103 bits.

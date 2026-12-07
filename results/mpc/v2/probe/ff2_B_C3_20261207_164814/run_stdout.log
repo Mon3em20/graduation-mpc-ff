@@ -1,0 +1,26 @@
+Trying to run 64-bit computation
+FFM.config profile=probe2 variant=B_C3 train=392 validation=100 test=50 batch=128 final_batch=8 epochs=1 chunk=50
+FFM.config loss_units_per_sample=1/8 lr=0.03 lr_w2=0.015000000000000003 symba=False shared_l1=False depth1=True
+Starting timer 1 at 0 (0 MB, 0 rounds, 0 CPU seconds, 0 communication seconds) after 1.8056e-05
+Stopped timer 1 at 0.8070113 (19.02342 MB, 1976 rounds, 0.7410524 CPU seconds, 0.2788261 communication seconds)
+FFM.train layer=1 epoch=1 weighted_loss=86.59178
+Starting timer 3 at 0 (0 MB, 0 rounds, 0 CPU seconds, 0 communication seconds) after 1.0463e-05
+Stopped timer 3 at 0.4490751 (5.98825 MB, 120 rounds, 0.3914315 CPU seconds, 0.08644074 communication seconds)
+FFM.val epoch=1 correct=13 total=100
+Starting timer 5 at 0 (0 MB, 0 rounds, 0 CPU seconds, 0 communication seconds) after 9.162e-06
+Stopped timer 5 at 0.01191301 (0.803871 MB, 11 rounds, 0.01283291 CPU seconds, 0.003037446 communication seconds)
+FFM.best epoch=1 val_correct=13
+Starting timer 4 at 0 (0 MB, 0 rounds, 0 CPU seconds, 0 communication seconds) after 2.3787e-05
+Stopped timer 4 at 0.1657939 (2.994125 MB, 60 rounds, 0.1490867 CPU seconds, 0.02906205 communication seconds)
+FFM.test correct=7 total=50
+FFM.failures count=0
+FFM.done
+The following benchmarks are including preprocessing (offline phase).
+Time = 1.53649 seconds 
+Time1 = 0.807011 seconds (19.0234 MB, 1976 rounds, 0.741052 CPU seconds, 0.278826 communication seconds)
+Time3 = 0.449075 seconds (5.98825 MB, 120 rounds, 0.391431 CPU seconds, 0.0864407 communication seconds)
+Time4 = 0.165794 seconds (2.99412 MB, 60 rounds, 0.149087 CPU seconds, 0.0290621 communication seconds)
+Time5 = 0.011913 seconds (0.803871 MB, 11 rounds, 0.0128329 CPU seconds, 0.00303745 communication seconds)
+Data sent = 30.197 MB in ~2495 rounds (party 0 only; use '-v' for more details)
+Global data sent = 98.6939 MB (all parties)
+The computation domain is too small for low-round truncation; it would need to have at least 103 bits.

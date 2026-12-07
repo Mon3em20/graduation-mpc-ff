@@ -1,0 +1,24 @@
+Trying to run 64-bit computation
+BPV2.config profile=probe2 lr=0.05 train=392 validation=100 test=100 batch=128 final_batch=8 epochs=1 chunk=100
+Starting timer 1 at 0 (0 MB, 0 rounds, 0 CPU seconds, 0 communication seconds) after 1.8931e-05
+Stopped timer 1 at 0.6902955 (22.69023 MB, 2056 rounds, 0.6057141 CPU seconds, 0.3285811 communication seconds)
+BPV2.train epoch=1 train_loss=2.295975
+Starting timer 3 at 0 (0 MB, 0 rounds, 0 CPU seconds, 0 communication seconds) after 8.959e-06
+Stopped timer 3 at 0.08207503 (1.867509 MB, 388 rounds, 0.07661381 CPU seconds, 0.05024896 communication seconds)
+BPV2.val epoch=1 loss=2.292984 correct=13 total=100
+Starting timer 5 at 0 (0 MB, 0 rounds, 0 CPU seconds, 0 communication seconds) after 7.656e-06
+Stopped timer 5 at 0.009075552 (0.946287 MB, 15 rounds, 0.008821747 CPU seconds, 0.003336648 communication seconds)
+BPV2.best epoch=1 val_correct=13
+Starting timer 4 at 0 (0 MB, 0 rounds, 0 CPU seconds, 0 communication seconds) after 1.7096e-05
+Stopped timer 4 at 0.08133241 (1.867509 MB, 388 rounds, 0.07700544 CPU seconds, 0.04920638 communication seconds)
+BPV2.test loss=2.291016 correct=20 total=100
+BPV2.done
+The following benchmarks are including preprocessing (offline phase).
+Time = 0.979343 seconds 
+Time1 = 0.690296 seconds (22.6902 MB, 2056 rounds, 0.605714 CPU seconds, 0.328581 communication seconds)
+Time3 = 0.082075 seconds (1.86751 MB, 388 rounds, 0.0766138 CPU seconds, 0.050249 communication seconds)
+Time4 = 0.0813324 seconds (1.86751 MB, 388 rounds, 0.0770054 CPU seconds, 0.0492064 communication seconds)
+Time5 = 0.00907555 seconds (0.946287 MB, 15 rounds, 0.00882175 CPU seconds, 0.00333665 communication seconds)
+Data sent = 28.7499 MB in ~3272 rounds (party 0 only; use '-v' for more details)
+Global data sent = 95.2549 MB (all parties)
+The computation domain is too small for low-round truncation; it would need to have at least 103 bits.

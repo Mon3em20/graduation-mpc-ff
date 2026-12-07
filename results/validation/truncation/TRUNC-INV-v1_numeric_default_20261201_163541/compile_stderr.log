@@ -1,0 +1,30 @@
+Traceback (most recent call last):
+  File "/home/abdelmonem/MP-SPDZ/compile.py", line 41, in <module>
+    main(compiler)
+    ~~~~^^^^^^^^^^
+  File "/home/abdelmonem/MP-SPDZ/compile.py", line 36, in main
+    compilation(compiler)
+    ~~~~~~~~~~~^^^^^^^^^^
+  File "/home/abdelmonem/MP-SPDZ/compile.py", line 19, in compilation
+    prog = compiler.compile_file()
+  File "/home/abdelmonem/MP-SPDZ/Compiler/compilerLib.py", line 542, in compile_file
+    exec(compile(infile.read(), infile.name, "exec"), self.VARS)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "Programs/Source/trunc_numeric.mpc", line 46, in <module>
+    r = vec(t['a']) * vec(t['b'])
+        ~~~^^^^^^^^
+  File "Programs/Source/trunc_numeric.mpc", line 30, in vec
+    v.assign([S(x) for x in raws])
+              ~^^^
+  File "Programs/Source/trunc_numeric.mpc", line 25, in S
+    return sfix(raw / 65536.0)
+  File "/home/abdelmonem/MP-SPDZ/Compiler/types.py", line 212, in vectorized_init
+    res = function(*args, **kwargs)
+  File "/home/abdelmonem/MP-SPDZ/Compiler/types.py", line 4892, in __init__
+    cfix.int_rep(_v, f=f, k=k, rep_type=self.rep_type), size=size)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/abdelmonem/MP-SPDZ/Compiler/types.py", line 4267, in int_rep
+    raise CompilerError(
+    ...<2 lines>...
+        % (limit, limit, res.bit_length() - f + 1))
+Compiler.exceptions.CompilerError: Value out of fixed-point range [-16384, 16384). Use `sfix.set_precision(f, k)` with k being at least f+16

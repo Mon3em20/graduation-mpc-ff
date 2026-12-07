@@ -1,0 +1,6 @@
+variant=default N=16384 date=2026-12-01T15:48:56Z mp_spdz_commit=113c4e47dd94bca9ecab029d2f0abe649bea5c52
+f3bff76773d8cdfa4d6f910b01abb66785ae709143d1f3d8d5696a36173a48c6  /home/abdelmonem/graduation-mpc-ff/mpc/programs/validation/trunc_stress.mpc
+d087d4ac79510f41daba559c847a518e9dec55530d2160c090e8b9a229e368b4  /home/abdelmonem/graduation-mpc-ff/mpc/programs/ff/ff_matched.mpc
+compile: env -u DEBUG python3 compile.py -M -E ring trunc_stress 16384
+run: env -u DEBUG Scripts/ring.sh trunc_stress-16384
+exit ok

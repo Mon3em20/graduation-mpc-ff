@@ -1,0 +1,30 @@
+Default bit length for compilation: 63
+Default security parameter for compilation: 40
+Compiling file Programs/Source/trunc_probe.mpc
+Writing to Programs/Bytecode/trunc_probe-softplus_sigmoid-TruncPr(128)_47_16-1.bc
+Writing to Programs/Bytecode/trunc_probe-softplus_sigmoid-LTZ(64)_32-3.bc
+Writing to Programs/Bytecode/trunc_probe-softplus_sigmoid-TruncPr(64)_45_14-5.bc
+Writing to Programs/Bytecode/trunc_probe-softplus_sigmoid-exp2_fx(64)_31_16_True-7.bc
+Writing to Programs/Bytecode/trunc_probe-softplus_sigmoid-FPDiv(64)_31_16-9.bc
+Writing to Programs/Bytecode/trunc_probe-softplus_sigmoid-log2_fx(64)_31_16-11.bc
+Writing to Programs/Bytecode/trunc_probe-softplus_sigmoid-TruncPr(64)_46_15-13.bc
+Writing to Programs/Bytecode/trunc_probe-softplus_sigmoid-TruncPr(64)_47_16-15.bc
+Writing to Programs/Schedules/trunc_probe-softplus_sigmoid.sch
+Writing to Programs/Bytecode/trunc_probe-softplus_sigmoid-0.bc
+Hash: 361f06b6ca4137d18cd418e29ca70c9b06b106a9b310d24ad4b4f037914a72e1
+Program requires at most:
+         256 integer cut randoms
+         896 integer 3-way splits
+          14 integer 3-way split rounds
+         128 integer bits
+      131712 bit triples
+        3648 integer bit2As
+          57 integer bit2A rounds
+        3008 integer probabilistic truncations
+        8320 integer triples
+        8320 integer simple multiplications
+         496 bit opens
+          64 integer opens
+         185 virtual machine rounds
+Expected communication is 0.438976 MB online and 0 MB offline.
+PROBE {"33,16": 2, "45,14": 2, "46,15": 2, "47,16": 15, "60,29": 32, "62,13": 2, "62,32": 12, "63,16": 4, "63,30": 4, "63,32": 16} max_k 63

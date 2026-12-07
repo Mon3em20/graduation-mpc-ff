@@ -1,0 +1,557 @@
+{
+ "variant": "B",
+ "verdict": "PASS",
+ "checks": [
+  {
+   "kind": "hard",
+   "name": "H01 compile and run exit status 0 (necessary, not sufficient)",
+   "status": "PASS",
+   "detail": {
+    "compile": 0,
+    "run": 0
+   }
+  },
+  {
+   "kind": "hard",
+   "name": "H02 completion marker FFM.done",
+   "status": "PASS",
+   "detail": null
+  },
+  {
+   "kind": "hard",
+   "name": "H03 program hash: run == repository source == fresh generator output",
+   "status": "PASS",
+   "detail": {
+    "run": "29ab8a27998679204bbc24b3672c4aef2033f2f287a5db0ea5576d82a4c3a1e4",
+    "repo": "29ab8a27998679204bbc24b3672c4aef2033f2f287a5db0ea5576d82a4c3a1e4",
+    "generator_matches": true
+   }
+  },
+  {
+   "kind": "hard",
+   "name": "H03b variant recorded in the run matches the requested variant",
+   "status": "PASS",
+   "detail": null
+  },
+  {
+   "kind": "hard",
+   "name": "H04 bundle: seed 42, verification all-pass, derived-from hash == ff_matched.mpc",
+   "status": "PASS",
+   "detail": {
+    "profile": "full",
+    "bundle_program_hash": "d087d4ac79510f41daba559c847a518e9dec55530d2160c090e8b9a229e368b4"
+   }
+  },
+  {
+   "kind": "hard",
+   "name": "H05 input hashes: run record == bundle metadata == files on disk now",
+   "status": "PASS",
+   "detail": {
+    "run": {
+     "Input-P0-0": "6ccb9088e85a6eb5defdbc4f3cc77f47072aeb6ff78ba5544d78113226dce24e",
+     "Input-P1-0": "4083024b3c3e4e45236c510c0a2f331451a9c8bfe436cf022064fdba2e333277",
+     "Input-P2-0": "95890e66ad45f496a7b66b3232d06faa5f4fd594b1f9476ed3feea771133c24c"
+    },
+    "bundle": {
+     "Input-P0-0": "6ccb9088e85a6eb5defdbc4f3cc77f47072aeb6ff78ba5544d78113226dce24e",
+     "Input-P1-0": "4083024b3c3e4e45236c510c0a2f331451a9c8bfe436cf022064fdba2e333277",
+     "Input-P2-0": "95890e66ad45f496a7b66b3232d06faa5f4fd594b1f9476ed3feea771133c24c"
+    }
+   }
+  },
+  {
+   "kind": "hard",
+   "name": "H06 learning rates and normalisation markers match the variant",
+   "status": "PASS",
+   "detail": {
+    "lr": 0.03,
+    "lr_layer2": 0.015
+   }
+  },
+  {
+   "kind": "hard",
+   "name": "H07 only approved FFM line types appear",
+   "status": "PASS",
+   "detail": []
+  },
+  {
+   "kind": "hard",
+   "name": "H08 FFM.config equals the expected profile",
+   "status": "PASS",
+   "detail": {
+    "expected": {
+     "profile": "full",
+     "train": 5000,
+     "validation": 1000,
+     "test": 1000,
+     "batch": 128,
+     "epochs": 5,
+     "chunk": 50
+    },
+    "log": {
+     "profile": "full",
+     "train": "5000",
+     "validation": "1000",
+     "test": "1000",
+     "batch": "128",
+     "final_batch": "8",
+     "epochs": "5",
+     "chunk": "50"
+    }
+   }
+  },
+  {
+   "kind": "hard",
+   "name": "H09 layer-epoch lines in order (2 x epochs; updates = epochs x batches per layer)",
+   "status": "PASS",
+   "detail": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     5
+    ]
+   ]
+  },
+  {
+   "kind": "hard",
+   "name": "H10 weighted losses finite and positive",
+   "status": "PASS",
+   "detail": [
+    891.3947,
+    835.4214,
+    797.8952,
+    764.5685,
+    735.069,
+    997.725,
+    811.1506,
+    805.7296,
+    801.1223,
+    794.9652
+   ]
+  },
+  {
+   "kind": "hard",
+   "name": "H11 validation lines: layer-2 epochs 1..E, total == validation size",
+   "status": "PASS",
+   "detail": [
+    [
+     1,
+     785,
+     1000
+    ],
+    [
+     2,
+     787,
+     1000
+    ],
+    [
+     3,
+     784,
+     1000
+    ],
+    [
+     4,
+     782,
+     1000
+    ],
+    [
+     5,
+     778,
+     1000
+    ]
+   ]
+  },
+  {
+   "kind": "hard",
+   "name": "H12 checkpoint selection == strict-improvement rule on the opened validation counts",
+   "status": "PASS",
+   "detail": {
+    "log": [
+     2,
+     787
+    ],
+    "rule": [
+     2,
+     787
+    ]
+   }
+  },
+  {
+   "kind": "hard",
+   "name": "H13 test total == test size and 0 <= correct <= total",
+   "status": "PASS",
+   "detail": [
+    769,
+    1000
+   ]
+  },
+  {
+   "kind": "hard",
+   "name": "H14 sampler failure count == 0",
+   "status": "PASS",
+   "detail": 0
+  },
+  {
+   "kind": "hard",
+   "name": "H15 Player-Data/Input-P*-0 untouched (existence, size, mtime)",
+   "status": "PASS",
+   "detail": {
+    "evidence_source": "protected-inputs-v1",
+    "compared_fields": [
+     "exists",
+     "size",
+     "mtime"
+    ],
+    "files": {
+     "Input-P0-0": {
+      "before": {
+       "exists": true,
+       "size": 2534764,
+       "mtime": 1794567696327219785
+      },
+      "after": {
+       "exists": true,
+       "size": 2534764,
+       "mtime": 1794567696327219785
+      },
+      "unchanged": true,
+      "reasons": []
+     },
+     "Input-P1-0": {
+      "before": {
+       "exists": true,
+       "size": 24920,
+       "mtime": 1794567696335219782
+      },
+      "after": {
+       "exists": true,
+       "size": 24920,
+       "mtime": 1794567696335219782
+      },
+      "unchanged": true,
+      "reasons": []
+     },
+     "Input-P2-0": {
+      "before": {
+       "exists": true,
+       "size": 27540,
+       "mtime": 1794567696343219780
+      },
+      "after": {
+       "exists": true,
+       "size": 27540,
+       "mtime": 1794567696343219780
+      },
+      "unchanged": true,
+      "reasons": []
+     }
+    },
+    "other_entries_changed_informational": null,
+    "limitation": "existence, size and mtime only; file contents are neither read nor hashed (the run reads inputs exclusively through -IF)"
+   }
+  },
+  {
+   "kind": "hard",
+   "name": "H16 compile log: random bits == 80 x train x 2 x epochs (sampler runs on every label)",
+   "status": "PASS",
+   "detail": {
+    "compiled": 4000000,
+    "expected": 4000000
+   }
+  },
+  {
+   "kind": "hard",
+   "name": "H17 no NaN/inf/exception/error text in any log",
+   "status": "PASS",
+   "detail": {}
+  },
+  {
+   "kind": "hard",
+   "name": "H18 all three party logs present and finished (MP-SPDZ `Time =` summary)",
+   "status": "PASS",
+   "detail": {
+    "missing": [],
+    "finished": [
+     0,
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "kind": "info",
+   "name": "W1 low-round-truncation notice (known, unresolved since M0)",
+   "status": "WARNING",
+   "detail": [
+    "The computation domain is too small for low-round truncation; it would need to have at least 103 bits."
+   ]
+  },
+  {
+   "kind": "band",
+   "name": "B train_L1E1 within pre-registered band",
+   "status": "PASS",
+   "detail": {
+    "value": 891.3947,
+    "band": [
+     877.1813279952454,
+     912.9846475052553
+    ],
+    "emulator_mean": 895.0829877502504
+   }
+  },
+  {
+   "kind": "band",
+   "name": "B train_L1E2 within pre-registered band",
+   "status": "PASS",
+   "detail": {
+    "value": 835.4214,
+    "band": [
+     817.8612946135121,
+     851.2433882712065
+    ],
+    "emulator_mean": 834.5523414423593
+   }
+  },
+  {
+   "kind": "band",
+   "name": "B train_L1E3 within pre-registered band",
+   "status": "PASS",
+   "detail": {
+    "value": 797.8952,
+    "band": [
+     781.050662278338,
+     812.9302811468415
+    ],
+    "emulator_mean": 796.9904717125897
+   }
+  },
+  {
+   "kind": "band",
+   "name": "B train_L1E4 within pre-registered band",
+   "status": "PASS",
+   "detail": {
+    "value": 764.5685,
+    "band": [
+     748.5751911440173,
+     779.1292805784669
+    ],
+    "emulator_mean": 763.8522358612421
+   }
+  },
+  {
+   "kind": "band",
+   "name": "B train_L1E5 within pre-registered band",
+   "status": "PASS",
+   "detail": {
+    "value": 735.069,
+    "band": [
+     718.4933799772622,
+     747.8196403844973
+    ],
+    "emulator_mean": 733.1565101808798
+   }
+  },
+  {
+   "kind": "band",
+   "name": "B train_L2E1 within pre-registered band",
+   "status": "PASS",
+   "detail": {
+    "value": 997.725,
+    "band": [
+     968.0012452884506,
+     1023.4924573636946
+    ],
+    "emulator_mean": 995.7468513260726
+   }
+  },
+  {
+   "kind": "band",
+   "name": "B train_L2E2 within pre-registered band",
+   "status": "PASS",
+   "detail": {
+    "value": 811.1506,
+    "band": [
+     795.6453795240471,
+     828.1207011372736
+    ],
+    "emulator_mean": 811.8830403306604
+   }
+  },
+  {
+   "kind": "band",
+   "name": "B train_L2E3 within pre-registered band",
+   "status": "PASS",
+   "detail": {
+    "value": 805.7296,
+    "band": [
+     789.6194645752445,
+     821.8488304762749
+    ],
+    "emulator_mean": 805.7341475257597
+   }
+  },
+  {
+   "kind": "band",
+   "name": "B train_L2E4 within pre-registered band",
+   "status": "PASS",
+   "detail": {
+    "value": 801.1223,
+    "band": [
+     784.1955234237762,
+     816.2035039716854
+    ],
+    "emulator_mean": 800.1995136977308
+   }
+  },
+  {
+   "kind": "band",
+   "name": "B train_L2E5 within pre-registered band",
+   "status": "PASS",
+   "detail": {
+    "value": 794.9652,
+    "band": [
+     779.1281148006741,
+     810.9292623435587
+    ],
+    "emulator_mean": 795.0286885721164
+   }
+  },
+  {
+   "kind": "band",
+   "name": "B val_E1 within pre-registered band",
+   "status": "PASS",
+   "detail": {
+    "value": 785,
+    "band": [
+     707.2811103094274,
+     816.6188896905727
+    ],
+    "emulator_mean": 761.95
+   }
+  },
+  {
+   "kind": "band",
+   "name": "B val_E2 within pre-registered band",
+   "status": "PASS",
+   "detail": {
+    "value": 787,
+    "band": [
+     707.6251423692052,
+     817.3748576307948
+    ],
+    "emulator_mean": 762.5
+   }
+  },
+  {
+   "kind": "band",
+   "name": "B val_E3 within pre-registered band",
+   "status": "PASS",
+   "detail": {
+    "value": 784,
+    "band": [
+     709.9761958727283,
+     815.0238041272717
+    ],
+    "emulator_mean": 762.5
+   }
+  },
+  {
+   "kind": "band",
+   "name": "B val_E4 within pre-registered band",
+   "status": "PASS",
+   "detail": {
+    "value": 782,
+    "band": [
+     712.9912609387317,
+     811.4087390612684
+    ],
+    "emulator_mean": 762.2
+   }
+  },
+  {
+   "kind": "band",
+   "name": "B val_E5 within pre-registered band",
+   "status": "PASS",
+   "detail": {
+    "value": 778,
+    "band": [
+     712.0289028680984,
+     811.4710971319016
+    ],
+    "emulator_mean": 761.75
+   }
+  },
+  {
+   "kind": "band",
+   "name": "B best_val_correct within pre-registered band",
+   "status": "PASS",
+   "detail": {
+    "value": 787,
+    "band": [
+     714.2432389791558,
+     814.4567610208443
+    ],
+    "emulator_mean": 764.35
+   }
+  },
+  {
+   "kind": "band",
+   "name": "B test_correct within pre-registered band",
+   "status": "PASS",
+   "detail": {
+    "value": 769,
+    "band": [
+     682.2131969329017,
+     807.9868030670983
+    ],
+    "emulator_mean": 745.1
+   }
+  }
+ ],
+ "counts": {
+  "hard": {
+   "PASS": 19
+  },
+  "info": {
+   "WARNING": 1
+  },
+  "band": {
+   "PASS": 17
+  }
+ }
+}

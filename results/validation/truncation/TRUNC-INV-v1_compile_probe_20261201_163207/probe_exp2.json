@@ -1,0 +1,34 @@
+{
+ "args": [
+  "-M",
+  "-E",
+  "ring",
+  "trunc_probe",
+  "exp2"
+ ],
+ "trunc_pr_calls": {
+  "33,16": 2,
+  "47,16": 2,
+  "60,29": 32,
+  "62,13": 2
+ },
+ "max_k": 62,
+ "callers": {
+  "47,16": {
+   "instructions_base.py:__init__ < instructions_base.py:maybe_vectorized_instruction < non_linear.py:trunc_pr": 1,
+   "instructions_base.py:__init__ < instructions_base.py:copy < instructions_base.py:new_instructions": 1
+  },
+  "60,29": {
+   "instructions_base.py:__init__ < instructions_base.py:maybe_vectorized_instruction < non_linear.py:trunc_pr": 16,
+   "instructions_base.py:__init__ < instructions_base.py:copy < instructions_base.py:new_instructions": 16
+  },
+  "62,13": {
+   "instructions_base.py:__init__ < instructions_base.py:maybe_vectorized_instruction < non_linear.py:trunc_pr": 1,
+   "instructions_base.py:__init__ < instructions_base.py:copy < instructions_base.py:new_instructions": 1
+  },
+  "33,16": {
+   "instructions_base.py:__init__ < instructions_base.py:maybe_vectorized_instruction < non_linear.py:trunc_pr": 1,
+   "instructions_base.py:__init__ < instructions_base.py:copy < instructions_base.py:new_instructions": 1
+  }
+ }
+}

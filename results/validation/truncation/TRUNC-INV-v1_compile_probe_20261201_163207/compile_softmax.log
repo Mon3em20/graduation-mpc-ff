@@ -1,0 +1,34 @@
+Default bit length for compilation: 63
+Default security parameter for compilation: 40
+Compiling file Programs/Source/trunc_probe.mpc
+Writing to Programs/Bytecode/trunc_probe-softmax-TruncPr(128)_47_16-1.bc
+Writing to Programs/Bytecode/trunc_probe-softmax-TruncPr(10)_32_1-3.bc
+Writing to Programs/Bytecode/trunc_probe-softmax-LTZ(5)_32-5.bc
+Writing to Programs/Bytecode/trunc_probe-softmax-LTZ(2)_32-7.bc
+Writing to Programs/Bytecode/trunc_probe-softmax-LTZ(1)_32-8.bc
+Writing to Programs/Bytecode/trunc_probe-softmax-LTZ(10)_32-9.bc
+Writing to Programs/Bytecode/trunc_probe-softmax-TruncPr(10)_45_14-10.bc
+Writing to Programs/Bytecode/trunc_probe-softmax-exp2_fx(10)_31_16_False-12.bc
+Writing to Programs/Bytecode/trunc_probe-softmax-AppRcr(1)_31_16_False_False-14.bc
+Writing to Programs/Bytecode/trunc_probe-softmax-TruncPr(10)_63_16-16.bc
+Writing to Programs/Bytecode/trunc_probe-softmax-TruncPr(10)_63_32-18.bc
+Writing to Programs/Bytecode/trunc_probe-softmax-TruncPr(1)_62_32-20.bc
+Writing to Programs/Schedules/trunc_probe-softmax.sch
+Writing to Programs/Bytecode/trunc_probe-softmax-0.bc
+Hash: 60590f69f26be855354d4578ca848669a1c77ac03329463818b46151a99995ea
+Program requires at most:
+         139 integer cut randoms
+         170 integer 3-way splits
+          12 integer 3-way split rounds
+         138 integer bits
+       12052 bit triples
+         369 integer bit2As
+          22 integer bit2A rounds
+         382 integer probabilistic truncations
+         415 integer triples
+         415 integer simple multiplications
+         248 bit opens
+          10 integer opens
+         133 virtual machine rounds
+Expected communication is 0.0398555 MB online and 0 MB offline.
+PROBE {"32,1": 2, "33,16": 2, "45,14": 2, "47,16": 2, "60,29": 32, "62,13": 2, "62,32": 2, "63,16": 2, "63,30": 2, "63,32": 2} max_k 63

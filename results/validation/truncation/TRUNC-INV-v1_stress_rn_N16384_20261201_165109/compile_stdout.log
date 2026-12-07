@@ -1,0 +1,45 @@
+Default bit length for compilation: 63
+Default security parameter for compilation: 40
+Compiling file Programs/Source/trunc_stress.mpc
+Writing to Programs/Bytecode/trunc_stress-16384-rn-Trunc(16384)_48_16_True-1.bc
+Writing to Programs/Bytecode/trunc_stress-16384-rn-FPDiv(16384)_31_16-3.bc
+Writing to Programs/Bytecode/trunc_stress-16384-rn-Trunc(16384)_45_13_True-5.bc
+Writing to Programs/Bytecode/trunc_stress-16384-rn-Trunc(16384)_38_6_True-7.bc
+Writing to Programs/Bytecode/trunc_stress-16384-rn-sqrt(16384)_31_16-9.bc
+Writing to Programs/Bytecode/trunc_stress-16384-rn-Trunc(16384)_33_1_True-11.bc
+Writing to Programs/Bytecode/trunc_stress-16384-rn-Trunc(16384)_47_15_True-13.bc
+Writing to Programs/Bytecode/trunc_stress-16384-rn-LTZ(16384)_32-15.bc
+Writing to Programs/Bytecode/trunc_stress-16384-rn-Trunc(16384)_46_14_True-17.bc
+Writing to Programs/Bytecode/trunc_stress-16384-rn-exp2_fx(16384)_31_16_True-19.bc
+Compiled 100000 lines at Tue Dec  1 16:51:13 2026
+Writing to Programs/Bytecode/trunc_stress-16384-rn-log2_fx(16384)_31_16-21.bc
+Writing to Programs/Bytecode/trunc_stress-16384-rn-LTZ(8192)_32-23.bc
+Writing to Programs/Bytecode/trunc_stress-16384-rn-LTZ(4096)_32-24.bc
+Writing to Programs/Bytecode/trunc_stress-16384-rn-LTZ(2048)_32-25.bc
+Writing to Programs/Bytecode/trunc_stress-16384-rn-LTZ(1024)_32-26.bc
+Writing to Programs/Bytecode/trunc_stress-16384-rn-LTZ(512)_32-27.bc
+Writing to Programs/Bytecode/trunc_stress-16384-rn-LTZ(256)_32-28.bc
+Writing to Programs/Bytecode/trunc_stress-16384-rn-LTZ(128)_32-29.bc
+Writing to Programs/Bytecode/trunc_stress-16384-rn-FPDiv(128)_31_16-30.bc
+Writing to Programs/Bytecode/trunc_stress-16384-rn-Trunc(1)_48_16_True-31.bc
+Writing to Programs/Bytecode/trunc_stress-16384-rn-sqrt(128)_31_16-32.bc
+Writing to Programs/Bytecode/trunc_stress-16384-rn-Trunc(128)_48_16_True-33.bc
+Writing to Programs/Bytecode/trunc_stress-16384-rn-Trunc(128)_33_1_True-34.bc
+Writing to Programs/Schedules/trunc_stress-16384-rn.sch
+Writing to Programs/Bytecode/trunc_stress-16384-rn-0.bc
+Hash: ce4fc8586d39ea8bf0aa779932860ac18755aebe1ff8c0acce998e375ad47f68
+Program requires at most:
+         inf integer cut randoms
+         inf integer 3-way splits
+         inf integer 3-way split rounds
+         inf bit triples
+         inf integer bit2As
+         inf integer bit2A rounds
+      180224 integer bits
+         inf integer triples
+         inf integer simple multiplications
+         inf bit opens
+         inf integer opens
+         inf matrix multiplications (1x128 * 128x1)
+         inf integer dot products
+         inf virtual machine rounds

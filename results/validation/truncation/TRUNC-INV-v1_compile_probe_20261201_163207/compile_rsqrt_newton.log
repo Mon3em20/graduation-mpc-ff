@@ -1,0 +1,27 @@
+Default bit length for compilation: 63
+Default security parameter for compilation: 40
+Compiling file Programs/Source/trunc_probe.mpc
+Writing to Programs/Bytecode/trunc_probe-rsqrt_newton-TruncPr(128)_47_16-1.bc
+Writing to Programs/Bytecode/trunc_probe-rsqrt_newton-sqrt(64)_31_16-3.bc
+Writing to Programs/Bytecode/trunc_probe-rsqrt_newton-FPDiv(64)_31_16-5.bc
+Writing to Programs/Bytecode/trunc_probe-rsqrt_newton-TruncPr(64)_47_16-7.bc
+Writing to Programs/Bytecode/trunc_probe-rsqrt_newton-TruncPr(64)_32_1-8.bc
+Writing to Programs/Schedules/trunc_probe-rsqrt_newton.sch
+Writing to Programs/Bytecode/trunc_probe-rsqrt_newton-0.bc
+Hash: 10eba1ab579bc9bbe52b89de7cec1688efc0d1c9c1f944c87795bb4338c06389
+Program requires at most:
+         256 integer cut randoms
+         640 integer 3-way splits
+          10 integer 3-way split rounds
+         128 integer bits
+       89408 bit triples
+        2816 integer bit2As
+          44 integer bit2A rounds
+        2688 integer probabilistic truncations
+        7808 integer triples
+        7808 integer simple multiplications
+         496 bit opens
+          64 integer opens
+         166 virtual machine rounds
+Expected communication is 0.380616 MB online and 0 MB offline.
+PROBE {"32,1": 4, "46,15": 2, "47,16": 35, "62,32": 12, "63,16": 4, "63,30": 4, "63,32": 16} max_k 63

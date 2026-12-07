@@ -1,0 +1,24 @@
+Default bit length for compilation: 63
+Default security parameter for compilation: 40
+Compiling file Programs/Source/trunc_probe.mpc
+Writing to Programs/Bytecode/trunc_probe-div-TruncPr(128)_47_16-1.bc
+Writing to Programs/Bytecode/trunc_probe-div-FPDiv(64)_31_16-3.bc
+Writing to Programs/Schedules/trunc_probe-div.sch
+Writing to Programs/Bytecode/trunc_probe-div-0.bc
+Hash: 1b3f16e3770f85cf9af5d161a932fca674e5eac6c03da37350664e4183eb3719
+Program requires at most:
+         192 integer cut randoms
+         320 integer 3-way splits
+           5 integer 3-way split rounds
+         128 integer bits
+       41152 bit triples
+         512 integer bit2As
+           8 integer bit2A rounds
+         704 integer probabilistic truncations
+         896 integer triples
+         896 integer simple multiplications
+         248 bit opens
+          64 integer opens
+          56 virtual machine rounds
+Expected communication is 0.077104 MB online and 0 MB offline.
+PROBE {"47,16": 2, "62,32": 6, "63,16": 2, "63,30": 2, "63,32": 8} max_k 63

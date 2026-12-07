@@ -1,0 +1,3 @@
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 0 trunc_stress-16384 -pn 14961 -h localhost
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 1 trunc_stress-16384 -pn 14961 -h localhost
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 2 trunc_stress-16384 -pn 14961 -h localhost

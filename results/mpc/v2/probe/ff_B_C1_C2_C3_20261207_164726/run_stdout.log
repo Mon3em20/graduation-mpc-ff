@@ -1,0 +1,26 @@
+Trying to run 64-bit computation
+FFM.config profile=probe variant=B_C1_C2_C3 train=264 validation=100 test=50 batch=128 final_batch=8 epochs=1 chunk=50
+FFM.config loss_units_per_sample=1/8 lr=0.01 lr_w2=0.005000000000000001 symba=True shared_l1=True depth1=True
+Starting timer 1 at 0 (0 MB, 0 rounds, 0 CPU seconds, 0 communication seconds) after 1.8706e-05
+Stopped timer 1 at 0.4356077 (13.03472 MB, 1447 rounds, 0.397043 CPU seconds, 0.2025028 communication seconds)
+FFM.train layer=1 epoch=1 weighted_loss=23.25771
+Starting timer 3 at 0 (0 MB, 0 rounds, 0 CPU seconds, 0 communication seconds) after 9.864e-06
+Stopped timer 3 at 0.06445408 (4.14505 MB, 120 rounds, 0.06270956 CPU seconds, 0.02169373 communication seconds)
+FFM.val epoch=1 correct=11 total=100
+Starting timer 5 at 0 (0 MB, 0 rounds, 0 CPU seconds, 0 communication seconds) after 7.135e-06
+Stopped timer 5 at 0.008586681 (0.803871 MB, 11 rounds, 0.0077697 CPU seconds, 0.003342437 communication seconds)
+FFM.best epoch=1 val_correct=11
+Starting timer 4 at 0 (0 MB, 0 rounds, 0 CPU seconds, 0 communication seconds) after 0.000107064
+Stopped timer 4 at 0.03674012 (2.072525 MB, 60 rounds, 0.03221308 CPU seconds, 0.01499922 communication seconds)
+FFM.test correct=7 total=50
+FFM.failures count=0
+FFM.done
+The following benchmarks are including preprocessing (offline phase).
+Time = 0.640672 seconds 
+Time1 = 0.435608 seconds (13.0347 MB, 1447 rounds, 0.397043 CPU seconds, 0.202503 communication seconds)
+Time3 = 0.0644541 seconds (4.14505 MB, 120 rounds, 0.0627096 CPU seconds, 0.0216937 communication seconds)
+Time4 = 0.0367401 seconds (2.07252 MB, 60 rounds, 0.0322131 CPU seconds, 0.0149992 communication seconds)
+Time5 = 0.00858668 seconds (0.803871 MB, 11 rounds, 0.0077697 CPU seconds, 0.00334244 communication seconds)
+Data sent = 21.4435 MB in ~1966 rounds (party 0 only; use '-v' for more details)
+Global data sent = 68.4667 MB (all parties)
+The computation domain is too small for low-round truncation; it would need to have at least 103 bits.

@@ -1,0 +1,67 @@
+Default bit length for compilation: 63
+Default security parameter for compilation: 40
+Compiling file Programs/Source/ff_v2.mpc
+Writing to Programs/Bytecode/ff_v2-probe-B_C3-TruncPr(16384)_47_16-1.bc
+Writing to Programs/Bytecode/ff_v2-probe-B_C3-LTZ(3840)_7-3.bc
+Writing to Programs/Bytecode/ff_v2-probe-B_C3-LTZ(128)_7-5.bc
+Writing to Programs/Bytecode/ff_v2-probe-B_C3-EQZ(2560)_6-6.bc
+Writing to Programs/Bytecode/ff_v2-probe-B_C3-TruncPr(32768)_47_16-8.bc
+Writing to Programs/Bytecode/ff_v2-probe-B_C3-LTZ(32768)_32-9.bc
+Writing to Programs/Bytecode/ff_v2-probe-B_C3-TruncPr(256)_47_16-11.bc
+Writing to Programs/Bytecode/ff_v2-probe-B_C3-LTZ(256)_32-12.bc
+Writing to Programs/Bytecode/ff_v2-probe-B_C3-TruncPr(256)_45_14-13.bc
+Writing to Programs/Bytecode/ff_v2-probe-B_C3-exp2_fx(256)_31_16_True-15.bc
+Writing to Programs/Bytecode/ff_v2-probe-B_C3-FPDiv(256)_31_16-17.bc
+Writing to Programs/Bytecode/ff_v2-probe-B_C3-log2_fx(256)_31_16-19.bc
+Writing to Programs/Bytecode/ff_v2-probe-B_C3-TruncPr(256)_46_15-21.bc
+Writing to Programs/Bytecode/ff_v2-probe-B_C3-TruncPr(257)_47_16-23.bc
+Writing to Programs/Bytecode/ff_v2-probe-B_C3-TruncPr(100352)_47_16-24.bc
+Writing to Programs/Bytecode/ff_v2-probe-B_C3-TruncPr(100352)_46_26-25.bc
+Writing to Programs/Bytecode/ff_v2-probe-B_C3-TruncPr(128)_46_26-27.bc
+Writing to Programs/Bytecode/ff_v2-probe-B_C3-LTZ(240)_7-28.bc
+Writing to Programs/Bytecode/ff_v2-probe-B_C3-LTZ(8)_7-29.bc
+Writing to Programs/Bytecode/ff_v2-probe-B_C3-EQZ(160)_6-30.bc
+Writing to Programs/Bytecode/ff_v2-probe-B_C3-TruncPr(2048)_47_16-31.bc
+Writing to Programs/Bytecode/ff_v2-probe-B_C3-LTZ(2048)_32-32.bc
+Writing to Programs/Bytecode/ff_v2-probe-B_C3-TruncPr(16)_47_16-33.bc
+Writing to Programs/Bytecode/ff_v2-probe-B_C3-LTZ(16)_32-34.bc
+Writing to Programs/Bytecode/ff_v2-probe-B_C3-TruncPr(16)_45_14-35.bc
+Writing to Programs/Bytecode/ff_v2-probe-B_C3-exp2_fx(16)_31_16_True-36.bc
+Writing to Programs/Bytecode/ff_v2-probe-B_C3-FPDiv(16)_31_16-37.bc
+Writing to Programs/Bytecode/ff_v2-probe-B_C3-log2_fx(16)_31_16-38.bc
+Writing to Programs/Bytecode/ff_v2-probe-B_C3-TruncPr(16)_46_15-39.bc
+Writing to Programs/Bytecode/ff_v2-probe-B_C3-TruncPr(17)_47_16-40.bc
+Writing to Programs/Bytecode/ff_v2-probe-B_C3-TruncPr(100352)_46_22-41.bc
+Writing to Programs/Bytecode/ff_v2-probe-B_C3-TruncPr(128)_46_22-43.bc
+Writing to Programs/Bytecode/ff_v2-probe-B_C3-TruncPr(64000)_47_16-44.bc
+Writing to Programs/Bytecode/ff_v2-probe-B_C3-LTZ(64000)_32-45.bc
+Writing to Programs/Bytecode/ff_v2-probe-B_C3-TruncPr(500)_47_16-46.bc
+Writing to Programs/Bytecode/ff_v2-probe-B_C3-LTZ(250)_32-47.bc
+Writing to Programs/Bytecode/ff_v2-probe-B_C3-LTZ(100)_32-48.bc
+Writing to Programs/Bytecode/ff_v2-probe-B_C3-LTZ(50)_32-49.bc
+Writing to Programs/Bytecode/ff_v2-probe-B_C3-EQZ(50)_6-50.bc
+Writing to Programs/Bytecode/ff_v2-probe-B_C3-LTZ(1)_13-51.bc
+Writing to Programs/Schedules/ff_v2-probe-B_C3.sch
+Writing to Programs/Bytecode/ff_v2-probe-B_C3-0.bc
+Hash: 4722ea3da8bcdd0d80cb77220562091fd65524c6ad2704400af3108bfd4a9e6c
+Program requires at most:
+         inf integer inputs from player 0
+         inf integer probabilistic truncations
+         inf integer opens
+       21120 integer bits
+         inf integer triples
+         inf integer simple multiplications
+         inf integer 3-way splits
+         inf integer 3-way split rounds
+         inf bit triples
+         inf integer bit2As
+         inf integer bit2A rounds
+           1 matrix multiplications (16x784 * 784x128)
+         inf integer dot products
+           2 matrix multiplications (256x784 * 784x128)
+         inf integer cut randoms
+         inf bit opens
+         inf matrix multiplications (784x256 * 256x128)
+         inf matrix multiplications (784x16 * 16x128)
+         inf matrix multiplications (500x784 * 784x128)
+         inf virtual machine rounds
