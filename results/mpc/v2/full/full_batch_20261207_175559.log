@@ -1,0 +1,141 @@
+Starting Parity-v2 full runs: 20261207_175559
+bundle ok: /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/bundles/bp_seed42_full PARITY-v2-BP full seed 42
+exit compile=0 run=0; /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/full/bp_lr0.05_20261207_175559
+bundle ok: /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/bundles/bp_seed42_full PARITY-v2-BP full seed 42
+exit compile=0 run=0; /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/full/bp_lr0.3_20261207_175559
+bundle ok: /home/abdelmonem/graduation-mpc-ff/results/mpc/ff/matched/SECURE-FF-MATCHED-v1/seed42 SECURE-FF-MATCHED-v1 full seed 42
+exit compile=0 run=0; /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/full/ff_B_20261207_175559
+bundle ok: /home/abdelmonem/graduation-mpc-ff/results/mpc/ff/matched/SECURE-FF-MATCHED-v1/seed42 SECURE-FF-MATCHED-v1 full seed 42
+exit compile=0 run=0; /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/full/ff_B_C1_20261207_175559
+bundle ok: /home/abdelmonem/graduation-mpc-ff/results/mpc/ff/matched/SECURE-FF-MATCHED-v1/seed42 SECURE-FF-MATCHED-v1 full seed 42
+exit compile=0 run=0; /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/full/ff_B_C2_20261207_175559
+bundle ok: /home/abdelmonem/graduation-mpc-ff/results/mpc/ff/matched/SECURE-FF-MATCHED-v1/seed42 SECURE-FF-MATCHED-v1 full seed 42
+exit compile=0 run=0; /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/full/ff_B_C3_20261207_175559
+bundle ok: /home/abdelmonem/graduation-mpc-ff/results/mpc/ff/matched/SECURE-FF-MATCHED-v1/seed42 SECURE-FF-MATCHED-v1 full seed 42
+exit compile=0 run=0; /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/full/ff_B_C1_C2_C3_20261207_175559
+All 7 full runs completed.
+Master log: results/mpc/v2/full/full_batch_20261207_175559.log
+]633;D;0]633;P;Cwd=/home/abdelmonem/graduation-mpc-ff[?2004h]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B[K]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B[K[A[K]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B[K]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B[K]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B[K]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B[K]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B[K]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B[K]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B[K]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B[K]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B[K]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B[K]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B[K]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B[K]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B[K]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B[K]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B[K]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B[K]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B[K]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B[K]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B[K]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B[K]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B[K]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B[K]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B[K]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B[K]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B[K]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B[K]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B[K]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B[K]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B[K]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B[K]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B[K]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B[K]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B[K]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B[K]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B[K]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B[K]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B[K]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B[K]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B[K]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B[K]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B[K]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B[K]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B
+[?2004l]633;E;;e62702d6-49fd-46a7-825e-de11f796ab1b]633;C]633;D]633;P;Cwd=/home/abdelmonem/graduation-mpc-ff[?2004h]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B[7mcd ~/graduation-mpc-ff[27m
+
+[7mfind results/mpc/v2/full -type f \[27m
+[7m  -not -name "full_batch_*.log" \[27m
+[7m  -printf '%p\n' | sort[27m[A[A[A[A]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;Bcd ~/graduation-mpc-ff
+
+find results/mpc/v2/full -type f \
+  -not -name "full_batch_*.log" \
+  -printf '%p\n' | sort
+[?2004l]633;E;cd ~/graduation-mpc-ff;e62702d6-49fd-46a7-825e-de11f796ab1b]633;Cresults/mpc/v2/full/bp_lr0.05_20261207_175559/command.txt
+results/mpc/v2/full/bp_lr0.05_20261207_175559/compile_stderr.log
+results/mpc/v2/full/bp_lr0.05_20261207_175559/compile_stdout.log
+results/mpc/v2/full/bp_lr0.05_20261207_175559/compile_time.txt
+results/mpc/v2/full/bp_lr0.05_20261207_175559/measured.json
+results/mpc/v2/full/bp_lr0.05_20261207_175559/party0.log
+results/mpc/v2/full/bp_lr0.05_20261207_175559/party1.log
+results/mpc/v2/full/bp_lr0.05_20261207_175559/party2.log
+results/mpc/v2/full/bp_lr0.05_20261207_175559/protected_inputs_after.json
+results/mpc/v2/full/bp_lr0.05_20261207_175559/protected_inputs_before.json
+results/mpc/v2/full/bp_lr0.05_20261207_175559/rss_kb.txt
+results/mpc/v2/full/bp_lr0.05_20261207_175559/run_stderr.log
+results/mpc/v2/full/bp_lr0.05_20261207_175559/run_stdout.log
+results/mpc/v2/full/bp_lr0.05_20261207_175559/run_time.txt
+results/mpc/v2/full/bp_lr0.05_20261207_175559/verification.json
+results/mpc/v2/full/bp_lr0.3_20261207_175559/command.txt
+results/mpc/v2/full/bp_lr0.3_20261207_175559/compile_stderr.log
+results/mpc/v2/full/bp_lr0.3_20261207_175559/compile_stdout.log
+results/mpc/v2/full/bp_lr0.3_20261207_175559/compile_time.txt
+results/mpc/v2/full/bp_lr0.3_20261207_175559/measured.json
+results/mpc/v2/full/bp_lr0.3_20261207_175559/party0.log
+results/mpc/v2/full/bp_lr0.3_20261207_175559/party1.log
+results/mpc/v2/full/bp_lr0.3_20261207_175559/party2.log
+results/mpc/v2/full/bp_lr0.3_20261207_175559/protected_inputs_after.json
+results/mpc/v2/full/bp_lr0.3_20261207_175559/protected_inputs_before.json
+results/mpc/v2/full/bp_lr0.3_20261207_175559/rss_kb.txt
+results/mpc/v2/full/bp_lr0.3_20261207_175559/run_stderr.log
+results/mpc/v2/full/bp_lr0.3_20261207_175559/run_stdout.log
+results/mpc/v2/full/bp_lr0.3_20261207_175559/run_time.txt
+results/mpc/v2/full/bp_lr0.3_20261207_175559/verification.json
+results/mpc/v2/full/ff_B_20261207_175559/command.txt
+results/mpc/v2/full/ff_B_20261207_175559/compile_stderr.log
+results/mpc/v2/full/ff_B_20261207_175559/compile_stdout.log
+results/mpc/v2/full/ff_B_20261207_175559/compile_time.txt
+results/mpc/v2/full/ff_B_20261207_175559/measured.json
+results/mpc/v2/full/ff_B_20261207_175559/party0.log
+results/mpc/v2/full/ff_B_20261207_175559/party1.log
+results/mpc/v2/full/ff_B_20261207_175559/party2.log
+results/mpc/v2/full/ff_B_20261207_175559/protected_inputs_after.json
+results/mpc/v2/full/ff_B_20261207_175559/protected_inputs_before.json
+results/mpc/v2/full/ff_B_20261207_175559/rss_kb.txt
+results/mpc/v2/full/ff_B_20261207_175559/run_stderr.log
+results/mpc/v2/full/ff_B_20261207_175559/run_stdout.log
+results/mpc/v2/full/ff_B_20261207_175559/run_time.txt
+results/mpc/v2/full/ff_B_20261207_175559/verification.json
+results/mpc/v2/full/ff_B_C1_20261207_175559/command.txt
+results/mpc/v2/full/ff_B_C1_20261207_175559/compile_stderr.log
+results/mpc/v2/full/ff_B_C1_20261207_175559/compile_stdout.log
+results/mpc/v2/full/ff_B_C1_20261207_175559/compile_time.txt
+results/mpc/v2/full/ff_B_C1_20261207_175559/measured.json
+results/mpc/v2/full/ff_B_C1_20261207_175559/party0.log
+results/mpc/v2/full/ff_B_C1_20261207_175559/party1.log
+results/mpc/v2/full/ff_B_C1_20261207_175559/party2.log
+results/mpc/v2/full/ff_B_C1_20261207_175559/protected_inputs_after.json
+results/mpc/v2/full/ff_B_C1_20261207_175559/protected_inputs_before.json
+results/mpc/v2/full/ff_B_C1_20261207_175559/rss_kb.txt
+results/mpc/v2/full/ff_B_C1_20261207_175559/run_stderr.log
+results/mpc/v2/full/ff_B_C1_20261207_175559/run_stdout.log
+results/mpc/v2/full/ff_B_C1_20261207_175559/run_time.txt
+results/mpc/v2/full/ff_B_C1_20261207_175559/verification.json
+results/mpc/v2/full/ff_B_C1_C2_C3_20261207_175559/command.txt
+results/mpc/v2/full/ff_B_C1_C2_C3_20261207_175559/compile_stderr.log
+results/mpc/v2/full/ff_B_C1_C2_C3_20261207_175559/compile_stdout.log
+results/mpc/v2/full/ff_B_C1_C2_C3_20261207_175559/compile_time.txt
+results/mpc/v2/full/ff_B_C1_C2_C3_20261207_175559/measured.json
+results/mpc/v2/full/ff_B_C1_C2_C3_20261207_175559/party0.log
+results/mpc/v2/full/ff_B_C1_C2_C3_20261207_175559/party1.log
+results/mpc/v2/full/ff_B_C1_C2_C3_20261207_175559/party2.log
+results/mpc/v2/full/ff_B_C1_C2_C3_20261207_175559/protected_inputs_after.json
+results/mpc/v2/full/ff_B_C1_C2_C3_20261207_175559/protected_inputs_before.json
+results/mpc/v2/full/ff_B_C1_C2_C3_20261207_175559/rss_kb.txt
+results/mpc/v2/full/ff_B_C1_C2_C3_20261207_175559/run_stderr.log
+results/mpc/v2/full/ff_B_C1_C2_C3_20261207_175559/run_stdout.log
+results/mpc/v2/full/ff_B_C1_C2_C3_20261207_175559/run_time.txt
+results/mpc/v2/full/ff_B_C1_C2_C3_20261207_175559/verification.json
+results/mpc/v2/full/ff_B_C2_20261207_175559/command.txt
+results/mpc/v2/full/ff_B_C2_20261207_175559/compile_stderr.log
+results/mpc/v2/full/ff_B_C2_20261207_175559/compile_stdout.log
+results/mpc/v2/full/ff_B_C2_20261207_175559/compile_time.txt
+results/mpc/v2/full/ff_B_C2_20261207_175559/measured.json
+results/mpc/v2/full/ff_B_C2_20261207_175559/party0.log
+results/mpc/v2/full/ff_B_C2_20261207_175559/party1.log
+results/mpc/v2/full/ff_B_C2_20261207_175559/party2.log
+results/mpc/v2/full/ff_B_C2_20261207_175559/protected_inputs_after.json
+results/mpc/v2/full/ff_B_C2_20261207_175559/protected_inputs_before.json
+results/mpc/v2/full/ff_B_C2_20261207_175559/rss_kb.txt
+results/mpc/v2/full/ff_B_C2_20261207_175559/run_stderr.log
+results/mpc/v2/full/ff_B_C2_20261207_175559/run_stdout.log
+results/mpc/v2/full/ff_B_C2_20261207_175559/run_time.txt
+results/mpc/v2/full/ff_B_C2_20261207_175559/verification.json
+results/mpc/v2/full/ff_B_C3_20261207_175559/command.txt
+results/mpc/v2/full/ff_B_C3_20261207_175559/compile_stderr.log
+results/mpc/v2/full/ff_B_C3_20261207_175559/compile_stdout.log
+results/mpc/v2/full/ff_B_C3_20261207_175559/compile_time.txt
+results/mpc/v2/full/ff_B_C3_20261207_175559/measured.json
+results/mpc/v2/full/ff_B_C3_20261207_175559/party0.log
+results/mpc/v2/full/ff_B_C3_20261207_175559/party1.log
+results/mpc/v2/full/ff_B_C3_20261207_175559/party2.log
+results/mpc/v2/full/ff_B_C3_20261207_175559/protected_inputs_after.json
+results/mpc/v2/full/ff_B_C3_20261207_175559/protected_inputs_before.json
+results/mpc/v2/full/ff_B_C3_20261207_175559/rss_kb.txt
+results/mpc/v2/full/ff_B_C3_20261207_175559/run_stderr.log
+results/mpc/v2/full/ff_B_C3_20261207_175559/run_stdout.log
+results/mpc/v2/full/ff_B_C3_20261207_175559/run_time.txt
+results/mpc/v2/full/ff_B_C3_20261207_175559/verification.json
+]633;D;0]633;P;Cwd=/home/abdelmonem/graduation-mpc-ff[?2004h]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;B[7mcd ~/graduation-mpc-ff[27m
+
+[7mzip -r parity_v2_full_seed42.zip \[27m
+[7m  results/mpc/v2/full[27m[A[A[A]633;A(mp-spdz-ml) ]633;A]0;abdelmonem@Monem: ~/graduation-mpc-ff[01;32mabdelmonem@Monem[00m:[01;34m~/graduation-mpc-ff[00m$ ]633;B]633;Bcd ~/graduation-mpc-ff
+
+zip -r parity_v2_full_seed42.zip \
+  results/mpc/v2/full
+[?2004l]633;E;cd ~/graduation-mpc-ff;e62702d6-49fd-46a7-825e-de11f796ab1b]633;CCommand 'zip' not found, but can be installed with:
+sudo apt install zip

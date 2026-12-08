@@ -1,7 +1,7 @@
 # PARITY-v2: a fair Secure BP vs Secure FF setup, and co-design C1–C3
 
 Date: 2026-12-07 · Written for: the thesis author. Follows `codesign_v2_bottleneck_and_fairness_analysis.md`.
-Status: programs implemented and compiled, **mini runs verified against pre-registered bands (all pass)**, full-shape **cost probes** measured. **No full-benchmark run has been made**: the full-size numbers below are **extrapolations** from the probes. Bytes and rounds are deterministic, so their extrapolation is reliable; seconds are not. The full runs are the owner's manual step (§6).
+Status: programs implemented and compiled, **mini runs verified against pre-registered bands (all pass)**, full-shape **cost probes** measured. **Full runs made by the owner on 2026-12-07 (TS 20261207_175559), all verified: see §8.** §3–§4 keep the pre-run **extrapolations** from the probes; they matched the measurements to within 0.3 % (MB) and 2.5 % (rounds). Bytes and rounds are deterministic, so their extrapolation is reliable; seconds are not. The full runs are the owner's manual step (§6).
 
 ## 1. What was built (new files only; nothing historical was modified)
 
@@ -102,5 +102,53 @@ Then: 3 repeats of seed 42 for timing (the same commands with a new TS), and see
 
 ## 7. Status of checks
 
-* New tests: 14/14 OK. Full suite: see the final message of this session.
+* New tests: 14/14 OK. Full suite: 391 OK, 6 skipped.
 * Nothing committed. Historical programs, bundles and results are untouched; v2 writes only under `results/mpc/v2/` and `results/fairness/`.
+
+## 8. Measured full runs (seed 42, TS 20261207_175559, one run each)
+
+All 7 runs: compile = 0, run = 0, **hard checks 11/11, every metric inside its pre-registered full band** (`verification.json` in each run directory). B_C1 was checked against B's bands and B_C1_C2_C3 against B_C2_C3's. Party-0 counters. Time = MP-SPDZ time (online + preprocessing), one run, local host.
+
+| Program | time (s) | party-0 MB | rounds | peak RSS (MiB) | best val (epoch) | **secure test** | float ref test |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Secure BP v1 (historical) | 933.3 | 1,497.7 | 8,928,348 | — | — | 772 | 772 |
+| Secure FF B v1 (historical) | 201.5 | 2,963.9 | 1,009,220 | — | — | 769 | — |
+| **BP-v2 lr 0.05** | **39.7** | 1,412.7 | 136,208 | 91 | 767 (5) | **772** | 772 |
+| **BP-v2 lr 0.3** | **37.7** | 1,412.7 | 136,208 | 91 | 850 (5) | **833** | 836 |
+| **FF-v2 B** | **96.7** | 2,775.7 | 225,780 | 156 | 769 (1) | **762** | 748 |
+| FF-v2 B_C1 | 72.1 | 2,667.2 | 226,380 | 137 | 787 (5) | 749 | (= B) |
+| FF-v2 B_C2 | 98.4 | 2,672.8 | 225,780 | 156 | 806 (3) | 797 | 816 |
+| FF-v2 B_C3 | 60.1 | 1,448.9 | 115,997 | 126 | 783 (5) | 764 | 762 |
+| **FF-v2 B_C1_C2_C3** | **34.4** | **1,288.9** | **116,397** | 111 | 812 (5) | **802** | 826 |
+
+Per phase (seconds / party-0 MB):
+
+| Program | training | validation (5 × 1000) | test (1000) | checkpoint copies |
+|---|---:|---:|---:|---:|
+| BP-v2 lr 0.05 | 34.3 s / 1,290.7 | 3.9 s / 93.4 | 1.1 s / 18.7 | 0.04 s |
+| FF-v2 B | 74.9 s / 2,054.3 | 18.0 s / 596.2 | 3.4 s / 119.2 | 0.01 s |
+| FF-v2 B_C1 | 63.8 s / 2,056.4 | 6.5 s / 504.1 | 1.3 s / 100.8 | 0.02 s |
+| FF-v2 B_C3 | 42.5 s / 1,080.3 | 14.3 s / 299.4 | 2.9 s / 59.9 | 0.04 s |
+| FF-v2 B_C1_C2_C3 | 30.3 s / 1,030.9 | 3.0 s / 207.3 | 0.6 s / 41.5 | 0.04 s |
+
+Findings (measured, seed 42, single runs):
+1. **Parity engineering alone:**
+   - Secure BP: 933 s → 40 s (**23.5×**), 8.93 M → 136 k rounds (65×).
+   - Secure FF B: 201 s → 97 s (2.1×), 1.01 M → 226 k rounds (4.5×).
+   - Accuracy of both is unchanged (BP 772 = v1; FF B 762 vs 769, within bands).
+   
+   The historical "FF faster than BP" ordering **reverses**: under equal engineering, BP-v2 needs 2.4× less time, 2.0× fewer bytes and 1.7× fewer rounds than FF-v2 B, and is more accurate (83.3 % at lr 0.3; 77.2 % at lr 0.05 vs 76.2 %).
+2. **Co-design on top of parity:**
+   - C1 (exact reformulation): −25 % time, mostly in inference (validation 18.0 → 6.5 s).
+   - C2: +3.5 pp secure test.
+   - C3: −48 % bytes, −49 % rounds, −38 % time, with no accuracy loss.
+   - **C1+C2+C3:**
+     - Against FF-v2 B: 2.8× faster, −54 % bytes, −48 % rounds, +4.0 pp.
+     - Against BP-v2: **9 % faster** (34.4 vs 37.7 s; vs 39.7 s at lr 0.05), **−8.8 % bytes, −14.5 % rounds**.
+     - Accuracy: **80.2 %** vs BP lr 0.3 at 83.3 % (−3.1 pp) and BP lr 0.05 at 77.2 % (+3.0 pp).
+3. Training alone: C1C2C3 1,031 MB / 30.3 s vs BP 1,291 MB / 33–34 s. Inference is still FF's weak point: test 41.5 MB vs 18.7 MB per 1000 samples (2.2×), although C1+C3 cut it 2.9× relative to B.
+4. Observations:
+   - FF B's validation is flat after epoch 1 (769 → 764), so the secret selection keeps epoch 1.
+   - BP lr 0.3 dips at epoch 4 (val 573) before recovering to 850. This is the same instability seen in the 5-seed plaintext sweep.
+   - C1C2C3's secure test (802) is below its float reference (826) but inside its fixed-point emulator band.
+5. Limits: one run per program (time ± noise unknown), seed 42 only, local 3-party host, C3 is a 1-layer FF vs a 3-layer BP, truncation-domain warning in both. **Next:** 3 timing repeats of seed 42, then seeds 43–46.
