@@ -13,6 +13,10 @@ validation set after every epoch and selects the checkpoint secretly (the policy
 Profiles: full = 5,000/1,000/1,000, batch 128 (+8), 5 epochs (the benchmark); mini = 20/10/10, batch 8 (+4),
 2 epochs (code-path rehearsal; the first 20/10/10 indices of the same split, like the FF mini bundle).
 
+--hidden-layers 1 (DEPTH CONTROL, 2026-12-08): parameters of the one-hidden-layer BP 784-128-10 (W1 b1 W3 b3),
+initialised exactly like the plaintext control experiments/fairness/bp_depth_control.py (torch.manual_seed(seed),
+then the model); the records are unchanged.  Default 2 = the benchmark network, bundle unchanged.
+
 --compare-v1 <dir> checks, token by token, that the full v2 streams are a reordering of the v1 bundle's streams.
 Never writes into an existing non-empty directory or into Player-Data.
 """
@@ -30,6 +34,17 @@ import prepare_secure_bp_matched as v1  # noqa: E402  (read-only reuse)
 from secure_bp_input import input_hashes, write_values  # noqa: E402
 
 EXPERIMENT_ID = "PARITY-v2-BP"
+
+
+def serialized_parameters_1hidden(seed):
+    """784-128-10 parameters in MPC input order W1[in,out], b1, W3[in,out], b3 (same init rule as v1)."""
+    import torch
+    import torch.nn as nn
+    torch.manual_seed(seed)
+    model = nn.Sequential(nn.Flatten(), nn.Linear(784, 128), nn.ReLU(), nn.Linear(128, 10))
+    l1, l2 = model[1], model[3]
+    return (v1.transpose_linear(l1.weight.detach().flatten().tolist(), 128, 784), l1.bias.detach().tolist(),
+            v1.transpose_linear(l2.weight.detach().flatten().tolist(), 10, 128), l2.bias.detach().tolist())
 PROFILES = {"full": dict(train=5000, val=1000, test=1000, batch=128, epochs=5),
             "mini": dict(train=20, val=10, test=10, batch=8, epochs=2)}
 
@@ -88,6 +103,7 @@ def main():
     ap.add_argument("--profile", choices=sorted(PROFILES), default="full")
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--initialization-seed", type=int, default=42)
+    ap.add_argument("--hidden-layers", type=int, choices=(1, 2), default=2)
     ap.add_argument("--compare-v1", type=Path, help="v1 bundle dir (full profile only)")
     args = ap.parse_args()
     out = args.output_dir.expanduser().resolve()
@@ -100,7 +116,14 @@ def main():
     train_ds, test_ds, tr, va, te = v1.datasets_and_indices()
     mnist_orders = orders(tr, args.seed, args.profile)
     val, test = va[:p["val"]], te[:p["test"]]
-    params = v1.serialized_parameters(args.initialization_seed)
+    if args.hidden_layers == 2:
+        params = v1.serialized_parameters(args.initialization_seed)
+        arch, n_params = v1.ARCHITECTURE, v1.PARAMETER_COUNT
+    else:
+        assert not args.compare_v1, "--compare-v1 only applies to the 2-hidden-layer bundle"
+        params = serialized_parameters_1hidden(args.initialization_seed)
+        arch, n_params = "784-128-10", sum(len(x) for x in params)
+        assert n_params == 101770, n_params
     plan = list(plan_v2(mnist_orders, val, test))
 
     out.mkdir(parents=True, exist_ok=True)
@@ -114,13 +137,15 @@ def main():
     labels = {"validation": [train_ds.targets[i].item() for i in val],
               "test": [test_ds.targets[i].item() for i in test]}
     meta = {
-        "experiment_id": EXPERIMENT_ID, "profile": args.profile, "architecture": v1.ARCHITECTURE,
-        "parameter_count": v1.PARAMETER_COUNT, "split_seed": 42, "utility_seed": args.seed,
+        "experiment_id": EXPERIMENT_ID, "profile": args.profile, "architecture": arch,
+        "parameter_count": n_params, "split_seed": 42, "utility_seed": args.seed,
         "initialization_seed": args.initialization_seed,
         "train": p["train"], "validation": p["val"], "test": p["test"], "batch": p["batch"], "epochs": p["epochs"],
         "batch_sizes": batch_sizes(p["train"], p["batch"]),
-        "stream_order": "P0 parameters W1[in,out] b1 W2 b2 W3 b3 | validation | test | training epochs; "
+        "stream_order": ("P0 parameters W1[in,out] b1 W2 b2 W3 b3" if args.hidden_layers == 2 else
+                         "P0 parameters W1[in,out] b1 W3[in,out] b3") + " | validation | test | training epochs; "
                         "record = 784 pixel floats + 10 one-hot floats; owner = position mod 3",
+        "hidden_layers": args.hidden_layers,
         "records_from": "scripts/prepare_secure_bp_matched.py (imported): parameters, DataLoader orders, record writer",
         "epoch_order_mnist_index_sha256": [v1.order_hash(o) for o in mnist_orders],
         "labels": labels,

@@ -1,0 +1,333 @@
+{
+ "summary": {
+  "hard": "11/11",
+  "bands": "17/17",
+  "ok": true
+ },
+ "checks": [
+  {
+   "kind": "hard",
+   "name": "compile exit 0",
+   "status": "PASS",
+   "detail": null
+  },
+  {
+   "kind": "hard",
+   "name": "run exit 0",
+   "status": "PASS",
+   "detail": null
+  },
+  {
+   "kind": "hard",
+   "name": "schedule hash recorded",
+   "status": "PASS",
+   "detail": null
+  },
+  {
+   "kind": "hard",
+   "name": "done marker",
+   "status": "PASS",
+   "detail": null
+  },
+  {
+   "kind": "hard",
+   "name": "no NaN/inf/error text",
+   "status": "PASS",
+   "detail": {}
+  },
+  {
+   "kind": "hard",
+   "name": "three party logs finished",
+   "status": "PASS",
+   "detail": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "kind": "hard",
+   "name": "Player-Data inputs untouched",
+   "status": "PASS",
+   "detail": null
+  },
+  {
+   "kind": "hard",
+   "name": "validation counts present and in range",
+   "status": "PASS",
+   "detail": [
+    [
+     1,
+     702,
+     1000
+    ],
+    [
+     2,
+     705,
+     1000
+    ],
+    [
+     3,
+     705,
+     1000
+    ],
+    [
+     4,
+     708,
+     1000
+    ],
+    [
+     5,
+     712,
+     1000
+    ]
+   ]
+  },
+  {
+   "kind": "hard",
+   "name": "test count in range",
+   "status": "PASS",
+   "detail": [
+    698,
+    1000
+   ]
+  },
+  {
+   "kind": "hard",
+   "name": "selected epoch has the best validation count (strict, earliest)",
+   "status": "PASS",
+   "detail": [
+    5,
+    712
+   ]
+  },
+  {
+   "kind": "hard",
+   "name": "sampler failures == 0",
+   "status": "PASS",
+   "detail": 0
+  },
+  {
+   "kind": "band",
+   "name": "train_L1E1 in band",
+   "status": "PASS",
+   "detail": {
+    "value": 896.5384,
+    "band": [
+     878.3413340642619,
+     914.1920007607623
+    ],
+    "emulator_mean": 896.2666674125121
+   }
+  },
+  {
+   "kind": "band",
+   "name": "train_L1E2 in band",
+   "status": "PASS",
+   "detail": {
+    "value": 836.0149,
+    "band": [
+     819.1533832121743,
+     852.5882151800181
+    ],
+    "emulator_mean": 835.8707991960962
+   }
+  },
+  {
+   "kind": "band",
+   "name": "train_L1E3 in band",
+   "status": "PASS",
+   "detail": {
+    "value": 801.6234,
+    "band": [
+     786.3617119593049,
+     818.4581083658071
+    ],
+    "emulator_mean": 802.409910162556
+   }
+  },
+  {
+   "kind": "band",
+   "name": "train_L1E4 in band",
+   "status": "PASS",
+   "detail": {
+    "value": 767.5483,
+    "band": [
+     752.7874674989889,
+     783.5134865805803
+    ],
+    "emulator_mean": 768.1504770397846
+   }
+  },
+  {
+   "kind": "band",
+   "name": "train_L1E5 in band",
+   "status": "PASS",
+   "detail": {
+    "value": 735.166,
+    "band": [
+     721.1423066322676,
+     750.5766864948092
+    ],
+    "emulator_mean": 735.8594965635384
+   }
+  },
+  {
+   "kind": "band",
+   "name": "train_L2E1 in band",
+   "status": "PASS",
+   "detail": {
+    "value": 974.3101,
+    "band": [
+     951.6574130669173,
+     991.1271088387139
+    ],
+    "emulator_mean": 971.3922609528156
+   }
+  },
+  {
+   "kind": "band",
+   "name": "train_L2E2 in band",
+   "status": "PASS",
+   "detail": {
+    "value": 817.4335,
+    "band": [
+     801.4068589635081,
+     834.117343002835
+    ],
+    "emulator_mean": 817.7621009831715
+   }
+  },
+  {
+   "kind": "band",
+   "name": "train_L2E3 in band",
+   "status": "PASS",
+   "detail": {
+    "value": 812.8295,
+    "band": [
+     796.0235060827912,
+     828.5142614331093
+    ],
+    "emulator_mean": 812.2688837579502
+   }
+  },
+  {
+   "kind": "band",
+   "name": "train_L2E4 in band",
+   "status": "PASS",
+   "detail": {
+    "value": 807.479,
+    "band": [
+     790.9332160448455,
+     823.2162044548393
+    ],
+    "emulator_mean": 807.0747102498424
+   }
+  },
+  {
+   "kind": "band",
+   "name": "train_L2E5 in band",
+   "status": "PASS",
+   "detail": {
+    "value": 802.5196,
+    "band": [
+     786.2440845151621,
+     818.3356798014952
+    ],
+    "emulator_mean": 802.2898821583286
+   }
+  },
+  {
+   "kind": "band",
+   "name": "val_E1 in band",
+   "status": "PASS",
+   "detail": {
+    "value": 702,
+    "band": [
+     620.5502080873143,
+     829.8497919126858
+    ],
+    "emulator_mean": 725.2
+   }
+  },
+  {
+   "kind": "band",
+   "name": "val_E2 in band",
+   "status": "PASS",
+   "detail": {
+    "value": 705,
+    "band": [
+     631.9510896769305,
+     821.6489103230695
+    ],
+    "emulator_mean": 726.8
+   }
+  },
+  {
+   "kind": "band",
+   "name": "val_E3 in band",
+   "status": "PASS",
+   "detail": {
+    "value": 705,
+    "band": [
+     637.0777518147313,
+     818.5222481852686
+    ],
+    "emulator_mean": 727.8
+   }
+  },
+  {
+   "kind": "band",
+   "name": "val_E4 in band",
+   "status": "PASS",
+   "detail": {
+    "value": 708,
+    "band": [
+     640.8491681830449,
+     814.8508318169552
+    ],
+    "emulator_mean": 727.85
+   }
+  },
+  {
+   "kind": "band",
+   "name": "val_E5 in band",
+   "status": "PASS",
+   "detail": {
+    "value": 712,
+    "band": [
+     646.901654539997,
+     811.598345460003
+    ],
+    "emulator_mean": 729.25
+   }
+  },
+  {
+   "kind": "band",
+   "name": "best_val_correct in band",
+   "status": "PASS",
+   "detail": {
+    "value": 712,
+    "band": [
+     642.613494796709,
+     818.4865052032909
+    ],
+    "emulator_mean": 730.55
+   }
+  },
+  {
+   "kind": "band",
+   "name": "test_correct in band",
+   "status": "PASS",
+   "detail": {
+    "value": 698,
+    "band": [
+     616.1882585261511,
+     813.711741473849
+    ],
+    "emulator_mean": 714.95
+   }
+  }
+ ],
+ "bands_file": "/home/abdelmonem/graduation-mpc-ff/results/mpc/v2/reference_full/bands_ff_B_full_seed45.json"
+}

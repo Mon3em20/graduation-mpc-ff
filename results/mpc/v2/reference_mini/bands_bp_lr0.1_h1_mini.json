@@ -1,0 +1,85 @@
+{
+ "program": "bp",
+ "variant": "lr0.1_h1",
+ "profile": "mini",
+ "seed": 42,
+ "replicates": 50,
+ "rule": "mean +- max(5 sd, floor); floors: loss 2 % of mean, counts 1",
+ "kind": "PLAINTEXT fixed-point-aware emulator (stochastic update rounding); not MPC",
+ "float_reference": {
+  "train_E1": 2.328195969209861,
+  "train_E2": 2.1478173659477013,
+  "val_E1": 2,
+  "val_E2": 3,
+  "best_val_correct": 3,
+  "test_correct": 6
+ },
+ "quantities": {
+  "train_E1": {
+   "mean": 2.328197253660139,
+   "sd": 4.369895368362438e-06,
+   "min": 2.32818663718111,
+   "max": 2.328207767484563,
+   "tolerance": 0.04656394507320278,
+   "band": [
+    2.2816333085869362,
+    2.3747611987333417
+   ]
+  },
+  "train_E2": {
+   "mean": 2.147816501778031,
+   "sd": 9.163195752387046e-06,
+   "min": 2.1477977537630455,
+   "max": 2.147836179622705,
+   "tolerance": 0.04295633003556062,
+   "band": [
+    2.1048601717424704,
+    2.1907728318135913
+   ]
+  },
+  "val_E1": {
+   "mean": 2,
+   "sd": 0.0,
+   "min": 2,
+   "max": 2,
+   "tolerance": 1,
+   "band": [
+    1,
+    3
+   ]
+  },
+  "val_E2": {
+   "mean": 3,
+   "sd": 0.0,
+   "min": 3,
+   "max": 3,
+   "tolerance": 1,
+   "band": [
+    2,
+    4
+   ]
+  },
+  "best_val_correct": {
+   "mean": 3,
+   "sd": 0.0,
+   "min": 3,
+   "max": 3,
+   "tolerance": 1,
+   "band": [
+    2,
+    4
+   ]
+  },
+  "test_correct": {
+   "mean": 6,
+   "sd": 0.0,
+   "min": 6,
+   "max": 6,
+   "tolerance": 1,
+   "band": [
+    5,
+    7
+   ]
+  }
+ }
+}

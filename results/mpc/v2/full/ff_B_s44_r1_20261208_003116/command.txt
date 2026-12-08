@@ -1,0 +1,20 @@
+date: 2026-12-07T23:47:34Z
+program: ff_v2
+profile: full
+arg: B
+cwd: /home/abdelmonem/MP-SPDZ
+compile_command: env -u DEBUG python3 compile.py -M -E ring ff_v2 full B
+source: /home/abdelmonem/graduation-mpc-ff/mpc/programs/v2/ff_v2.mpc
+source_sha256: d95f0ca3e3ea4acc6a6801ee4bcc60133a0c8cf12a9f397872e62fa47455c968
+mp_spdz_commit: 113c4e47dd94bca9ecab029d2f0abe649bea5c52
+host: Linux 6.6.87.2-microsoft-standard-WSL2 x86_64
+repo_head: 205441573cf3941e8492a6d06912e505a00abf9c
+run_command: env -u DEBUG prefix='/usr/bin/time -f %M -a -o rss_kb.txt' Scripts/ring.sh ff_v2-full-B -IF /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/bundles/ff_seed44_full/Input
+bundle: /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/bundles/ff_seed44_full
+schedule: ff_v2-full-B
+5ffebb72ee1770923895cffa83b5d653e7266659f7cb878efb2b9e08fa0ac09b  /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/bundles/ff_seed44_full/Input-P0-0
+5962f7b6888a02d1b0ea4b5b2917bf04e7ca97154f7c1589bf60415b814b42ce  /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/bundles/ff_seed44_full/Input-P1-0
+6f0062f82d85d4c38154d64c6c55246611fdee70951cd14eb134c6c2554b0900  /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/bundles/ff_seed44_full/Input-P2-0
+compile_exit_status: 0
+0c3ca380b28efa3da0186645d475b4df875b6487f6942b3eb68e47dde2e50950  Programs/Schedules/ff_v2-full-B.sch
+run_exit_status: 0

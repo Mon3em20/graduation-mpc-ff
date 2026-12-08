@@ -139,7 +139,8 @@ def read_bp_bundle(bundle):
 
     def take(p, n):
         return np.array([float(next(toks[p])) for _ in range(n)])
-    shapes = [(784, 128), (128,), (128, 128), (128,), (128, 10), (10,)]
+    shapes = ([(784, 128), (128,), (128, 128), (128,), (128, 10), (10,)] if meta.get("hidden_layers", 2) == 2
+              else [(784, 128), (128,), (128, 10), (10,)])          # depth control (_h1): W1 b1 W3 b3
     params = [take(0, int(np.prod(s))).reshape(s) for s in shapes]
 
     def records(n, owner_of):
@@ -157,13 +158,14 @@ def read_bp_bundle(bundle):
 
 
 def bp_forward(X, P):
+    """P = [W1, b1, (W2, b2,) W3, b3]; returns (hidden activations list, logits)."""
     import numpy as np
-    W1, b1, W2, b2, W3, b3 = P
-    z1 = X @ W1 + b1
-    h1 = np.where(z1 > 0, z1, 0.0)
-    z2 = h1 @ W2 + b2
-    h2 = np.where(z2 > 0, z2, 0.0)
-    return h1, h2, h2 @ W3 + b3
+    hs, a = [], X
+    for i in range(0, len(P) - 2, 2):
+        z = a @ P[i] + P[i + 1]
+        a = np.where(z > 0, z, 0.0)
+        hs.append(a)
+    return hs, a @ P[-2] + P[-1]
 
 
 def bp_loss_probs(z, Y):
@@ -176,7 +178,7 @@ def bp_loss_probs(z, Y):
 
 def bp_eval(X, Y, P):
     import numpy as np
-    _, _, z = bp_forward(X, P)
+    _, z = bp_forward(X, P)
     loss, _ = bp_loss_probs(z, Y)
     return loss, int((np.argmax(z, axis=1) == np.argmax(Y, axis=1)).sum())
 
@@ -193,13 +195,14 @@ def run_bp(bundle, lr, rounding="float", emulator_seed=0, parsed=None):
         for bsz in sizes:
             x, y = X[start:start + bsz], Y[start:start + bsz]
             start += bsz
-            h1, h2, z = bp_forward(x, P)
+            hs, z = bp_forward(x, P)
             loss, p = bp_loss_probs(z, y)
             loss_sum += loss
-            d3 = p - y
-            d2 = (d3 @ P[4].T) * (h2 > 0)
-            d1 = (d2 @ P[2].T) * (h1 > 0)
-            grads = [x.T @ d1, d1.sum(0), h1.T @ d2, d2.sum(0), h2.T @ d3, d3.sum(0)]
+            acts, d, grads = [x] + hs, p - y, [None] * len(P)
+            for layer in reversed(range(len(P) // 2)):       # same products as before for depth 2
+                grads[2 * layer], grads[2 * layer + 1] = acts[layer].T @ d, d.sum(0)
+                if layer:
+                    d = (d @ P[2 * layer].T) * (acts[layer] > 0)
             P = [R.sgd_step(w, g, lr / bsz, rounding, rng) for w, g in zip(P, grads)]
         vloss, vcor = bp_eval(vx, vy, P)
         history.append(dict(epoch=epoch + 1, train_loss=loss_sum / meta["train"], val_loss=vloss / len(vx),
@@ -238,23 +241,25 @@ def main():
     ap.add_argument("--profile", choices=["full", "mini"], default="mini")
     ap.add_argument("--bundle", type=Path, help="BP-v2 bundle (bp only)")
     ap.add_argument("--replicates", type=int, default=50)
+    ap.add_argument("--seed", type=int, default=42, help="FF: utility = initialisation seed of the bundle; BP: label only (the bundle carries everything)")
     ap.add_argument("--out", type=Path, required=True)
     args = ap.parse_args()
     if args.out.exists():
         sys.exit(f"refusing to overwrite {args.out}")
     if args.program == "ff":
         data = R.make_data(args.profile)
-        ref = run_ff(args.variant, 42, data, args.profile)
-        reps = [ff_quantities(run_ff(args.variant, 42, data, args.profile, "independent", "stochastic", s))
+        ref = run_ff(args.variant, args.seed, data, args.profile)
+        reps = [ff_quantities(run_ff(args.variant, args.seed, data, args.profile, "independent", "stochastic", s))
                 for s in range(args.replicates)]
         refq, floor = ff_quantities(ref), 1
     else:
-        lr = float(args.variant[2:])
+        lr = float(args.variant.split("_")[0][2:])     # lr0.05 or lr0.05_h1 (depth comes from the bundle)
         parsed = read_bp_bundle(args.bundle)
+        assert parsed[0]["utility_seed"] == args.seed, f"bundle seed {parsed[0]['utility_seed']} != --seed {args.seed}"
         ref = run_bp(args.bundle, lr, parsed=parsed)
         reps = [bp_quantities(run_bp(args.bundle, lr, "stochastic", s, parsed)) for s in range(args.replicates)]
         refq, floor = bp_quantities(ref), 1
-    out = dict(program=args.program, variant=args.variant, profile=args.profile, seed=42, replicates=args.replicates,
+    out = dict(program=args.program, variant=args.variant, profile=args.profile, seed=args.seed, replicates=args.replicates,
                rule="mean +- max(5 sd, floor); floors: loss 2 % of mean, counts 1",
                kind="PLAINTEXT fixed-point-aware emulator (stochastic update rounding"
                     + (", fresh negatives" if args.program == "ff" else "") + "); not MPC",

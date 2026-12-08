@@ -5,7 +5,7 @@
 #   V2_CONFIRM_RUN=yes scripts/run_v2.sh run <bp_v2|ff_v2> <full|mini> <arg> <bundle-dir> <out-dir>
 #   (full profile additionally needs V2_CONFIRM_FULL=yes -- the repository owner's manual decision)
 #
-#   <arg>: bp_v2 -> lr tag (lr0.05, lr0.3);  ff_v2 -> variant (B, B_C1, B_C2, B_C3, B_C1_C2, ...)
+#   <arg>: bp_v2 -> lr tag (lr0.05, lr0.3; suffix _h1 = 1-hidden-layer depth control, needs an h1 bundle);  ff_v2 -> variant (B, B_C1, B_C2, B_C3, B_C1_C2, ...)
 #
 # Same for both programs: `compile.py -M -E ring` (no -l), compile timed separately (/usr/bin/time), run wall time
 # excludes compilation, peak RSS per party process (prefix /usr/bin/time %M), party logs copied, inputs only via
@@ -45,15 +45,17 @@ refuse_bad_out() {
     esac
 }
 check_bundle() {   # metadata.json sha256 + profile must match
-    python3 - "$1" "$BUNDLE_PROFILE" "$PROG" <<'PY'
+    python3 - "$1" "$BUNDLE_PROFILE" "$PROG" "$ARG" <<'PY'
 import hashlib, json, sys
 from pathlib import Path
-b, profile, prog = Path(sys.argv[1]), sys.argv[2], sys.argv[3]
+b, profile, prog, arg = Path(sys.argv[1]), sys.argv[2], sys.argv[3], sys.argv[4]
 meta = json.loads((b / "metadata.json").read_text())
 assert meta["profile"] == profile, f"bundle profile {meta['profile']} != {profile}"
 assert meta.get("utility_seed") == 42 or meta.get("seed") == 42 or meta.get("utility_seed") is not None
 if prog == "bp_v2":
     assert meta["experiment_id"] == "PARITY-v2-BP", "bp_v2 needs a PARITY-v2-BP bundle (validation/test first)"
+    want = 1 if arg.endswith("_h1") else 2      # depth control: parameter layout must match the program
+    assert meta.get("hidden_layers", 2) == want, f"bundle has {meta.get('hidden_layers', 2)} hidden layers, {arg} needs {want}"
 else:
     assert meta["experiment_id"] == "SECURE-FF-MATCHED-v1", "ff_v2 reads the SECURE-FF-MATCHED-v1 bundle"
 for name, digest in meta["sha256"].items():

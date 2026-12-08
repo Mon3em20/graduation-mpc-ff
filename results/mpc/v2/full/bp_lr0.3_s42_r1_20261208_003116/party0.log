@@ -1,0 +1,56 @@
+Trying to run 64-bit computation
+BPV2.config profile=full lr=0.3 train=5000 validation=1000 test=1000 batch=128 final_batch=8 epochs=5 chunk=100
+Starting timer 1 at 0 (0 MB, 0 rounds, 0 CPU seconds, 0 communication seconds) after 2.1119e-05
+Stopped timer 1 at 6.920472 (258.149 MB, 21988 rounds, 6.254871 CPU seconds, 2.998536 communication seconds)
+BPV2.train epoch=1 train_loss=1.744736
+Starting timer 3 at 0 (0 MB, 0 rounds, 0 CPU seconds, 0 communication seconds) after 1.8178e-05
+Stopped timer 3 at 0.8544795 (18.67509 MB, 3880 rounds, 0.7933056 CPU seconds, 0.492224 communication seconds)
+BPV2.val epoch=1 loss=1.567001 correct=442 total=1000
+Starting timer 5 at 0 (0 MB, 0 rounds, 0 CPU seconds, 0 communication seconds) after 7.66e-06
+Stopped timer 5 at 0.008754751 (0.946287 MB, 15 rounds, 0.009371011 CPU seconds, 0.002745672 communication seconds)
+Starting timer 1 at 6.920472 (258.149 MB, 21988 rounds, 6.254871 CPU seconds, 2.998536 communication seconds) after 0.8660602
+Stopped timer 1 at 13.71713 (516.2981 MB, 43976 rounds, 12.43921 CPU seconds, 5.88324 communication seconds)
+BPV2.train epoch=2 train_loss=0.7665558
+Starting timer 3 at 0.8544795 (18.67509 MB, 3880 rounds, 0.7933056 CPU seconds, 0.492224 communication seconds) after 6.807591
+Stopped timer 3 at 1.65996 (37.35018 MB, 7760 rounds, 1.568731 CPU seconds, 0.9325275 communication seconds)
+BPV2.val epoch=2 loss=1.225494 correct=620 total=1000
+Starting timer 5 at 0.008754751 (0.946287 MB, 15 rounds, 0.009371011 CPU seconds, 0.002745672 communication seconds) after 7.604334
+Stopped timer 5 at 0.01766518 (1.892574 MB, 30 rounds, 0.01896106 CPU seconds, 0.005382056 communication seconds)
+Starting timer 1 at 13.71713 (516.2981 MB, 43976 rounds, 12.43921 CPU seconds, 5.88324 communication seconds) after 0.8165739
+Stopped timer 1 at 20.96311 (774.4471 MB, 65964 rounds, 18.90438 CPU seconds, 9.061549 communication seconds)
+BPV2.train epoch=3 train_loss=0.4691162
+Starting timer 3 at 1.65996 (37.35018 MB, 7760 rounds, 1.568731 CPU seconds, 0.9325275 communication seconds) after 7.257045
+Stopped timer 3 at 2.472956 (56.02527 MB, 11640 rounds, 2.313692 CPU seconds, 1.425612 communication seconds)
+BPV2.val epoch=3 loss=1.130524 correct=671 total=1000
+Starting timer 5 at 0.01766518 (1.892574 MB, 30 rounds, 0.01896106 CPU seconds, 0.005382056 communication seconds) after 8.061258
+Stopped timer 5 at 0.02654517 (2.838861 MB, 45 rounds, 0.02849112 CPU seconds, 0.008309066 communication seconds)
+Starting timer 1 at 20.96311 (774.4471 MB, 65964 rounds, 18.90438 CPU seconds, 9.061549 communication seconds) after 0.824166
+Stopped timer 1 at 28.08912 (1032.596 MB, 87952 rounds, 25.30392 CPU seconds, 12.15467 communication seconds)
+BPV2.train epoch=4 train_loss=0.3832245
+Starting timer 3 at 2.472956 (56.02527 MB, 11640 rounds, 2.313692 CPU seconds, 1.425612 communication seconds) after 7.137221
+Stopped timer 3 at 3.23756 (74.70036 MB, 15520 rounds, 3.046873 CPU seconds, 1.857818 communication seconds)
+BPV2.val epoch=4 loss=1.850281 correct=546 total=1000
+Starting timer 5 at 0.02654517 (2.838861 MB, 45 rounds, 0.02849112 CPU seconds, 0.008309066 communication seconds) after 7.892946
+Stopped timer 5 at 0.03577672 (3.785148 MB, 60 rounds, 0.03771284 CPU seconds, 0.01155656 communication seconds)
+Starting timer 1 at 28.08912 (1032.596 MB, 87952 rounds, 25.30392 CPU seconds, 12.15467 communication seconds) after 0.7761708
+Stopped timer 1 at 34.70495 (1290.745 MB, 109940 rounds, 31.31624 CPU seconds, 15.0525 communication seconds)
+BPV2.train epoch=5 train_loss=0.4645538
+Starting timer 3 at 3.23756 (74.70036 MB, 15520 rounds, 3.046873 CPU seconds, 1.857818 communication seconds) after 6.627305
+Stopped timer 3 at 3.979897 (93.37545 MB, 19400 rounds, 3.752563 CPU seconds, 2.29478 communication seconds)
+BPV2.val epoch=5 loss=0.5108337 correct=851 total=1000
+Starting timer 5 at 0.03577672 (3.785148 MB, 60 rounds, 0.03771284 CPU seconds, 0.01155656 communication seconds) after 7.360467
+Stopped timer 5 at 0.04460246 (4.731435 MB, 75 rounds, 0.04738078 CPU seconds, 0.01452113 communication seconds)
+BPV2.best epoch=5 val_correct=851
+Starting timer 4 at 0 (0 MB, 0 rounds, 0 CPU seconds, 0 communication seconds) after 1.162e-05
+Stopped timer 4 at 0.9095036 (18.67509 MB, 3880 rounds, 0.811936 CPU seconds, 0.5434842 communication seconds)
+BPV2.test loss=0.4990234 correct=832 total=1000
+BPV2.done
+The following benchmarks are including preprocessing (offline phase).
+Time = 40.0864 seconds 
+Time1 = 34.7049 seconds (1290.75 MB, 109940 rounds, 31.3162 CPU seconds, 15.0525 communication seconds)
+Time3 = 3.9799 seconds (93.3755 MB, 19400 rounds, 3.75256 CPU seconds, 2.29478 communication seconds)
+Time4 = 0.909504 seconds (18.6751 MB, 3880 rounds, 0.811936 CPU seconds, 0.543484 communication seconds)
+Time5 = 0.0446025 seconds (4.73143 MB, 75 rounds, 0.0473808 CPU seconds, 0.0145211 communication seconds)
+Data sent = 1412.72 MB in ~136208 rounds (party 0 only; use '-v' for more details)
+Global data sent = 4803.02 MB (all parties)
+The computation domain is too small for low-round truncation; it would need to have at least 103 bits.

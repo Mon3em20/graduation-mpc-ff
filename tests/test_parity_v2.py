@@ -144,6 +144,38 @@ class References(unittest.TestCase):
         np.testing.assert_allclose(self.R.add_label(x, y) @ W, ximg @ W + W[y], rtol=0, atol=1e-12)
 
 
+class DepthControl(unittest.TestCase):
+    """2026-12-08: one-hidden-layer BP control (bp_v2 lr*_h1)."""
+
+    def test_program_depth_switch_is_guarded(self):
+        text = (V2 / "bp_v2.mpc").read_text()
+        self.assertIn("assert set(LR_PARTS[1:]) <= {'h1'}", text)
+        self.assertIn("PARAMS = (W1, b1, W2, b2, W3, b3) if DEPTH == 2 else (W1, b1, W3, b3)", text)
+
+    def test_runner_checks_bundle_depth(self):
+        text = (ROOT / "scripts" / "run_v2.sh").read_text()
+        self.assertIn('want = 1 if arg.endswith("_h1") else 2', text)
+
+    def test_h1_bundle_parses_and_matches_plaintext_init(self):
+        b = ROOT / "results/mpc/v2/bundles/bp_h1_seed42_mini"
+        if not b.exists():
+            raise unittest.SkipTest("h1 mini bundle not generated")
+        try:
+            import numpy as np
+            import torch
+            import torch.nn as nn
+        except ImportError:
+            raise unittest.SkipTest("numpy/torch not available")
+        import parity_v2_reference as P
+        meta, params, val, test, epochs = P.read_bp_bundle(b)       # asserts every token consumed
+        self.assertEqual(meta["hidden_layers"], 1)
+        self.assertEqual([p.shape for p in params], [(784, 128), (128,), (128, 10), (10,)])
+        torch.manual_seed(42)                                        # bp_depth_control.py / bp.run init rule
+        m = nn.Sequential(nn.Flatten(), nn.Linear(784, 128), nn.ReLU(), nn.Linear(128, 10))
+        np.testing.assert_allclose(params[0], m[1].weight.detach().numpy().T, atol=1e-6)
+        np.testing.assert_allclose(params[2], m[3].weight.detach().numpy().T, atol=1e-6)
+
+
 class BpBundle(unittest.TestCase):
     def test_mini_bundle_parses_in_program_order(self):
         b = ROOT / "results/mpc/v2/bundles/bp_seed42_mini"

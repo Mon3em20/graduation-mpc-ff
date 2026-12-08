@@ -1,0 +1,58 @@
+{
+ "program": "bp_v2",
+ "profile": "probe",
+ "arg": "lr0.1_h1",
+ "mp_spdz_time_seconds": 2.05263,
+ "party0_mb": 17.195,
+ "party0_rounds": 2604,
+ "global_mb": 56.5876,
+ "phases": {
+  "training_layer1_or_bp": {
+   "seconds": 1.271493,
+   "mb": 12.58675,
+   "rounds": 1432
+  },
+  "validation": {
+   "seconds": 0.1969782,
+   "mb": 1.273909,
+   "rounds": 376
+  },
+  "checkpoint_copy": {
+   "seconds": 0.01637474,
+   "mb": 0.814191,
+   "rounds": 13
+  },
+  "test": {
+   "seconds": 0.2470268,
+   "mb": 1.273909,
+   "rounds": 376
+  }
+ },
+ "validation_correct": [
+  21
+ ],
+ "validation_total": 100,
+ "selected_epoch": 1,
+ "selected_validation_correct": 21,
+ "test_correct": 18,
+ "test_total": 100,
+ "train_losses": [
+  [
+   1,
+   2.285522
+  ]
+ ],
+ "run": {
+  "run_wall_seconds": 2.79
+ },
+ "compile": {
+  "compile_wall_seconds": 9.09,
+  "compile_peak_rss_kb": 63852.0
+ },
+ "peak_rss_mib_per_party": [
+  61.3,
+  62.3,
+  65.4
+ ],
+ "truncation_domain_warning": true
+}

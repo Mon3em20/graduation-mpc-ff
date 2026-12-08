@@ -16,7 +16,10 @@ What changes is ENGINEERING ONLY, mirrored 1:1 in mpc/programs/v2/ff_v2.mpc so t
 Inputs (scripts/prepare_bp_v2_inputs.py): P0 parameters W1[in,out] b1 W2 b2 W3 b3, then validation, test,
 then the training epochs; record = 784 pixels + 10 one-hot floats; owner = position mod 3.
 
-Compile-time arguments:  bp_v2 <profile: full|mini|probe> <lr tag, e.g. lr0.05 | lr0.3>
+Compile-time arguments:  bp_v2 <profile: full|mini|probe> <lr tag, e.g. lr0.05 | lr0.3 | lr0.05_h1>
+  suffix _h1 = DEPTH CONTROL (2026-12-08): one hidden layer, 784-128-10 (101,770 params), to compare with the
+  1-layer FF (C3) at similar size.  Needs a bundle made with prepare_bp_v2_inputs.py --hidden-layers 1
+  (P0 parameters W1 b1 W3 b3).  Without the suffix the program is unchanged (2 hidden layers).
 
 DISCLOSURE (the only opened values): per-epoch mean training loss; per-epoch validation loss and correct count;
 selected epoch and its validation count; test loss and correct count.
@@ -40,7 +43,10 @@ PROFILES = {                      # train, validation, test, batch, epochs, eval
 }                                           # bundle's first records in the wrong roles -> accuracy meaningless
 assert PROFILE in PROFILES, 'unknown profile'
 assert LR_TAG.startswith('lr'), 'second argument must look like lr0.05'
-LR = float(LR_TAG[2:])
+LR_PARTS = LR_TAG.split('_')
+assert set(LR_PARTS[1:]) <= {'h1'}, 'only suffix _h1 is known'
+LR = float(LR_PARTS[0][2:])
+DEPTH = 1 if 'h1' in LR_PARTS[1:] else 2
 assert 0 < LR < 1
 TRAIN, VALIDATION, TEST, FULL_BATCH, EPOCHS, EVAL_CHUNK = PROFILES[PROFILE]
 FULL_BATCHES = TRAIN // FULL_BATCH
@@ -97,11 +103,12 @@ def row_sum_sq(col_list):
 # ---------------------------------------------------------------------------------------------------------------
 W1 = sfix.Matrix(INPUTS, HIDDEN_1)
 b1 = sfix.Array(HIDDEN_1)
-W2 = sfix.Matrix(HIDDEN_1, HIDDEN_2)
-b2 = sfix.Array(HIDDEN_2)
-W3 = sfix.Matrix(HIDDEN_2, OUTPUTS)
+if DEPTH == 2:
+    W2 = sfix.Matrix(HIDDEN_1, HIDDEN_2)
+    b2 = sfix.Array(HIDDEN_2)
+W3 = sfix.Matrix(HIDDEN_2, OUTPUTS)                  # output layer (HIDDEN_2 == HIDDEN_1 == 128 for both depths)
 b3 = sfix.Array(OUTPUTS)
-PARAMS = (W1, b1, W2, b2, W3, b3)
+PARAMS = (W1, b1, W2, b2, W3, b3) if DEPTH == 2 else (W1, b1, W3, b3)
 for parameter in PARAMS:
     parameter.input_from(0, binary=False)
 
@@ -155,6 +162,10 @@ def forward(buf):
     add_bias(buf.Z1, b1, rows, HIDDEN_1)
     buf.M1.assign_vector(buf.Z1.get_vector() > 0)
     buf.H1.assign_vector(buf.Z1.get_vector() * buf.M1.get_vector())
+    if DEPTH == 1:
+        buf.Z3.assign_vector(buf.H1.direct_mul(W3))
+        add_bias(buf.Z3, b3, rows, OUTPUTS)
+        return
     buf.Z2.assign_vector(buf.H1.direct_mul(W2))
     add_bias(buf.Z2, b2, rows, HIDDEN_2)
     buf.M2.assign_vector(buf.Z2.get_vector() > 0)
@@ -211,6 +222,17 @@ def train_batch(buf, start, loss_total):
     forward(buf)
     loss_total.update(loss_total + softmax_ce(buf, True))
     buf.D3.assign_vector(buf.P.get_vector() - buf.Y.get_vector())
+    if DEPTH == 1:
+        buf.D1.assign_vector(buf.D3.direct_mul_trans(W3))
+        buf.D1.assign_vector(buf.D1.get_vector() * buf.M1.get_vector())
+        dW3.assign_vector(buf.H1.direct_trans_mul(buf.D3, reduce=False).reduce_after_mul())
+        dW1.assign_vector(buf.X.direct_trans_mul(buf.D1, reduce=False).reduce_after_mul())
+        column_sums(buf.D3, buf.rows, OUTPUTS, db3)
+        column_sums(buf.D1, buf.rows, HIDDEN_1, db1)
+        step = LR / buf.rows
+        for p, g in ((W3, dW3), (b3, db3), (W1, dW1), (b1, db1)):
+            fused_sgd(p, g, step)
+        return
     buf.D2.assign_vector(buf.D3.direct_mul_trans(W3))
     buf.D2.assign_vector(buf.D2.get_vector() * buf.M2.get_vector())
     buf.D1.assign_vector(buf.D2.direct_mul_trans(W2))
@@ -246,7 +268,8 @@ def evaluate(XM, YM, count):
 
 # ===============================================================================================================
 print_ln('BPV2.config profile=%s lr=%s train=%s validation=%s test=%s batch=%s final_batch=%s epochs=%s chunk=%s'
-         % (PROFILE, LR, TRAIN, VALIDATION, TEST, FULL_BATCH, FINAL_BATCH, EPOCHS, EVAL_CHUNK))
+         % (PROFILE, LR if DEPTH == 2 else '%s depth=1' % LR, TRAIN, VALIDATION, TEST, FULL_BATCH, FINAL_BATCH,
+            EPOCHS, EVAL_CHUNK))
 VAL_X, VAL_Y = sfix.Matrix(VALIDATION, INPUTS), sfix.Matrix(VALIDATION, OUTPUTS)
 TEST_X, TEST_Y = sfix.Matrix(TEST, INPUTS), sfix.Matrix(TEST, OUTPUTS)
 load_rows(VAL_X, VAL_Y, VALIDATION, 0)
@@ -254,6 +277,8 @@ load_rows(TEST_X, TEST_Y, TEST, 0)
 
 BEST = (sfix.Matrix(INPUTS, HIDDEN_1), sfix.Array(HIDDEN_1), sfix.Matrix(HIDDEN_1, HIDDEN_2), sfix.Array(HIDDEN_2),
         sfix.Matrix(HIDDEN_2, OUTPUTS), sfix.Array(OUTPUTS))
+if DEPTH == 1:
+    BEST = (BEST[0], BEST[1], BEST[4], BEST[5])
 best = sint.Array(2)                    # [best validation count, its epoch]
 best[0] = sint(-1)
 best[1] = sint(0)
