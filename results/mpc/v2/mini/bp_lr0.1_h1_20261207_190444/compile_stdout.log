@@ -1,0 +1,79 @@
+Default bit length for compilation: 63
+Default security parameter for compilation: 40
+Compiling file Programs/Source/bp_v2.mpc
+Writing to Programs/Bytecode/bp_v2-mini-lr0.1_h1-TruncPr(1024)_47_16-1.bc
+Writing to Programs/Bytecode/bp_v2-mini-lr0.1_h1-LTZ(1024)_32-3.bc
+Writing to Programs/Bytecode/bp_v2-mini-lr0.1_h1-TruncPr(80)_47_16-5.bc
+Writing to Programs/Bytecode/bp_v2-mini-lr0.1_h1-LTZ(40)_32-6.bc
+Writing to Programs/Bytecode/bp_v2-mini-lr0.1_h1-LTZ(16)_32-7.bc
+Writing to Programs/Bytecode/bp_v2-mini-lr0.1_h1-LTZ(8)_32-8.bc
+Writing to Programs/Bytecode/bp_v2-mini-lr0.1_h1-LTZ(80)_32-9.bc
+Writing to Programs/Bytecode/bp_v2-mini-lr0.1_h1-TruncPr(80)_45_14-10.bc
+Writing to Programs/Bytecode/bp_v2-mini-lr0.1_h1-exp2_fx(80)_31_16_False-12.bc
+Writing to Programs/Bytecode/bp_v2-mini-lr0.1_h1-FPDiv(80)_31_16-14.bc
+Writing to Programs/Bytecode/bp_v2-mini-lr0.1_h1-log2_fx(8)_31_16-16.bc
+Writing to Programs/Bytecode/bp_v2-mini-lr0.1_h1-TruncPr(8)_46_15-18.bc
+Writing to Programs/Bytecode/bp_v2-mini-lr0.1_h1-TruncPr(1280)_47_16-20.bc
+Writing to Programs/Bytecode/bp_v2-mini-lr0.1_h1-TruncPr(100352)_47_16-21.bc
+Writing to Programs/Bytecode/bp_v2-mini-lr0.1_h1-TruncPr(1280)_46_20-22.bc
+Writing to Programs/Bytecode/bp_v2-mini-lr0.1_h1-TruncPr(10)_46_20-24.bc
+Writing to Programs/Bytecode/bp_v2-mini-lr0.1_h1-TruncPr(100352)_46_20-25.bc
+Writing to Programs/Bytecode/bp_v2-mini-lr0.1_h1-TruncPr(128)_46_20-26.bc
+Writing to Programs/Bytecode/bp_v2-mini-lr0.1_h1-TruncPr(512)_47_16-27.bc
+Writing to Programs/Bytecode/bp_v2-mini-lr0.1_h1-LTZ(512)_32-28.bc
+Writing to Programs/Bytecode/bp_v2-mini-lr0.1_h1-TruncPr(40)_47_16-29.bc
+Writing to Programs/Bytecode/bp_v2-mini-lr0.1_h1-LTZ(20)_32-30.bc
+Writing to Programs/Bytecode/bp_v2-mini-lr0.1_h1-LTZ(4)_32-31.bc
+Writing to Programs/Bytecode/bp_v2-mini-lr0.1_h1-TruncPr(40)_45_14-32.bc
+Writing to Programs/Bytecode/bp_v2-mini-lr0.1_h1-exp2_fx(40)_31_16_False-33.bc
+Writing to Programs/Bytecode/bp_v2-mini-lr0.1_h1-FPDiv(40)_31_16-34.bc
+Writing to Programs/Bytecode/bp_v2-mini-lr0.1_h1-log2_fx(4)_31_16-35.bc
+Writing to Programs/Bytecode/bp_v2-mini-lr0.1_h1-TruncPr(4)_46_15-36.bc
+Writing to Programs/Bytecode/bp_v2-mini-lr0.1_h1-TruncPr(1280)_46_19-37.bc
+Writing to Programs/Bytecode/bp_v2-mini-lr0.1_h1-TruncPr(10)_46_19-39.bc
+Writing to Programs/Bytecode/bp_v2-mini-lr0.1_h1-TruncPr(100352)_46_19-40.bc
+Writing to Programs/Bytecode/bp_v2-mini-lr0.1_h1-TruncPr(128)_46_19-41.bc
+Writing to Programs/Bytecode/bp_v2-mini-lr0.1_h1-FPDiv(1)_31_16-42.bc
+Writing to Programs/Bytecode/bp_v2-mini-lr0.1_h1-TruncPr(640)_47_16-44.bc
+Writing to Programs/Bytecode/bp_v2-mini-lr0.1_h1-LTZ(640)_32-45.bc
+Writing to Programs/Bytecode/bp_v2-mini-lr0.1_h1-TruncPr(50)_47_16-46.bc
+Writing to Programs/Bytecode/bp_v2-mini-lr0.1_h1-LTZ(25)_32-47.bc
+Writing to Programs/Bytecode/bp_v2-mini-lr0.1_h1-LTZ(10)_32-48.bc
+Writing to Programs/Bytecode/bp_v2-mini-lr0.1_h1-LTZ(5)_32-49.bc
+Writing to Programs/Bytecode/bp_v2-mini-lr0.1_h1-LTZ(50)_32-50.bc
+Writing to Programs/Bytecode/bp_v2-mini-lr0.1_h1-TruncPr(50)_45_14-51.bc
+Writing to Programs/Bytecode/bp_v2-mini-lr0.1_h1-exp2_fx(50)_31_16_False-52.bc
+Writing to Programs/Bytecode/bp_v2-mini-lr0.1_h1-log2_fx(5)_31_16-53.bc
+Writing to Programs/Bytecode/bp_v2-mini-lr0.1_h1-TruncPr(5)_46_15-54.bc
+Writing to Programs/Bytecode/bp_v2-mini-lr0.1_h1-EQZ(5)_63-55.bc
+Writing to Programs/Bytecode/bp_v2-mini-lr0.1_h1-LTZ(1)_13-57.bc
+Writing to Programs/Schedules/bp_v2-mini-lr0.1_h1.sch
+Writing to Programs/Bytecode/bp_v2-mini-lr0.1_h1-0.bc
+Hash: 558ecc28ce5c8cc1d7ba9a6c181beb3b89d15b1474ff769158dfa736b24b54b6
+Program requires at most:
+         inf integer inputs from player 0
+          10 integer opens
+     1253937 integer probabilistic truncations
+    11477024 integer triples
+           2 matrix multiplications (4x784 * 784x128)
+      624572 integer dot products
+       13252 integer 3-way splits
+         242 integer 3-way split rounds
+     1626100 bit triples
+       20162 integer bit2As
+         716 integer bit2A rounds
+      246304 integer simple multiplications
+           2 matrix multiplications (4x128 * 128x10)
+         470 integer cut randoms
+        5456 bit opens
+           2 matrix multiplications (4x10 * 10x128)
+           2 matrix multiplications (128x4 * 4x10)
+           2 matrix multiplications (784x4 * 4x128)
+           4 matrix multiplications (8x784 * 784x128)
+           4 matrix multiplications (8x128 * 128x10)
+           4 matrix multiplications (8x10 * 10x128)
+           4 matrix multiplications (128x8 * 8x10)
+           4 matrix multiplications (784x8 * 8x128)
+           6 matrix multiplications (5x784 * 784x128)
+           6 matrix multiplications (5x128 * 128x10)
+        3081 virtual machine rounds

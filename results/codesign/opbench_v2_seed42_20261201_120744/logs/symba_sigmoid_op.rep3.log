@@ -1,0 +1,15 @@
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 0 ffob_symba_sigmoid-op -pn 12929 -h localhost
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 1 ffob_symba_sigmoid-op -pn 12929 -h localhost
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 2 ffob_symba_sigmoid-op -pn 12929 -h localhost
+Trying to run 64-bit computation
+FFOB.config group=symba_sigmoid mode=op
+Starting timer 1 at 0 (0 MB, 0 rounds, 0 CPU seconds, 0 communication seconds) after 1.4742e-05
+Stopped timer 1 at 0.01403267 (0.09312 MB, 122 rounds, 0.01368445 CPU seconds, 0.01318675 communication seconds)
+FFOB.check group=symba_sigmoid mode=op n=128 sum=66.62712 sumsq=48.17584
+FFOB.done group=symba_sigmoid mode=op
+The following benchmarks are including preprocessing (offline phase).
+Time = 0.0173439 seconds 
+Time1 = 0.0140327 seconds (0.09312 MB, 122 rounds, 0.0136845 CPU seconds, 0.0131867 communication seconds)
+Data sent = 0.09928 MB in ~141 rounds (party 0 only; use '-v' for more details)
+Global data sent = 0.328568 MB (all parties)
+The computation domain is too small for low-round truncation; it would need to have at least 103 bits.

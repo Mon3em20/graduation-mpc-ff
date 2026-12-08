@@ -136,7 +136,7 @@ def sanity_ranges():
             "cmp_gt0": 0.5, "relu": 1 / 6, "mul_elementwise": 1 / 9,
             "matmul_fwd_l1": IMG * (1 / 3) * ew2, "matmul_fwd_l2": C * (1 / 3) * ew2,
             "matmul_bwd_l1": ROWS * (1 / 3) * (0.02 ** 2 / 12), "matmul_bwd_l2": ROWS * (1 / 3) * (0.02 ** 2 / 12),
-            "weight_update_l1": ew2, "goodness_dots": (C / 3) ** 2 + C * (1 / 5 - 1 / 9),
+            "weight_update_l1": ew2, "goodness_dots": ((C / 3) ** 2 + C * (1 / 5 - 1 / 9)) / 4096.0,   # check scaled by 2^-6 (sumsq of raw values overflows sfix(16,31): NaN in the first full run)
             "softplus_sigmoid": sq_softplus, "symba_sigmoid": sq_sigmoid,
             "rows_max_abs": 0.98, "l2norm_train": 1 / C, "l2norm_infer": 1 / C, "fixednorm_fold_w2": ew2 * FIXED_SCALE ** 2,
             "neg_sampler": 285 / 9.0, "neg_from_offset": 28.5, "onehot_pos": 0.1, "neg_onehot_public_shift": 0.1,   # flat 10 x B one-hots: B ones in 10B entries

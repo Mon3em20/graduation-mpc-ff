@@ -1,0 +1,11 @@
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 0 ffob_neg_from_offset-null -pn 17891 -h localhost
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 1 ffob_neg_from_offset-null -pn 17891 -h localhost
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 2 ffob_neg_from_offset-null -pn 17891 -h localhost
+Trying to run 64-bit computation
+FFOB.config group=neg_from_offset mode=null
+FFOB.check group=neg_from_offset mode=null n=128 sum=0 sumsq=0
+FFOB.done group=neg_from_offset mode=null
+The following benchmarks are including preprocessing (offline phase).
+Time = 0.00105353 seconds 
+Data sent = 0.00104 MB in ~2 rounds (party 0 only; use '-v' for more details)
+Global data sent = 0.00312 MB (all parties)

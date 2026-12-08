@@ -1,0 +1,162 @@
+{
+ "A": {
+  "run": "results/mpc/ff/codesign/SECURE-FF-CODESIGN-v1/mini_A_run_20261201_125045",
+  "train": {
+   "L1E1": 10.66225,
+   "L1E2": 9.074692,
+   "L2E1": 10.33174,
+   "L2E2": 10.11707
+  },
+  "val": [
+   2,
+   2
+  ],
+  "best": [
+   1,
+   2
+  ],
+  "test": [
+   1,
+   10
+  ],
+  "failures": 0,
+  "mp_spdz_time_s": 6.31654,
+  "party0_mb": 35.0012,
+  "party0_rounds": 14344,
+  "global_mb": 121.934,
+  "wall_s": 8.12,
+  "peak_rss_mb": [
+   119,
+   119,
+   120
+  ],
+  "emulator_z": {
+   "train_L1E1": [
+    10.6623,
+    10.7623,
+    0.0413,
+    -2.42
+   ],
+   "train_L1E2": [
+    9.0747,
+    8.989,
+    0.1584,
+    0.54
+   ],
+   "train_L2E1": [
+    10.3317,
+    10.3065,
+    0.0176,
+    1.44
+   ],
+   "train_L2E2": [
+    10.1171,
+    10.0852,
+    0.0227,
+    1.4
+   ]
+  },
+  "inside_other_variants_band": {
+   "L1E1": true,
+   "L1E2": true,
+   "L2E1": false,
+   "L2E2": false
+  }
+ },
+ "B": {
+  "run": "results/mpc/ff/codesign/SECURE-FF-CODESIGN-v1/mini_B_run_20261201_125140",
+  "train": {
+   "L1E1": 10.73381,
+   "L1E2": 9.071579,
+   "L2E1": 10.70381,
+   "L2E2": 10.55522
+  },
+  "val": [
+   0,
+   0
+  ],
+  "best": [
+   1,
+   0
+  ],
+  "test": [
+   2,
+   10
+  ],
+  "failures": 0,
+  "mp_spdz_time_s": 1.38712,
+  "party0_mb": 29.8065,
+  "party0_rounds": 7194,
+  "global_mb": 105.551,
+  "wall_s": 1.92,
+  "peak_rss_mb": [
+   115,
+   115,
+   116
+  ],
+  "emulator_z": {
+   "train_L1E1": [
+    10.7338,
+    10.7623,
+    0.0413,
+    -0.69
+   ],
+   "train_L1E2": [
+    9.0716,
+    8.9892,
+    0.1582,
+    0.52
+   ],
+   "train_L2E1": [
+    10.7038,
+    10.6999,
+    0.0066,
+    0.59
+   ],
+   "train_L2E2": [
+    10.5552,
+    10.5501,
+    0.0084,
+    0.61
+   ]
+  },
+  "inside_other_variants_band": {
+   "L1E1": true,
+   "L1E2": true,
+   "L2E1": false,
+   "L2E2": false
+  }
+ },
+ "M0": {
+  "run": "results/mpc/ff/matched/SECURE-FF-MATCHED-v1/rehearsal_mini_run_20261122_212103",
+  "train": {
+   "L1E1": 9.807266,
+   "L1E2": 7.694641,
+   "L2E1": 10.32414,
+   "L2E2": 10.23967
+  },
+  "val": [
+   2,
+   2
+  ],
+  "best": [
+   1,
+   2
+  ],
+  "test": [
+   2,
+   10
+  ],
+  "failures": 0,
+  "mp_spdz_time_s": 1.90464,
+  "party0_mb": 35.0012,
+  "party0_rounds": 14344,
+  "global_mb": 121.934,
+  "wall_s": 2.39,
+  "peak_rss_mb": [
+   119,
+   119,
+   120
+  ]
+ }
+}

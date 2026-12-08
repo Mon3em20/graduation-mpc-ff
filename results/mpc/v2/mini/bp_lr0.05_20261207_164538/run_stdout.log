@@ -1,0 +1,32 @@
+Trying to run 64-bit computation
+BPV2.config profile=mini lr=0.05 train=20 validation=10 test=10 batch=8 final_batch=4 epochs=2 chunk=5
+Starting timer 1 at 0 (0 MB, 0 rounds, 0 CPU seconds, 0 communication seconds) after 1.5062e-05
+Stopped timer 1 at 0.2693578 (9.085923 MB, 1177 rounds, 0.2354745 CPU seconds, 0.1908927 communication seconds)
+BPV2.train epoch=1 train_loss=2.294785
+Starting timer 3 at 0 (0 MB, 0 rounds, 0 CPU seconds, 0 communication seconds) after 1.3202e-05
+Stopped timer 3 at 0.1080589 (0.19008 MB, 776 rounds, 0.0963848 CPU seconds, 0.09903578 communication seconds)
+BPV2.val epoch=1 loss=2.288483 correct=1 total=10
+Starting timer 5 at 0 (0 MB, 0 rounds, 0 CPU seconds, 0 communication seconds) after 9.447e-06
+Stopped timer 5 at 0.01080325 (0.946287 MB, 15 rounds, 0.01153388 CPU seconds, 0.00330258 communication seconds)
+Starting timer 1 at 0.2693578 (9.085923 MB, 1177 rounds, 0.2354745 CPU seconds, 0.1908927 communication seconds) after 0.1226201
+Stopped timer 1 at 0.5009926 (18.17185 MB, 2354 rounds, 0.4445855 CPU seconds, 0.364499 communication seconds)
+BPV2.train epoch=2 train_loss=2.27536
+Starting timer 3 at 0.1080589 (0.19008 MB, 776 rounds, 0.0963848 CPU seconds, 0.09903578 communication seconds) after 0.2446232
+Stopped timer 3 at 0.2186176 (0.38016 MB, 1552 rounds, 0.1986725 CPU seconds, 0.1990057 communication seconds)
+BPV2.val epoch=2 loss=2.284531 correct=1 total=10
+Starting timer 5 at 0.01080325 (0.946287 MB, 15 rounds, 0.01153388 CPU seconds, 0.00330258 communication seconds) after 0.3445512
+Stopped timer 5 at 0.02189 (1.892574 MB, 30 rounds, 0.02310359 CPU seconds, 0.006802744 communication seconds)
+BPV2.best epoch=1 val_correct=1
+Starting timer 4 at 0 (0 MB, 0 rounds, 0 CPU seconds, 0 communication seconds) after 1.0548e-05
+Stopped timer 4 at 0.1004531 (0.19008 MB, 776 rounds, 0.09163372 CPU seconds, 0.09319564 communication seconds)
+BPV2.test loss=2.265778 correct=2 total=10
+BPV2.done
+The following benchmarks are including preprocessing (offline phase).
+Time = 0.920181 seconds 
+Time1 = 0.500993 seconds (18.1718 MB, 2354 rounds, 0.444585 CPU seconds, 0.364499 communication seconds)
+Time3 = 0.218618 seconds (0.38016 MB, 1552 rounds, 0.198673 CPU seconds, 0.199006 communication seconds)
+Time4 = 0.100453 seconds (0.19008 MB, 776 rounds, 0.0916337 CPU seconds, 0.0931956 communication seconds)
+Time5 = 0.02189 seconds (1.89257 MB, 30 rounds, 0.0231036 CPU seconds, 0.00680274 communication seconds)
+Data sent = 21.632 MB in ~4919 rounds (party 0 only; use '-v' for more details)
+Global data sent = 74.6886 MB (all parties)
+The computation domain is too small for low-round truncation; it would need to have at least 103 bits.

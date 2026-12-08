@@ -1,0 +1,32 @@
+Default bit length for compilation: 63
+Default security parameter for compilation: 40
+Compiling file Programs/Source/ffob_rows_max_abs.mpc
+Writing to Programs/Bytecode/ffob_rows_max_abs-op-TruncPr(32768)_47_16-1.bc
+Writing to Programs/Bytecode/ffob_rows_max_abs-op-LTZ(32768)_32-3.bc
+Writing to Programs/Bytecode/ffob_rows_max_abs-op-LTZ(16384)_32-5.bc
+Writing to Programs/Bytecode/ffob_rows_max_abs-op-LTZ(8192)_32-6.bc
+Writing to Programs/Bytecode/ffob_rows_max_abs-op-LTZ(4096)_32-7.bc
+Writing to Programs/Bytecode/ffob_rows_max_abs-op-LTZ(2048)_32-8.bc
+Writing to Programs/Bytecode/ffob_rows_max_abs-op-LTZ(1024)_32-9.bc
+Writing to Programs/Bytecode/ffob_rows_max_abs-op-LTZ(512)_32-10.bc
+Writing to Programs/Bytecode/ffob_rows_max_abs-op-LTZ(256)_32-11.bc
+Writing to Programs/Bytecode/ffob_rows_max_abs-op-TruncPr(1)_47_16-12.bc
+Writing to Programs/Schedules/ffob_rows_max_abs-op.sch
+Writing to Programs/Bytecode/ffob_rows_max_abs-op-0.bc
+Hash: 935870bfc50fd88aa5c8ff3490eece6efdd750f1a64630223015ec32fa8495cf
+Program requires at most:
+       32768 integer cut randoms
+         inf integer 3-way splits
+         inf integer 3-way split rounds
+         inf bit triples
+         inf integer bit2As
+         inf integer bit2A rounds
+         inf integer probabilistic truncations
+       32768 integer bits
+         inf integer triples
+         inf integer simple multiplications
+         inf matrix multiplications (1x256 * 256x1)
+         inf integer dot products
+         inf integer opens
+         inf virtual machine rounds
+compile_wall_s=0.44

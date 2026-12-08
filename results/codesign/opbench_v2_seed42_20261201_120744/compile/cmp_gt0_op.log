@@ -1,0 +1,23 @@
+Default bit length for compilation: 63
+Default security parameter for compilation: 40
+Compiling file Programs/Source/ffob_cmp_gt0.mpc
+Writing to Programs/Bytecode/ffob_cmp_gt0-op-TruncPr(32768)_47_16-1.bc
+Writing to Programs/Bytecode/ffob_cmp_gt0-op-LTZ(32768)_32-3.bc
+Writing to Programs/Schedules/ffob_cmp_gt0-op.sch
+Writing to Programs/Bytecode/ffob_cmp_gt0-op-0.bc
+Hash: 9e6b72207103f564b86e7d355a62fafeeb92274165d9070e9f29e78bae74b203
+Program requires at most:
+       32768 integer cut randoms
+       65536 integer 3-way splits
+           2 integer 3-way split rounds
+     5701632 bit triples
+       98304 integer bit2As
+           3 integer bit2A rounds
+       32768 integer probabilistic truncations
+       32768 integer bits
+       65536 integer triples
+       65536 integer simple multiplications
+           2 integer opens
+          17 virtual machine rounds
+Expected communication is 7.90533 MB online and 0 MB offline.
+compile_wall_s=0.47

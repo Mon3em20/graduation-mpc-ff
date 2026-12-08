@@ -1,0 +1,26 @@
+{
+  "compared_fields": [
+    "exists",
+    "size",
+    "mtime_ns"
+  ],
+  "directory": "/home/abdelmonem/MP-SPDZ/Player-Data",
+  "files": {
+    "Input-P0-0": {
+      "exists": true,
+      "mtime_ns": 1794567696327219785,
+      "size": 2534764
+    },
+    "Input-P1-0": {
+      "exists": true,
+      "mtime_ns": 1794567696335219782,
+      "size": 24920
+    },
+    "Input-P2-0": {
+      "exists": true,
+      "mtime_ns": 1794567696343219780,
+      "size": 27540
+    }
+  },
+  "format": "protected-inputs-v1"
+}

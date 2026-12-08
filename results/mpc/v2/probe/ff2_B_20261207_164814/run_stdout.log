@@ -1,0 +1,30 @@
+Trying to run 64-bit computation
+FFM.config profile=probe2 variant=B train=392 validation=100 test=50 batch=128 final_batch=8 epochs=1 chunk=50
+FFM.config loss_units_per_sample=1/8 lr=0.03 lr_w2=0.015000000000000003 symba=False shared_l1=False depth1=False
+Starting timer 1 at 0 (0 MB, 0 rounds, 0 CPU seconds, 0 communication seconds) after 1.5696e-05
+Stopped timer 1 at 0.8306922 (19.05824 MB, 1976 rounds, 0.7798727 CPU seconds, 0.2827556 communication seconds)
+FFM.train layer=1 epoch=1 weighted_loss=86.44621
+Starting timer 2 at 0 (0 MB, 0 rounds, 0 CPU seconds, 0 communication seconds) after 2.5678e-05
+Stopped timer 2 at 0.6155317 (15.57945 MB, 2022 rounds, 0.5611469 CPU seconds, 0.2678476 communication seconds)
+FFM.train layer=2 epoch=1 weighted_loss=102.4488
+Starting timer 3 at 0 (0 MB, 0 rounds, 0 CPU seconds, 0 communication seconds) after 1.0972e-05
+Stopped timer 3 at 0.4086191 (11.92425 MB, 144 rounds, 0.4041552 CPU seconds, 0.04373051 communication seconds)
+FFM.val epoch=1 correct=15 total=100
+Starting timer 5 at 0 (0 MB, 0 rounds, 0 CPU seconds, 0 communication seconds) after 8.396e-06
+Stopped timer 5 at 0.00176125 (0.132127 MB, 11 rounds, 0.001951199 CPU seconds, 0.001289389 communication seconds)
+FFM.best epoch=1 val_correct=15
+Starting timer 4 at 0 (0 MB, 0 rounds, 0 CPU seconds, 0 communication seconds) after 5.607e-06
+Stopped timer 4 at 0.2233334 (5.962125 MB, 72 rounds, 0.208601 CPU seconds, 0.03301805 communication seconds)
+FFM.test correct=9 total=50
+FFM.failures count=0
+FFM.done
+The following benchmarks are including preprocessing (offline phase).
+Time = 2.18901 seconds 
+Time1 = 0.830692 seconds (19.0582 MB, 1976 rounds, 0.779873 CPU seconds, 0.282756 communication seconds)
+Time2 = 0.615532 seconds (15.5795 MB, 2022 rounds, 0.561147 CPU seconds, 0.267848 communication seconds)
+Time3 = 0.408619 seconds (11.9242 MB, 144 rounds, 0.404155 CPU seconds, 0.0437305 communication seconds)
+Time4 = 0.223333 seconds (5.96212 MB, 72 rounds, 0.208601 CPU seconds, 0.033018 communication seconds)
+Time5 = 0.00176125 seconds (0.132127 MB, 11 rounds, 0.0019512 CPU seconds, 0.00128939 communication seconds)
+Data sent = 54.0435 MB in ~4554 rounds (party 0 only; use '-v' for more details)
+Global data sent = 175.513 MB (all parties)
+The computation domain is too small for low-round truncation; it would need to have at least 103 bits.

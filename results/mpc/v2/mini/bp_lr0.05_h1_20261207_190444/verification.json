@@ -1,0 +1,175 @@
+{
+ "summary": {
+  "hard": "11/11",
+  "bands": "6/6",
+  "ok": true
+ },
+ "checks": [
+  {
+   "kind": "hard",
+   "name": "compile exit 0",
+   "status": "PASS",
+   "detail": null
+  },
+  {
+   "kind": "hard",
+   "name": "run exit 0",
+   "status": "PASS",
+   "detail": null
+  },
+  {
+   "kind": "hard",
+   "name": "schedule hash recorded",
+   "status": "PASS",
+   "detail": null
+  },
+  {
+   "kind": "hard",
+   "name": "done marker",
+   "status": "PASS",
+   "detail": null
+  },
+  {
+   "kind": "hard",
+   "name": "no NaN/inf/error text",
+   "status": "PASS",
+   "detail": {}
+  },
+  {
+   "kind": "hard",
+   "name": "three party logs finished",
+   "status": "PASS",
+   "detail": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "kind": "hard",
+   "name": "Player-Data inputs untouched",
+   "status": "PASS",
+   "detail": null
+  },
+  {
+   "kind": "hard",
+   "name": "validation counts present and in range",
+   "status": "PASS",
+   "detail": [
+    [
+     1,
+     1,
+     10
+    ],
+    [
+     2,
+     2,
+     10
+    ]
+   ]
+  },
+  {
+   "kind": "hard",
+   "name": "test count in range",
+   "status": "PASS",
+   "detail": [
+    4,
+    10
+   ]
+  },
+  {
+   "kind": "hard",
+   "name": "selected epoch has the best validation count (strict, earliest)",
+   "status": "PASS",
+   "detail": [
+    2,
+    2
+   ]
+  },
+  {
+   "kind": "hard",
+   "name": "sampler failures == 0",
+   "status": "PASS",
+   "detail": 0
+  },
+  {
+   "kind": "band",
+   "name": "train_E1 in band",
+   "status": "PASS",
+   "detail": {
+    "value": 2.317444,
+    "band": [
+     2.2711539264976865,
+     2.363854086762898
+    ],
+    "emulator_mean": 2.3175040066302923
+   }
+  },
+  {
+   "kind": "band",
+   "name": "train_E2 in band",
+   "status": "PASS",
+   "detail": {
+    "value": 2.215698,
+    "band": [
+     2.1714358528985644,
+     2.2600658877107507
+    ],
+    "emulator_mean": 2.2157508703046576
+   }
+  },
+  {
+   "kind": "band",
+   "name": "val_E1 in band",
+   "status": "PASS",
+   "detail": {
+    "value": 1,
+    "band": [
+     0,
+     2
+    ],
+    "emulator_mean": 1
+   }
+  },
+  {
+   "kind": "band",
+   "name": "val_E2 in band",
+   "status": "PASS",
+   "detail": {
+    "value": 2,
+    "band": [
+     1,
+     3
+    ],
+    "emulator_mean": 2
+   }
+  },
+  {
+   "kind": "band",
+   "name": "best_val_correct in band",
+   "status": "PASS",
+   "detail": {
+    "value": 2,
+    "band": [
+     1,
+     3
+    ],
+    "emulator_mean": 2
+   }
+  },
+  {
+   "kind": "band",
+   "name": "test_correct in band",
+   "status": "PASS",
+   "detail": {
+    "value": 4,
+    "band": [
+     3,
+     5
+    ],
+    "emulator_mean": 4
+   }
+  }
+ ],
+ "bands_file": "results/mpc/v2/reference_mini/bands_bp_lr0.05_h1_mini.json"
+}

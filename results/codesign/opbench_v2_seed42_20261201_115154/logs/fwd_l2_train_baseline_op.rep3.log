@@ -1,0 +1,15 @@
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 0 ffob_fwd_l2_train_baseline-op -pn 14526 -h localhost
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 1 ffob_fwd_l2_train_baseline-op -pn 14526 -h localhost
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 2 ffob_fwd_l2_train_baseline-op -pn 14526 -h localhost
+Trying to run 64-bit computation
+FFOB.config group=fwd_l2_train_baseline mode=op
+Starting timer 1 at 0 (0 MB, 0 rounds, 0 CPU seconds, 0 communication seconds) after 4.1292e-05
+Stopped timer 1 at 0.5105633 (6.620032 MB, 2734 rounds, 0.4686862 CPU seconds, 0.3660621 communication seconds)
+FFOB.check group=fwd_l2_train_baseline mode=op n=256 sum=9.75087 sumsq=0.3731842
+FFOB.done group=fwd_l2_train_baseline mode=op
+The following benchmarks are including preprocessing (offline phase).
+Time = 0.758194 seconds 
+Time1 = 0.510563 seconds (6.62003 MB, 2734 rounds, 0.468686 CPU seconds, 0.366062 communication seconds)
+Data sent = 21.3485 MB in ~2833 rounds (party 0 only; use '-v' for more details)
+Global data sent = 67.7401 MB (all parties)
+The computation domain is too small for low-round truncation; it would need to have at least 103 bits.

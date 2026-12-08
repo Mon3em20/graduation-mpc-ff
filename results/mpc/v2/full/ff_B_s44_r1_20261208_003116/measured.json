@@ -1,0 +1,113 @@
+{
+ "program": "ff_v2",
+ "profile": "full",
+ "arg": "B",
+ "mp_spdz_time_seconds": 91.0374,
+ "party0_mb": 2775.71,
+ "party0_rounds": 225780,
+ "global_mb": 9115.42,
+ "phases": {
+  "training_layer1_or_bp": {
+   "seconds": 40.43702,
+   "mb": 1080.328,
+   "rounds": 105940
+  },
+  "training_layer2": {
+   "seconds": 30.31289,
+   "mb": 974.0011,
+   "rounds": 108338
+  },
+  "validation": {
+   "seconds": 16.47664,
+   "mb": 596.2125,
+   "rounds": 7200
+  },
+  "checkpoint_copy": {
+   "seconds": 0.00826031,
+   "mb": 0.660635,
+   "rounds": 55
+  },
+  "test": {
+   "seconds": 3.402966,
+   "mb": 119.2425,
+   "rounds": 1440
+  }
+ },
+ "validation_correct": [
+  770,
+  780,
+  782,
+  783,
+  781
+ ],
+ "validation_total": 1000,
+ "selected_epoch": 4,
+ "selected_validation_correct": 783,
+ "test_correct": 734,
+ "test_total": 1000,
+ "train_losses": [
+  [
+   1,
+   1,
+   895.4459
+  ],
+  [
+   1,
+   2,
+   835.6025
+  ],
+  [
+   1,
+   3,
+   798.2051
+  ],
+  [
+   1,
+   4,
+   763.4215
+  ],
+  [
+   1,
+   5,
+   732.0895
+  ],
+  [
+   2,
+   1,
+   960.721
+  ],
+  [
+   2,
+   2,
+   816.5376
+  ],
+  [
+   2,
+   3,
+   809.4487
+  ],
+  [
+   2,
+   4,
+   803.7542
+  ],
+  [
+   2,
+   5,
+   798.3564
+  ]
+ ],
+ "run": {
+  "run_wall_seconds": 91.67
+ },
+ "compile": {
+  "compile_wall_seconds": 3.59,
+  "compile_peak_rss_kb": 121288.0
+ },
+ "peak_rss_mib_per_party": [
+  156.0,
+  156.2,
+  156.3
+ ],
+ "truncation_domain_warning": true
+}

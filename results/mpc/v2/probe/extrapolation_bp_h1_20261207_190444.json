@@ -1,0 +1,44 @@
+{
+ "training_layer1_or_bp": {
+  "per_full_batch": {
+   "seconds": 2.103814,
+   "mb": 4.995379999999999,
+   "rounds": 532.0
+  },
+  "per_final_batch": {
+   "seconds": -2.9361349999999997,
+   "mb": 2.5959900000000022,
+   "rounds": 368.0
+  },
+  "full_run": {
+   "seconds": 395.563055,
+   "mb": 987.0790499999998,
+   "rounds": 105580.0
+  }
+ },
+ "inference_per_chunk": {
+  "seconds": 0.2470268,
+  "mb": 1.273909,
+  "rounds": 376
+ },
+ "validation_full_run": {
+  "seconds": 12.35134,
+  "mb": 63.69545,
+  "rounds": 18800
+ },
+ "test_full_run": {
+  "seconds": 2.470268,
+  "mb": 12.73909,
+  "rounds": 3760
+ },
+ "checkpoint_full_run": {
+  "seconds": 0.0818737,
+  "mb": 4.070955,
+  "rounds": 65
+ },
+ "timed_total_estimate": {
+  "seconds": 410.4665367,
+  "mb": 1067.5845449999997,
+  "rounds": 128205.0
+ }
+}

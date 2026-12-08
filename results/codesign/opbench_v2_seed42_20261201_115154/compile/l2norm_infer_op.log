@@ -1,0 +1,39 @@
+Default bit length for compilation: 63
+Default security parameter for compilation: 40
+Compiling file Programs/Source/ffob_l2norm_infer.mpc
+Writing to Programs/Bytecode/ffob_l2norm_infer-op-TruncPr(64000)_47_16-1.bc
+Writing to Programs/Bytecode/ffob_l2norm_infer-op-LTZ(64000)_32-3.bc
+Writing to Programs/Bytecode/ffob_l2norm_infer-op-LTZ(32000)_32-5.bc
+Writing to Programs/Bytecode/ffob_l2norm_infer-op-LTZ(16000)_32-6.bc
+Writing to Programs/Bytecode/ffob_l2norm_infer-op-LTZ(8000)_32-7.bc
+Writing to Programs/Bytecode/ffob_l2norm_infer-op-LTZ(4000)_32-8.bc
+Writing to Programs/Bytecode/ffob_l2norm_infer-op-LTZ(2000)_32-9.bc
+Writing to Programs/Bytecode/ffob_l2norm_infer-op-LTZ(1000)_32-10.bc
+Writing to Programs/Bytecode/ffob_l2norm_infer-op-LTZ(500)_32-11.bc
+Writing to Programs/Bytecode/ffob_l2norm_infer-op-FPDiv(500)_31_16-12.bc
+Writing to Programs/Bytecode/ffob_l2norm_infer-op-TruncPr(1)_47_16-14.bc
+Writing to Programs/Bytecode/ffob_l2norm_infer-op-sqrt(500)_31_16-15.bc
+Writing to Programs/Bytecode/ffob_l2norm_infer-op-TruncPr(500)_47_16-17.bc
+Writing to Programs/Bytecode/ffob_l2norm_infer-op-TruncPr(500)_32_1-18.bc
+Writing to Programs/Bytecode/ffob_l2norm_infer-op-TruncPr(128)_47_16-20.bc
+Writing to Programs/Schedules/ffob_l2norm_infer-op.sch
+Writing to Programs/Bytecode/ffob_l2norm_infer-op-0.bc
+Hash: 134f617ce3b65b24d87657d0d4feedc823b9484e4a1cb2ab50f748b2461d81c6
+Program requires at most:
+         inf integer cut randoms
+         inf integer 3-way splits
+         inf integer 3-way split rounds
+         inf bit triples
+         inf integer bit2As
+         inf integer bit2A rounds
+         inf integer probabilistic truncations
+       64000 integer bits
+         inf integer triples
+         inf integer simple multiplications
+         inf bit opens
+         inf matrix multiplications (1x128 * 128x1)
+         inf integer dot products
+         inf matrix multiplications (1x64000 * 64000x1)
+         inf integer opens
+         inf virtual machine rounds
+compile_wall_s=1.55

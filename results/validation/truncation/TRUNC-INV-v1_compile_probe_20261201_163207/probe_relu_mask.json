@@ -1,0 +1,19 @@
+{
+ "args": [
+  "-M",
+  "-E",
+  "ring",
+  "trunc_probe",
+  "relu_mask"
+ ],
+ "trunc_pr_calls": {
+  "47,16": 2
+ },
+ "max_k": 47,
+ "callers": {
+  "47,16": {
+   "instructions_base.py:__init__ < instructions_base.py:maybe_vectorized_instruction < non_linear.py:trunc_pr": 1,
+   "instructions_base.py:__init__ < instructions_base.py:copy < instructions_base.py:new_instructions": 1
+  }
+ }
+}

@@ -1,0 +1,26 @@
+Default bit length for compilation: 63
+Default security parameter for compilation: 40
+Compiling file Programs/Source/ffob_goodness_dots.mpc
+Writing to Programs/Bytecode/ffob_goodness_dots-op-TruncPr(32768)_47_16-1.bc
+Writing to Programs/Bytecode/ffob_goodness_dots-op-TruncPr(1)_47_16-3.bc
+Writing to Programs/Schedules/ffob_goodness_dots-op.sch
+Writing to Programs/Bytecode/ffob_goodness_dots-op-0.bc
+Hash: 63025dac9a3e8556e4b1a90778f2e4d1dc18d118c648193384b731d3b6556682
+Program requires at most:
+       32768 integer cut randoms
+       32768 integer 3-way splits
+           1 integer 3-way split rounds
+     1835008 bit triples
+       65536 integer bit2As
+           2 integer bit2A rounds
+       33025 integer probabilistic truncations
+       32768 integer bits
+       65792 integer triples
+       32768 integer simple multiplications
+         256 matrix multiplications (1x128 * 128x1)
+         257 integer dot products
+           1 matrix multiplications (1x256 * 256x1)
+           2 integer opens
+         780 virtual machine rounds
+Expected communication is 4.89687 MB online and 0 MB offline.
+compile_wall_s=0.42

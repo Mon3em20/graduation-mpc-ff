@@ -1,0 +1,60 @@
+PARITY-v2 batch 2 start 20261208_003116
+bundle ok: /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/bundles/bp_h1_seed42_full PARITY-v2-BP full seed 42
+exit compile=0 run=0; /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/full/bp_lr0.05_h1_s42_r1_20261208_003116
+bundle ok: /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/bundles/bp_seed42_full PARITY-v2-BP full seed 42
+exit compile=0 run=0; /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/full/bp_lr0.3_s42_r1_20261208_003116
+bundle ok: /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/bundles/bp_h1_seed42_full PARITY-v2-BP full seed 42
+exit compile=0 run=0; /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/full/bp_lr0.1_h1_s42_r1_20261208_003116
+bundle ok: /home/abdelmonem/graduation-mpc-ff/results/mpc/ff/matched/SECURE-FF-MATCHED-v1/seed42 SECURE-FF-MATCHED-v1 full seed 42
+exit compile=0 run=0; /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/full/ff_B_s42_r1_20261208_003116
+bundle ok: /home/abdelmonem/graduation-mpc-ff/results/mpc/ff/matched/SECURE-FF-MATCHED-v1/seed42 SECURE-FF-MATCHED-v1 full seed 42
+exit compile=0 run=0; /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/full/ff_B_C1_C2_C3_s42_r1_20261208_003116
+bundle ok: /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/bundles/bp_seed42_full PARITY-v2-BP full seed 42
+exit compile=0 run=0; /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/full/bp_lr0.3_s42_r2_20261208_003116
+bundle ok: /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/bundles/bp_h1_seed42_full PARITY-v2-BP full seed 42
+exit compile=0 run=0; /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/full/bp_lr0.1_h1_s42_r2_20261208_003116
+bundle ok: /home/abdelmonem/graduation-mpc-ff/results/mpc/ff/matched/SECURE-FF-MATCHED-v1/seed42 SECURE-FF-MATCHED-v1 full seed 42
+exit compile=0 run=0; /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/full/ff_B_s42_r2_20261208_003116
+bundle ok: /home/abdelmonem/graduation-mpc-ff/results/mpc/ff/matched/SECURE-FF-MATCHED-v1/seed42 SECURE-FF-MATCHED-v1 full seed 42
+exit compile=0 run=0; /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/full/ff_B_C1_C2_C3_s42_r2_20261208_003116
+bundle ok: /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/bundles/bp_seed42_full PARITY-v2-BP full seed 42
+exit compile=0 run=0; /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/full/bp_lr0.3_s42_r3_20261208_003116
+bundle ok: /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/bundles/bp_h1_seed42_full PARITY-v2-BP full seed 42
+exit compile=0 run=0; /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/full/bp_lr0.1_h1_s42_r3_20261208_003116
+bundle ok: /home/abdelmonem/graduation-mpc-ff/results/mpc/ff/matched/SECURE-FF-MATCHED-v1/seed42 SECURE-FF-MATCHED-v1 full seed 42
+exit compile=0 run=0; /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/full/ff_B_s42_r3_20261208_003116
+bundle ok: /home/abdelmonem/graduation-mpc-ff/results/mpc/ff/matched/SECURE-FF-MATCHED-v1/seed42 SECURE-FF-MATCHED-v1 full seed 42
+exit compile=0 run=0; /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/full/ff_B_C1_C2_C3_s42_r3_20261208_003116
+bundle ok: /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/bundles/bp_seed43_full PARITY-v2-BP full seed 43
+exit compile=0 run=0; /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/full/bp_lr0.3_s43_r1_20261208_003116
+bundle ok: /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/bundles/bp_h1_seed43_full PARITY-v2-BP full seed 43
+exit compile=0 run=0; /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/full/bp_lr0.1_h1_s43_r1_20261208_003116
+bundle ok: /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/bundles/ff_seed43_full SECURE-FF-MATCHED-v1 full seed 43
+exit compile=0 run=0; /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/full/ff_B_s43_r1_20261208_003116
+bundle ok: /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/bundles/ff_seed43_full SECURE-FF-MATCHED-v1 full seed 43
+exit compile=0 run=0; /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/full/ff_B_C1_C2_C3_s43_r1_20261208_003116
+bundle ok: /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/bundles/bp_seed44_full PARITY-v2-BP full seed 44
+exit compile=0 run=0; /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/full/bp_lr0.3_s44_r1_20261208_003116
+bundle ok: /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/bundles/bp_h1_seed44_full PARITY-v2-BP full seed 44
+exit compile=0 run=0; /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/full/bp_lr0.1_h1_s44_r1_20261208_003116
+bundle ok: /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/bundles/ff_seed44_full SECURE-FF-MATCHED-v1 full seed 44
+exit compile=0 run=0; /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/full/ff_B_s44_r1_20261208_003116
+bundle ok: /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/bundles/ff_seed44_full SECURE-FF-MATCHED-v1 full seed 44
+exit compile=0 run=0; /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/full/ff_B_C1_C2_C3_s44_r1_20261208_003116
+bundle ok: /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/bundles/bp_seed45_full PARITY-v2-BP full seed 45
+exit compile=0 run=0; /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/full/bp_lr0.3_s45_r1_20261208_003116
+bundle ok: /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/bundles/bp_h1_seed45_full PARITY-v2-BP full seed 45
+exit compile=0 run=0; /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/full/bp_lr0.1_h1_s45_r1_20261208_003116
+bundle ok: /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/bundles/ff_seed45_full SECURE-FF-MATCHED-v1 full seed 45
+exit compile=0 run=0; /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/full/ff_B_s45_r1_20261208_003116
+bundle ok: /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/bundles/ff_seed45_full SECURE-FF-MATCHED-v1 full seed 45
+exit compile=0 run=0; /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/full/ff_B_C1_C2_C3_s45_r1_20261208_003116
+bundle ok: /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/bundles/bp_seed46_full PARITY-v2-BP full seed 46
+exit compile=0 run=0; /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/full/bp_lr0.3_s46_r1_20261208_003116
+bundle ok: /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/bundles/bp_h1_seed46_full PARITY-v2-BP full seed 46
+exit compile=0 run=0; /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/full/bp_lr0.1_h1_s46_r1_20261208_003116
+bundle ok: /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/bundles/ff_seed46_full SECURE-FF-MATCHED-v1 full seed 46
+exit compile=0 run=0; /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/full/ff_B_s46_r1_20261208_003116
+bundle ok: /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/bundles/ff_seed46_full SECURE-FF-MATCHED-v1 full seed 46
+exit compile=0 run=0; /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/full/ff_B_C1_C2_C3_s46_r1_20261208_003116
+PARITY-v2 batch 2 done: 20261208_003116   log: results/mpc/v2/full/batch2_20261208_003116.log

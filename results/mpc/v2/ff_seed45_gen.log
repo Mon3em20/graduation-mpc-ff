@@ -1,0 +1,15 @@
+{
+  "output": "/home/abdelmonem/graduation-mpc-ff/results/mpc/v2/bundles/ff_seed45_full",
+  "profile": "full",
+  "seed": 45,
+  "token_counts": {
+    "Input-P0-0": 13727322,
+    "Input-P1-0": 13608760,
+    "Input-P2-0": 13600910
+  },
+  "sha256": {
+    "Input-P0-0": "fb34c90673671f2982e856ad938bf2f5d8e3b1fa5f59ca19543fdc58f4107c4b",
+    "Input-P1-0": "ecf818b4548f24f2697ba84192958c2b7969d250a9a3c8549cb36629ca4b8615",
+    "Input-P2-0": "7e883965e3f972e20c26cdfc3a500d5acc8d88920e1349eb0144dd7aee774ced"
+  }
+}

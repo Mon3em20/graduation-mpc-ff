@@ -1,0 +1,32 @@
+Trying to run 64-bit computation
+BPV2.config profile=mini lr=0.05 depth=1 train=20 validation=10 test=10 batch=8 final_batch=4 epochs=2 chunk=5
+Starting timer 1 at 0 (0 MB, 0 rounds, 0 CPU seconds, 0 communication seconds) after 1.8081e-05
+Stopped timer 1 at 0.2257046 (7.723043 MB, 1108 rounds, 0.1910504 CPU seconds, 0.162434 communication seconds)
+BPV2.train epoch=1 train_loss=2.317444
+Starting timer 3 at 0 (0 MB, 0 rounds, 0 CPU seconds, 0 communication seconds) after 1.4744e-05
+Stopped timer 3 at 0.08958321 (0.13072 MB, 752 rounds, 0.07943705 CPU seconds, 0.08238689 communication seconds)
+BPV2.val epoch=1 loss=2.282288 correct=1 total=10
+Starting timer 5 at 0 (0 MB, 0 rounds, 0 CPU seconds, 0 communication seconds) after 1.1114e-05
+Stopped timer 5 at 0.009069162 (0.814191 MB, 13 rounds, 0.008537109 CPU seconds, 0.003654937 communication seconds)
+Starting timer 1 at 0.2257046 (7.723043 MB, 1108 rounds, 0.1910504 CPU seconds, 0.162434 communication seconds) after 0.1017257
+Stopped timer 1 at 0.4282721 (15.44609 MB, 2216 rounds, 0.3637158 CPU seconds, 0.3154137 communication seconds)
+BPV2.train epoch=2 train_loss=2.215698
+Starting timer 3 at 0.08958321 (0.13072 MB, 752 rounds, 0.07943705 CPU seconds, 0.08238689 communication seconds) after 0.214169
+Stopped timer 3 at 0.1864081 (0.26144 MB, 1504 rounds, 0.1626527 CPU seconds, 0.1727167 communication seconds)
+BPV2.val epoch=2 loss=2.257492 correct=2 total=10
+Starting timer 5 at 0.009069162 (0.814191 MB, 13 rounds, 0.008537109 CPU seconds, 0.003654937 communication seconds) after 0.3017246
+Stopped timer 5 at 0.01650764 (1.628382 MB, 26 rounds, 0.01567638 CPU seconds, 0.006928249 communication seconds)
+BPV2.best epoch=2 val_correct=2
+Starting timer 4 at 0 (0 MB, 0 rounds, 0 CPU seconds, 0 communication seconds) after 1.4341e-05
+Stopped timer 4 at 0.09171746 (0.13072 MB, 752 rounds, 0.0826035 CPU seconds, 0.08307405 communication seconds)
+BPV2.test loss=2.18454 correct=4 total=10
+BPV2.done
+The following benchmarks are including preprocessing (offline phase).
+Time = 0.813019 seconds 
+Time1 = 0.428272 seconds (15.4461 MB, 2216 rounds, 0.363716 CPU seconds, 0.315414 communication seconds)
+Time3 = 0.186408 seconds (0.26144 MB, 1504 rounds, 0.162653 CPU seconds, 0.172717 communication seconds)
+Time4 = 0.0917175 seconds (0.13072 MB, 752 rounds, 0.0826035 CPU seconds, 0.083074 communication seconds)
+Time5 = 0.0165076 seconds (1.62838 MB, 26 rounds, 0.0156764 CPU seconds, 0.00692825 communication seconds)
+Data sent = 18.3319 MB in ~4687 rounds (party 0 only; use '-v' for more details)
+Global data sent = 63.3607 MB (all parties)
+The computation domain is too small for low-round truncation; it would need to have at least 103 bits.

@@ -1,0 +1,14 @@
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 0 ffob_onehot_pos-op -pn 17821 -h localhost
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 1 ffob_onehot_pos-op -pn 17821 -h localhost
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 2 ffob_onehot_pos-op -pn 17821 -h localhost
+Trying to run 64-bit computation
+FFOB.config group=onehot_pos mode=op
+Starting timer 1 at 0 (0 MB, 0 rounds, 0 CPU seconds, 0 communication seconds) after 9.606e-06
+Stopped timer 1 at 0.000937586 (0.01344 MB, 9 rounds, 0.00098274 CPU seconds, 0.000814161 communication seconds)
+FFOB.check group=onehot_pos mode=op n=1280 sum=128 sumsq=128
+FFOB.done group=onehot_pos mode=op
+The following benchmarks are including preprocessing (offline phase).
+Time = 0.00215598 seconds 
+Time1 = 0.000937586 seconds (0.01344 MB, 9 rounds, 0.00098274 CPU seconds, 0.000814161 communication seconds)
+Data sent = 0.023696 MB in ~11 rounds (party 0 only; use '-v' for more details)
+Global data sent = 0.071088 MB (all parties)

@@ -1,0 +1,26 @@
+Default bit length for compilation: 63
+Default security parameter for compilation: 40
+Compiling file Programs/Source/ffob_mul_elementwise.mpc
+Writing to Programs/Bytecode/ffob_mul_elementwise-op-TruncPr(65536)_47_16-1.bc
+Writing to Programs/Bytecode/ffob_mul_elementwise-op-TruncPr(32768)_47_16-3.bc
+Writing to Programs/Bytecode/ffob_mul_elementwise-op-TruncPr(1)_47_16-4.bc
+Writing to Programs/Schedules/ffob_mul_elementwise-op.sch
+Writing to Programs/Bytecode/ffob_mul_elementwise-op-0.bc
+Hash: 8592e9f5a891958082e2b83979d6af719eaa6b71e5b9c2edcc4e0aaef8fa5c03
+Program requires at most:
+       65536 integer cut randoms
+       65536 integer 3-way splits
+           2 integer 3-way split rounds
+       65536 integer bits
+     3866624 bit triples
+      131072 integer bit2As
+           4 integer bit2A rounds
+       98305 integer probabilistic truncations
+      131072 integer triples
+       98304 integer simple multiplications
+           1 matrix multiplications (1x32768 * 32768x1)
+           1 integer dot products
+           2 integer opens
+          14 virtual machine rounds
+Expected communication is 11.6737 MB online and 0 MB offline.
+compile_wall_s=0.35

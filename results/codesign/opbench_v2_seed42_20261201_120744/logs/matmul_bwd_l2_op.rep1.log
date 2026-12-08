@@ -1,0 +1,15 @@
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 0 ffob_matmul_bwd_l2-op -pn 10155 -h localhost
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 1 ffob_matmul_bwd_l2-op -pn 10155 -h localhost
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 2 ffob_matmul_bwd_l2-op -pn 10155 -h localhost
+Trying to run 64-bit computation
+FFOB.config group=matmul_bwd_l2 mode=op
+Starting timer 1 at 0 (0 MB, 0 rounds, 0 CPU seconds, 0 communication seconds) after 4.5842e-05
+Stopped timer 1 at 0.00984499 (0.262144 MB, 3 rounds, 0.00949432 CPU seconds, 0.001120405 communication seconds)
+FFOB.check group=matmul_bwd_l2 mode=op n=16384 sum=112.1769 sumsq=45.77116
+FFOB.done group=matmul_bwd_l2 mode=op
+The following benchmarks are including preprocessing (offline phase).
+Time = 0.0352112 seconds 
+Time1 = 0.00984499 seconds (0.262144 MB, 3 rounds, 0.00949432 CPU seconds, 0.00112041 communication seconds)
+Data sent = 3.26301 MB in ~40 rounds (party 0 only; use '-v' for more details)
+Global data sent = 10.4444 MB (all parties)
+The computation domain is too small for low-round truncation; it would need to have at least 87 bits.

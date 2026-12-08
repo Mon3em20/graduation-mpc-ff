@@ -1,0 +1,74 @@
+Default bit length for compilation: 63
+Default security parameter for compilation: 40
+Compiling file Programs/Source/ff_v2.mpc
+Writing to Programs/Bytecode/ff_v2-mini-B_C2-TruncPr(16384)_47_16-1.bc
+Writing to Programs/Bytecode/ff_v2-mini-B_C2-LTZ(240)_7-3.bc
+Writing to Programs/Bytecode/ff_v2-mini-B_C2-LTZ(8)_7-5.bc
+Writing to Programs/Bytecode/ff_v2-mini-B_C2-EQZ(160)_6-6.bc
+Writing to Programs/Bytecode/ff_v2-mini-B_C2-TruncPr(2048)_47_16-8.bc
+Writing to Programs/Bytecode/ff_v2-mini-B_C2-LTZ(2048)_32-9.bc
+Writing to Programs/Bytecode/ff_v2-mini-B_C2-TruncPr(16)_47_16-11.bc
+Writing to Programs/Bytecode/ff_v2-mini-B_C2-LTZ(8)_32-12.bc
+Writing to Programs/Bytecode/ff_v2-mini-B_C2-TruncPr(8)_45_14-13.bc
+Writing to Programs/Bytecode/ff_v2-mini-B_C2-exp2_fx(8)_31_16_True-15.bc
+Writing to Programs/Bytecode/ff_v2-mini-B_C2-FPDiv(8)_31_16-17.bc
+Writing to Programs/Bytecode/ff_v2-mini-B_C2-log2_fx(8)_31_16-19.bc
+Writing to Programs/Bytecode/ff_v2-mini-B_C2-TruncPr(8)_46_15-21.bc
+Writing to Programs/Bytecode/ff_v2-mini-B_C2-TruncPr(9)_47_16-23.bc
+Writing to Programs/Bytecode/ff_v2-mini-B_C2-TruncPr(100352)_47_16-24.bc
+Writing to Programs/Bytecode/ff_v2-mini-B_C2-TruncPr(100352)_46_23-25.bc
+Writing to Programs/Bytecode/ff_v2-mini-B_C2-TruncPr(128)_46_23-27.bc
+Writing to Programs/Bytecode/ff_v2-mini-B_C2-LTZ(120)_7-28.bc
+Writing to Programs/Bytecode/ff_v2-mini-B_C2-LTZ(4)_7-29.bc
+Writing to Programs/Bytecode/ff_v2-mini-B_C2-EQZ(80)_6-30.bc
+Writing to Programs/Bytecode/ff_v2-mini-B_C2-TruncPr(1024)_47_16-31.bc
+Writing to Programs/Bytecode/ff_v2-mini-B_C2-LTZ(1024)_32-32.bc
+Writing to Programs/Bytecode/ff_v2-mini-B_C2-TruncPr(8)_47_16-33.bc
+Writing to Programs/Bytecode/ff_v2-mini-B_C2-LTZ(4)_32-34.bc
+Writing to Programs/Bytecode/ff_v2-mini-B_C2-TruncPr(4)_45_14-35.bc
+Writing to Programs/Bytecode/ff_v2-mini-B_C2-exp2_fx(4)_31_16_True-36.bc
+Writing to Programs/Bytecode/ff_v2-mini-B_C2-FPDiv(4)_31_16-37.bc
+Writing to Programs/Bytecode/ff_v2-mini-B_C2-log2_fx(4)_31_16-38.bc
+Writing to Programs/Bytecode/ff_v2-mini-B_C2-TruncPr(4)_46_15-39.bc
+Writing to Programs/Bytecode/ff_v2-mini-B_C2-TruncPr(5)_47_16-40.bc
+Writing to Programs/Bytecode/ff_v2-mini-B_C2-TruncPr(100352)_46_22-41.bc
+Writing to Programs/Bytecode/ff_v2-mini-B_C2-TruncPr(128)_46_22-43.bc
+Writing to Programs/Bytecode/ff_v2-mini-B_C2-TruncPr(16384)_46_24-44.bc
+Writing to Programs/Bytecode/ff_v2-mini-B_C2-TruncPr(16384)_46_23-46.bc
+Writing to Programs/Bytecode/ff_v2-mini-B_C2-TruncPr(6400)_47_16-47.bc
+Writing to Programs/Bytecode/ff_v2-mini-B_C2-LTZ(6400)_32-48.bc
+Writing to Programs/Bytecode/ff_v2-mini-B_C2-TruncPr(50)_47_16-49.bc
+Writing to Programs/Bytecode/ff_v2-mini-B_C2-LTZ(25)_32-50.bc
+Writing to Programs/Bytecode/ff_v2-mini-B_C2-LTZ(10)_32-51.bc
+Writing to Programs/Bytecode/ff_v2-mini-B_C2-LTZ(5)_32-52.bc
+Writing to Programs/Bytecode/ff_v2-mini-B_C2-EQZ(5)_6-53.bc
+Writing to Programs/Bytecode/ff_v2-mini-B_C2-LTZ(1)_13-54.bc
+Writing to Programs/Schedules/ff_v2-mini-B_C2.sch
+Writing to Programs/Bytecode/ff_v2-mini-B_C2-0.bc
+Hash: 92ffa09657587ba3fa906fbec1ba4a6a2406d449dfe2a41ef75c244d128189d2
+Program requires at most:
+         inf integer inputs from player 0
+         inf integer probabilistic truncations
+         inf integer opens
+        6400 integer bits
+         inf integer triples
+         inf integer simple multiplications
+         inf integer 3-way splits
+         inf integer 3-way split rounds
+         inf bit triples
+         inf integer bit2As
+         inf integer bit2A rounds
+           4 matrix multiplications (8x784 * 784x128)
+         inf integer dot products
+           8 matrix multiplications (16x784 * 784x128)
+         inf integer cut randoms
+         inf bit opens
+         inf matrix multiplications (784x16 * 16x128)
+         inf matrix multiplications (784x8 * 8x128)
+           2 matrix multiplications (8x128 * 128x128)
+           4 matrix multiplications (16x128 * 128x128)
+         inf matrix multiplications (128x16 * 16x128)
+         inf matrix multiplications (128x8 * 8x128)
+         inf matrix multiplications (50x784 * 784x128)
+         inf matrix multiplications (50x128 * 128x128)
+         inf virtual machine rounds

@@ -1,0 +1,13 @@
+Default bit length for compilation: 63
+Default security parameter for compilation: 40
+Compiling file Programs/Source/ffob_neg_sampler.mpc
+Writing to Programs/Schedules/ffob_neg_sampler-null.sch
+Writing to Programs/Bytecode/ffob_neg_sampler-null-0.bc
+Hash: 6849e89e63c56aff4389c1da8e4bb44be9c647f9abad21983f9148703fd896ce
+Program requires at most:
+         128 integer triples
+         128 integer simple multiplications
+           2 integer opens
+           2 virtual machine rounds
+Expected communication is 0.00312 MB online and 0 MB offline.
+compile_wall_s=0.33

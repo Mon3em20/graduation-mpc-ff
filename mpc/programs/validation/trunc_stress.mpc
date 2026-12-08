@@ -1,0 +1,51 @@
+"""TRUNC-INV stress program: rare-failure search for the non-linear building blocks of the FF/BP programs (Rep3 Ring, sfix(16,31)).
+SYNTHETIC: inputs are sfix.get_random (secret randomness inside MPC), revealed together with the results (public by construction) so the
+offline analysis (trunc_stress_analyze.py) can compute the exact reference and count catastrophic errors.  Helper functions are EXECUTED
+FROM the repository's ff_matched.mpc text.  Program arg 1 = number of values per operation (default 16384); `rn` = sfix.round_nearest."""
+import math, re
+from Compiler.library import print_ln, start_timer, stop_timer
+from Compiler.mpc_math import log_fx, exp2_fx, sqrt
+import Compiler.ml as ml
+program.unlimited_compilation()
+sfix.set_precision(16, 31)
+print_float_precision(12)
+RN = 'rn' in program.args[1:]
+if RN:
+    sfix.round_nearest = True
+N = int([a for a in program.args[1:] if a.isdigit()][0]) if any(a.isdigit() for a in program.args[1:]) else 16384
+LOG2E = math.log(math.e, 2)
+_src = open('/home/abdelmonem/graduation-mpc-ff/mpc/programs/ff/ff_matched.mpc').read()
+for fn in ('rsqrt_newton', 'rows_max_abs', 'l2_normalize_rows_v1', 'softplus_and_sigmoid'):
+    exec(re.search(r'^def %s\(.*?(?=^\S)' % fn, _src, re.M | re.S).group(0), globals())
+
+
+def show(name, x, r):
+    print_ln('STRESS.X %s %s', name, x.v.reveal())
+    print_ln('STRESS.Y %s %s', name, r.v.reveal())
+
+
+t = 0
+def run(name, lo, hi, f, n=N):
+    global t
+    t += 1
+    x = sfix.get_random(lo, hi, size=n)
+    start_timer(t); r = f(x); stop_timer(t)
+    show(name, x, r)
+
+run('div_small', 0.01, 8, lambda x: 1 / x)
+run('div_wide', 1, 16000, lambda x: 1 / x)
+run('rsqrt_1_128', 1, 128, rsqrt_newton)
+run('rsqrt_small', 0.01, 1, rsqrt_newton)
+run('softplus', -8, 8, lambda u: softplus_and_sigmoid(u)[0])
+run('sigmoid', -8, 8, lambda u: softplus_and_sigmoid(u)[1])
+run('exp_neg', 0.0, 12, lambda x: exp2_fx(-x * LOG2E, True))
+run('log_1_2', 1, 2, lambda x: log_fx(x, math.e))
+run('sqrt_builtin', 1, 128, sqrt)
+run('mul_unit', -1.5, 1.5, lambda x: x * x)
+# l2 normalisation: N/128 rows of 128 non-negative entries in a row-dependent magnitude
+rows = N // 128
+H = sfix.Matrix(rows, 128)
+H.assign_vector(sfix.get_random(0, 1.5, size=rows * 128))
+t += 1; start_timer(t); Y = l2_normalize_rows_v1(H, rows, 128); stop_timer(t)
+show('l2norm', H.get_vector(), Y.get_vector())
+print_ln('STRESS.done')

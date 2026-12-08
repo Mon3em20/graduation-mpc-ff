@@ -1,0 +1,12 @@
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 0 ffob_l2norm_train-null -pn 11612 -h localhost
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 1 ffob_l2norm_train-null -pn 11612 -h localhost
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 2 ffob_l2norm_train-null -pn 11612 -h localhost
+Trying to run 64-bit computation
+FFOB.config group=l2norm_train mode=null
+FFOB.check group=l2norm_train mode=null n=32768 sum=0 sumsq=0
+FFOB.done group=l2norm_train mode=null
+The following benchmarks are including preprocessing (offline phase).
+Time = 0.0147985 seconds 
+Data sent = 1.54013 MB in ~24 rounds (party 0 only; use '-v' for more details)
+Global data sent = 4.88254 MB (all parties)
+The computation domain is too small for low-round truncation; it would need to have at least 87 bits.

@@ -1,0 +1,320 @@
+"""PARITY-v2 Secure BP (MP-SPDZ v0.4.4, Rep3 Ring, sfix(16,31), compile with `-M -E ring`, like Secure FF).
+
+Derived from mpc/programs/bp/bp_matched_matrix.mpc (SECURE-BP-MATCHED-v1, left untouched).  The learning rule,
+architecture (784-128-128-10), stable softmax / cross-entropy, strict ReLU, SGD, batches and epochs are the same.
+What changes is ENGINEERING ONLY, mirrored 1:1 in mpc/programs/v2/ff_v2.mpc so that BP and FF get the same effort:
+
+  P1  every per-row reduction is vectorised over the batch:
+        softmax max-tree, exp, the 10 divisions per row, log-sum-exp, target.logits and the argmax-tree run as
+        ONE vector operation over all rows (v1 ran them row by row; with -M each row waited for the previous one).
+        Same functions (util.max tree, ml.exp = pow_fx, FPDiv, log_fx, ml.argmax pairing and tie rule).
+  P2  fused SGD step: W -= trunc(dW_raw * K, Q) with K = round(lr/B * 2^Q) in [2^13, 2^14), i.e. ONE probabilistic
+        truncation per parameter instead of two ((g * lr) * (1/B)).  lr/B is represented to ~1e-4 relative.
+  P3  checkpoint policy identical to Secure FF: validation after every epoch, strict-improvement secret selection of
+        the parameters (if_else copies, cost counted), test once with the selected parameters.
+
+Inputs (scripts/prepare_bp_v2_inputs.py): P0 parameters W1[in,out] b1 W2 b2 W3 b3, then validation, test,
+then the training epochs; record = 784 pixels + 10 one-hot floats; owner = position mod 3.
+
+Compile-time arguments:  bp_v2 <profile: full|mini|probe> <lr tag, e.g. lr0.05 | lr0.3 | lr0.05_h1>
+  suffix _h1 = DEPTH CONTROL (2026-12-08): one hidden layer, 784-128-10 (101,770 params), to compare with the
+  1-layer FF (C3) at similar size.  Needs a bundle made with prepare_bp_v2_inputs.py --hidden-layers 1
+  (P0 parameters W1 b1 W3 b3).  Without the suffix the program is unchanged (2 hidden layers).
+
+DISCLOSURE (the only opened values): per-epoch mean training loss; per-epoch validation loss and correct count;
+selected epoch and its validation count; test loss and correct count.
+"""
+import math
+from Compiler import ml, util
+from Compiler.library import for_range, for_range_opt, print_ln, start_timer, stop_timer
+from Compiler.mpc_math import log_fx
+
+program.unlimited_compilation()
+sfix.set_precision(16, 31)
+print_float_precision(7)
+
+PROFILE = program.args[1] if len(program.args) > 1 else 'full'
+LR_TAG = program.args[2] if len(program.args) > 2 else 'lr0.05'
+PROFILES = {                      # train, validation, test, batch, epochs, eval chunk
+    'full': (5000, 1000, 1000, 128, 5, 100),
+    'mini': (20, 10, 10, 8, 2, 5),
+    'probe': (264, 100, 100, 128, 1, 100),
+    'probe2': (392, 100, 100, 128, 1, 100),  # COST PROBE with one more full batch: probe2 - probe = one batch  # COST PROBE: full shapes, 2 x 128 + 8 rows, 1 epoch; reads the full
+}                                           # bundle's first records in the wrong roles -> accuracy meaningless
+assert PROFILE in PROFILES, 'unknown profile'
+assert LR_TAG.startswith('lr'), 'second argument must look like lr0.05'
+LR_PARTS = LR_TAG.split('_')
+assert set(LR_PARTS[1:]) <= {'h1'}, 'only suffix _h1 is known'
+LR = float(LR_PARTS[0][2:])
+DEPTH = 1 if 'h1' in LR_PARTS[1:] else 2
+assert 0 < LR < 1
+TRAIN, VALIDATION, TEST, FULL_BATCH, EPOCHS, EVAL_CHUNK = PROFILES[PROFILE]
+FULL_BATCHES = TRAIN // FULL_BATCH
+FINAL_BATCH = TRAIN - FULL_BATCHES * FULL_BATCH
+assert FINAL_BATCH > 0 and VALIDATION % EVAL_CHUNK == 0 and TEST % EVAL_CHUNK == 0
+
+INPUTS, HIDDEN_1, HIDDEN_2, OUTPUTS = 784, 128, 128, 10
+EXP_LIMIT = math.log(2 ** (sfix.k - sfix.f - 1))     # = ml.get_limit(x) for sfix(16,31), used by exp_for_softmax
+LOG_OUTPUTS = math.log(OUTPUTS)
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# shared PARITY-v2 helpers (byte-identical copy in ff_v2.mpc; tests/test_parity_v2.py asserts it)
+# ===== PARITY-v2 SHARED BEGIN =====
+def step_constants(step):
+    """step = lr/B  ->  (K, Q) with K = round(step * 2^Q) in [2^13, 2^14)."""
+    q = 13 - int(math.floor(math.log(step, 2)))
+    k = int(round(step * 2 ** q))
+    assert 2 ** 13 <= k < 2 ** 14 + 1, (step, q, k)
+    return k, q
+
+
+def fused_sgd(param, grad, step):
+    """param -= step * grad with ONE probabilistic truncation (P2).  grad: reduced sfix (scale 2^f)."""
+    k, q = step_constants(step)
+    raw = grad.get_vector().v * k
+    upd = raw.round(sfix.k + k.bit_length() + 1, q, nearest=False, signed=True)
+    param.assign_vector(param.get_vector() - sfix._new(upd))
+
+
+def columns(M, rows, cols):
+    """List of the `cols` column vectors (each `rows` long) of a row-major sfix Matrix (local memory only)."""
+    T = M.transpose()
+    return [T.get_vector(j * rows, rows) for j in range(cols)]
+
+
+def expand_rows(v, rows, cols):
+    """Row-major rows x cols vector whose row i is v[i] repeated (local memory only)."""
+    E = sfix.Matrix(rows, cols)
+    for i in range(rows):
+        E.assign_vector(v[i].expand_to_vector(cols), i * cols)
+    return E.get_vector()
+
+
+def row_sum_sq(col_list):
+    """sum_j x_ij^2 for every row i at once: ONE dotprods instruction (vector size = rows) and one truncation
+    per row with the same parameters as sfix.dot (k + f, f)."""
+    cs = [c.v for c in col_list]
+    raw = sint.dot_product(cs, cs)
+    return sfix._new(raw.round(sfix.k + sfix.f, sfix.f, nearest=sfix.round_nearest, signed=True))
+# ===== PARITY-v2 SHARED END =====
+
+
+# ---------------------------------------------------------------------------------------------------------------
+W1 = sfix.Matrix(INPUTS, HIDDEN_1)
+b1 = sfix.Array(HIDDEN_1)
+if DEPTH == 2:
+    W2 = sfix.Matrix(HIDDEN_1, HIDDEN_2)
+    b2 = sfix.Array(HIDDEN_2)
+W3 = sfix.Matrix(HIDDEN_2, OUTPUTS)                  # output layer (HIDDEN_2 == HIDDEN_1 == 128 for both depths)
+b3 = sfix.Array(OUTPUTS)
+PARAMS = (W1, b1, W2, b2, W3, b3) if DEPTH == 2 else (W1, b1, W3, b3)
+for parameter in PARAMS:
+    parameter.input_from(0, binary=False)
+
+sample_x = sfix.Array(INPUTS)
+sample_y = sfix.Array(OUTPUTS)
+
+
+class Buffers(object):
+    def __init__(self, rows):
+        self.rows = rows
+        self.X = sfix.Matrix(rows, INPUTS)
+        self.Y = sfix.Matrix(rows, OUTPUTS)
+        self.Z1 = sfix.Matrix(rows, HIDDEN_1)
+        self.Z2 = sfix.Matrix(rows, HIDDEN_2)
+        self.Z3 = sfix.Matrix(rows, OUTPUTS)
+        self.H1 = sfix.Matrix(rows, HIDDEN_1)
+        self.H2 = sfix.Matrix(rows, HIDDEN_2)
+        self.M1 = sint.Matrix(rows, HIDDEN_1)
+        self.M2 = sint.Matrix(rows, HIDDEN_2)
+        self.P = sfix.Matrix(rows, OUTPUTS)
+        self.D1 = sfix.Matrix(rows, HIDDEN_1)
+        self.D2 = sfix.Matrix(rows, HIDDEN_2)
+        self.D3 = sfix.Matrix(rows, OUTPUTS)
+
+
+full_buffers = Buffers(FULL_BATCH)
+final_buffers = Buffers(FINAL_BATCH)
+eval_buffers = Buffers(EVAL_CHUNK)
+
+
+def load_rows(X, Y, rows, start):
+    """Record r (global position start + r) is input by party (start + r) % 3; unchanged from v1."""
+    @for_range(rows)
+    def _(sample):
+        owner = (start + sample) % 3
+        sample_x.input_from(owner, binary=False)
+        sample_y.input_from(owner, binary=False)
+        X.assign(sample_x, sample * INPUTS)
+        Y.assign(sample_y, sample * OUTPUTS)
+
+
+def add_bias(values, bias, rows, columns_):
+    @for_range_opt(rows, budget=100)
+    def _(row):
+        values.assign_vector(values.get_vector(row * columns_, columns_) + bias.get_vector(), row * columns_)
+
+
+def forward(buf):
+    rows = buf.rows
+    buf.Z1.assign_vector(buf.X.direct_mul(W1))
+    add_bias(buf.Z1, b1, rows, HIDDEN_1)
+    buf.M1.assign_vector(buf.Z1.get_vector() > 0)
+    buf.H1.assign_vector(buf.Z1.get_vector() * buf.M1.get_vector())
+    if DEPTH == 1:
+        buf.Z3.assign_vector(buf.H1.direct_mul(W3))
+        add_bias(buf.Z3, b3, rows, OUTPUTS)
+        return
+    buf.Z2.assign_vector(buf.H1.direct_mul(W2))
+    add_bias(buf.Z2, b2, rows, HIDDEN_2)
+    buf.M2.assign_vector(buf.Z2.get_vector() > 0)
+    buf.H2.assign_vector(buf.Z2.get_vector() * buf.M2.get_vector())
+    buf.Z3.assign_vector(buf.H2.direct_mul(W3))
+    add_bias(buf.Z3, b3, rows, OUTPUTS)
+
+
+def softmax_ce(buf, want_probs):
+    """Vectorised ml.exp_for_softmax / softmax_from_exp / row_loss over all rows (P1).  Returns the summed loss."""
+    rows = buf.rows
+    zc = columns(buf.Z3, rows, OUTPUTS)
+    shift = util.max(zc) - EXP_LIMIT + LOG_OUTPUTS               # per-row m of exp_for_softmax
+    d = buf.Z3.get_vector() - expand_rows(shift, rows, OUTPUTS)
+    e = (d > -EXP_LIMIT).if_else(ml.exp(d), 0)                   # use_mux is False in ml
+    E = sfix.Matrix(rows, OUTPUTS)
+    E.assign_vector(e)
+    s = sum(columns(E, rows, OUTPUTS))                           # sum(exps) per row
+    if want_probs:
+        buf.P.assign_vector(e / expand_rows(s, rows, OUTPUTS))  # x / sum(x): one FPDiv per element, as in v1
+    TY = sfix.Matrix(rows, OUTPUTS)
+    TY.assign_vector(buf.Y.get_vector() * buf.Z3.get_vector())  # target[k] * logits[k]
+    tl = sum(columns(TY, rows, OUTPUTS))
+    row_loss = -(tl - (shift + log_fx(s, math.e)))
+    return row_loss.sum()
+
+
+def argmax_rows(M, rows):
+    """ml.argmax for every row at once: same tree pairing and tie rule (comp = b < a keeps a)."""
+    def op(a, b):
+        comp = b[1].less_than(a[1], sync=False)
+        return comp.if_else(a[0], b[0]), comp.if_else(a[1], b[1])
+    return util.tree_reduce(op, [(sint(k).expand_to_vector(rows), c)
+                                 for k, c in enumerate(columns(M, rows, OUTPUTS))])[0]
+
+
+def column_sums(matrix, rows, cols, out):
+    total = matrix.get_vector(0, cols)
+    for row in range(1, rows):
+        total = total + matrix.get_vector(row * cols, cols)
+    out.assign_vector(total)
+
+
+dW1 = sfix.Matrix(INPUTS, HIDDEN_1)
+dW2 = sfix.Matrix(HIDDEN_1, HIDDEN_2)
+dW3 = sfix.Matrix(HIDDEN_2, OUTPUTS)
+db1 = sfix.Array(HIDDEN_1)
+db2 = sfix.Array(HIDDEN_2)
+db3 = sfix.Array(OUTPUTS)
+
+
+def train_batch(buf, start, loss_total):
+    load_rows(buf.X, buf.Y, buf.rows, start)
+    forward(buf)
+    loss_total.update(loss_total + softmax_ce(buf, True))
+    buf.D3.assign_vector(buf.P.get_vector() - buf.Y.get_vector())
+    if DEPTH == 1:
+        buf.D1.assign_vector(buf.D3.direct_mul_trans(W3))
+        buf.D1.assign_vector(buf.D1.get_vector() * buf.M1.get_vector())
+        dW3.assign_vector(buf.H1.direct_trans_mul(buf.D3, reduce=False).reduce_after_mul())
+        dW1.assign_vector(buf.X.direct_trans_mul(buf.D1, reduce=False).reduce_after_mul())
+        column_sums(buf.D3, buf.rows, OUTPUTS, db3)
+        column_sums(buf.D1, buf.rows, HIDDEN_1, db1)
+        step = LR / buf.rows
+        for p, g in ((W3, dW3), (b3, db3), (W1, dW1), (b1, db1)):
+            fused_sgd(p, g, step)
+        return
+    buf.D2.assign_vector(buf.D3.direct_mul_trans(W3))
+    buf.D2.assign_vector(buf.D2.get_vector() * buf.M2.get_vector())
+    buf.D1.assign_vector(buf.D2.direct_mul_trans(W2))
+    buf.D1.assign_vector(buf.D1.get_vector() * buf.M1.get_vector())
+    dW3.assign_vector(buf.H2.direct_trans_mul(buf.D3, reduce=False).reduce_after_mul())
+    dW2.assign_vector(buf.H1.direct_trans_mul(buf.D2, reduce=False).reduce_after_mul())
+    dW1.assign_vector(buf.X.direct_trans_mul(buf.D1, reduce=False).reduce_after_mul())
+    column_sums(buf.D3, buf.rows, OUTPUTS, db3)
+    column_sums(buf.D2, buf.rows, HIDDEN_2, db2)
+    column_sums(buf.D1, buf.rows, HIDDEN_1, db1)
+    step = LR / buf.rows
+    for p, g in ((W3, dW3), (b3, db3), (W2, dW2), (b2, db2), (W1, dW1), (b1, db1)):
+        fused_sgd(p, g, step)
+
+
+def evaluate(XM, YM, count):
+    """(summed CE loss, correct count) over `count` rows already held in XM / YM."""
+    loss_total = sfix(0)
+    correct = sint(0)
+    buf = eval_buffers
+
+    @for_range(count // EVAL_CHUNK)
+    def _(chunk):
+        start = chunk * EVAL_CHUNK
+        buf.X.assign_vector(XM.get_vector(start * INPUTS, EVAL_CHUNK * INPUTS))
+        buf.Y.assign_vector(YM.get_vector(start * OUTPUTS, EVAL_CHUNK * OUTPUTS))
+        forward(buf)
+        loss_total.update(loss_total + softmax_ce(buf, False))
+        hit = argmax_rows(buf.Z3, EVAL_CHUNK) == argmax_rows(buf.Y, EVAL_CHUNK)
+        correct.update(correct + hit.sum())
+    return loss_total, correct
+
+
+# ===============================================================================================================
+print_ln('BPV2.config profile=%s lr=%s train=%s validation=%s test=%s batch=%s final_batch=%s epochs=%s chunk=%s'
+         % (PROFILE, LR if DEPTH == 2 else '%s depth=1' % LR, TRAIN, VALIDATION, TEST, FULL_BATCH, FINAL_BATCH,
+            EPOCHS, EVAL_CHUNK))
+VAL_X, VAL_Y = sfix.Matrix(VALIDATION, INPUTS), sfix.Matrix(VALIDATION, OUTPUTS)
+TEST_X, TEST_Y = sfix.Matrix(TEST, INPUTS), sfix.Matrix(TEST, OUTPUTS)
+load_rows(VAL_X, VAL_Y, VALIDATION, 0)
+load_rows(TEST_X, TEST_Y, TEST, 0)
+
+BEST = (sfix.Matrix(INPUTS, HIDDEN_1), sfix.Array(HIDDEN_1), sfix.Matrix(HIDDEN_1, HIDDEN_2), sfix.Array(HIDDEN_2),
+        sfix.Matrix(HIDDEN_2, OUTPUTS), sfix.Array(OUTPUTS))
+if DEPTH == 1:
+    BEST = (BEST[0], BEST[1], BEST[4], BEST[5])
+best = sint.Array(2)                    # [best validation count, its epoch]
+best[0] = sint(-1)
+best[1] = sint(0)
+
+
+@for_range(EPOCHS)
+def _(epoch):
+    loss_total = sfix(0)
+    start_timer(1)
+
+    @for_range(FULL_BATCHES)
+    def _(batch):
+        train_batch(full_buffers, batch * FULL_BATCH, loss_total)
+
+    train_batch(final_buffers, FULL_BATCHES * FULL_BATCH, loss_total)
+    stop_timer(1)
+    print_ln('BPV2.train epoch=%s train_loss=%s', epoch + 1, (loss_total / TRAIN).reveal())
+    start_timer(3)
+    val_loss, val_correct = evaluate(VAL_X, VAL_Y, VALIDATION)
+    stop_timer(3)
+    print_ln('BPV2.val epoch=%s loss=%s correct=%s total=%s', epoch + 1, (val_loss / VALIDATION).reveal(),
+             val_correct.reveal(), VALIDATION)
+    start_timer(5)
+    improved = best[0].less_than(val_correct, 12)          # strictly better; ties keep the earlier epoch
+    for p, q in zip(PARAMS, BEST):
+        n = len(p.get_vector())
+        q.assign_vector(improved.expand_to_vector(n).if_else(p.get_vector(), q.get_vector()))
+    best[0] = improved.if_else(val_correct, best[0])
+    best[1] = improved.if_else(sint(epoch + 1), best[1])
+    stop_timer(5)
+
+for p, q in zip(PARAMS, BEST):
+    p.assign_vector(q.get_vector())
+print_ln('BPV2.best epoch=%s val_correct=%s', best[1].reveal(), best[0].reveal())
+start_timer(4)
+test_loss, test_correct = evaluate(TEST_X, TEST_Y, TEST)
+stop_timer(4)
+print_ln('BPV2.test loss=%s correct=%s total=%s', (test_loss / TEST).reveal(), test_correct.reveal(), TEST)
+print_ln('BPV2.done')

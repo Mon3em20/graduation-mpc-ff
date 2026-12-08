@@ -1,0 +1,53 @@
+Trying to run 64-bit computation
+Starting timer 1 at 0 (0 MB, 0 rounds, 0 CPU seconds, 0 communication seconds) after 1.4394e-05
+Stopped timer 1 at 8.20912 (216.059 MB, 19946 rounds, 7.61009 CPU seconds, 2.60663 communication seconds)
+Starting timer 1 at 8.20912 (216.059 MB, 19946 rounds, 7.61009 CPU seconds, 2.60663 communication seconds) after 0.00015882
+Stopped timer 1 at 16.54 (432.119 MB, 39892 rounds, 15.3262 CPU seconds, 5.20033 communication seconds)
+Starting timer 1 at 16.54 (432.119 MB, 39892 rounds, 15.3262 CPU seconds, 5.20033 communication seconds) after 0.000146626
+Stopped timer 1 at 24.8877 (648.178 MB, 59838 rounds, 23.0587 CPU seconds, 7.75143 communication seconds)
+Starting timer 1 at 24.8877 (648.178 MB, 59838 rounds, 23.0587 CPU seconds, 7.75143 communication seconds) after 0.00013865
+Stopped timer 1 at 33.2615 (864.237 MB, 79784 rounds, 30.7873 CPU seconds, 10.3716 communication seconds)
+Starting timer 1 at 33.2615 (864.237 MB, 79784 rounds, 30.7873 CPU seconds, 10.3716 communication seconds) after 0.000166579
+Stopped timer 1 at 41.6574 (1080.3 MB, 99730 rounds, 38.4067 CPU seconds, 13.1016 communication seconds)
+Starting timer 2 at 0 (0 MB, 0 rounds, 0 CPU seconds, 0 communication seconds) after 7.418e-06
+Stopped timer 2 at 6.27278 (194.73 MB, 20384 rounds, 5.73203 CPU seconds, 2.57631 communication seconds)
+Starting timer 3 at 0 (0 MB, 0 rounds, 0 CPU seconds, 0 communication seconds) after 3.964e-06
+Stopped timer 3 at 3.52202 (119.242 MB, 1380 rounds, 3.35354 CPU seconds, 0.493093 communication seconds)
+Starting timer 5 at 0 (0 MB, 0 rounds, 0 CPU seconds, 0 communication seconds) after 8.895e-06
+Stopped timer 5 at 0.0021651 (0.132127 MB, 11 rounds, 0.00225118 CPU seconds, 0.00151124 communication seconds)
+Starting timer 2 at 6.27278 (194.73 MB, 20384 rounds, 5.73203 CPU seconds, 2.57631 communication seconds) after 3.52463
+Stopped timer 2 at 12.4616 (389.54 MB, 40770 rounds, 11.4642 CPU seconds, 5.04573 communication seconds)
+Starting timer 3 at 3.52202 (119.242 MB, 1380 rounds, 3.35354 CPU seconds, 0.493093 communication seconds) after 6.19146
+Stopped timer 3 at 6.91061 (238.485 MB, 2760 rounds, 6.49186 CPU seconds, 1.06568 communication seconds)
+Starting timer 5 at 0.0021651 (0.132127 MB, 11 rounds, 0.00225118 CPU seconds, 0.00151124 communication seconds) after 9.57778
+Stopped timer 5 at 0.00379071 (0.264254 MB, 22 rounds, 0.00391512 CPU seconds, 0.00276725 communication seconds)
+Starting timer 2 at 12.4616 (389.54 MB, 40770 rounds, 11.4642 CPU seconds, 5.04573 communication seconds) after 3.39056
+Stopped timer 2 at 18.7199 (584.35 MB, 61156 rounds, 17.2955 CPU seconds, 7.53986 communication seconds)
+Starting timer 3 at 6.91061 (238.485 MB, 2760 rounds, 6.49186 CPU seconds, 1.06568 communication seconds) after 6.26028
+Stopped timer 3 at 10.2252 (357.727 MB, 4140 rounds, 9.63852 CPU seconds, 1.55442 communication seconds)
+Starting timer 5 at 0.00379071 (0.264254 MB, 22 rounds, 0.00391512 CPU seconds, 0.00276725 communication seconds) after 9.57331
+Stopped timer 5 at 0.00528307 (0.396381 MB, 33 rounds, 0.00560047 CPU seconds, 0.00382823 communication seconds)
+Starting timer 2 at 18.7199 (584.35 MB, 61156 rounds, 17.2955 CPU seconds, 7.53986 communication seconds) after 3.31648
+Stopped timer 2 at 24.8426 (779.16 MB, 81542 rounds, 23.0111 CPU seconds, 9.98106 communication seconds)
+Starting timer 3 at 10.2252 (357.727 MB, 4140 rounds, 9.63852 CPU seconds, 1.55442 communication seconds) after 6.12464
+Stopped timer 3 at 13.6096 (476.97 MB, 5520 rounds, 12.8523 CPU seconds, 2.04454 communication seconds)
+Starting timer 5 at 0.00528307 (0.396381 MB, 33 rounds, 0.00560047 CPU seconds, 0.00382823 communication seconds) after 9.50755
+Stopped timer 5 at 0.00682334 (0.528508 MB, 44 rounds, 0.00721833 CPU seconds, 0.00497275 communication seconds)
+Starting timer 2 at 24.8426 (779.16 MB, 81542 rounds, 23.0111 CPU seconds, 9.98106 communication seconds) after 3.38639
+Stopped timer 2 at 30.9431 (973.97 MB, 101928 rounds, 28.7111 CPU seconds, 12.3914 communication seconds)
+Starting timer 3 at 13.6096 (476.97 MB, 5520 rounds, 12.8523 CPU seconds, 2.04454 communication seconds) after 6.1023
+Stopped timer 3 at 17.0393 (596.212 MB, 6900 rounds, 16.1697 CPU seconds, 2.47603 communication seconds)
+Starting timer 5 at 0.00682334 (0.528508 MB, 44 rounds, 0.00721833 CPU seconds, 0.00497275 communication seconds) after 9.53039
+Stopped timer 5 at 0.00892259 (0.660635 MB, 55 rounds, 0.00923557 CPU seconds, 0.00640951 communication seconds)
+Starting timer 4 at 0 (0 MB, 0 rounds, 0 CPU seconds, 0 communication seconds) after 8.924e-06
+Stopped timer 4 at 3.57058 (119.242 MB, 1380 rounds, 3.27513 CPU seconds, 0.621253 communication seconds)
+The following benchmarks are including preprocessing (offline phase).
+Time = 93.6216 seconds 
+Time1 = 41.6574 seconds (1080.3 MB, 99730 rounds, 38.4067 CPU seconds, 13.1016 communication seconds)
+Time2 = 30.9431 seconds (973.97 MB, 101928 rounds, 28.7111 CPU seconds, 12.3914 communication seconds)
+Time3 = 17.0393 seconds (596.212 MB, 6900 rounds, 16.1697 CPU seconds, 2.47603 communication seconds)
+Time4 = 3.57058 seconds (119.242 MB, 1380 rounds, 3.27513 CPU seconds, 0.621253 communication seconds)
+Time5 = 0.00892259 seconds (0.660635 MB, 55 rounds, 0.00923557 CPU seconds, 0.00640951 communication seconds)
+Data sent = 2774.7 MB in ~212799 rounds (party 2 only; use '-v' for more details)
+Global data sent = 9115.42 MB (all parties)
+The computation domain is too small for low-round truncation; it would need to have at least 103 bits.

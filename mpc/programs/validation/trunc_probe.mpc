@@ -1,0 +1,68 @@
+"""TRUNC-INV probe programs (SYNTHETIC data only; no dataset, no Player-Data).  Select the operation with the first program
+argument:  compile.py -M -E ring trunc_probe <op>.  Used (a) at compile time to list TRUNC_PR (k, m) and (b) at run time (Rep3 Ring) to
+measure numerical error against the plaintext reference computed offline.  Helpers marked VERBATIM are copies of ff_matched.mpc."""
+import math
+from Compiler.mpc_math import log_fx, exp2_fx, sqrt
+import Compiler.ml as ml
+
+program.unlimited_compilation()
+sfix.set_precision(16, 31)
+print_float_precision(9)
+OP = program.args[1] if len(program.args) > 1 else 'mul'
+RN = 'rn' in program.args[2:]                  # optional: sfix.round_nearest = True
+if RN:
+    sfix.round_nearest = True
+LOG2E = math.log(math.e, 2)
+N = 64
+
+
+def rsqrt_newton(s):                          # VERBATIM ff_matched.mpc
+    y0 = 1 / sqrt(s)
+    return y0 * (1.5 - 0.5 * ((s * y0) * y0))
+
+
+def softplus_and_sigmoid(u):                  # VERBATIM ff_matched.mpc
+    pos = u > 0
+    a = pos.if_else(u, -u)
+    e = exp2_fx(-a * LOG2E, True)
+    d = 1 + e
+    inv = 1 / d
+    return pos.if_else(u, 0) + log_fx(d, math.e), pos.if_else(inv, e * inv)
+
+
+x = sfix.get_random(0.5, 3.0, size=N)
+y = sfix.get_random(0.5, 3.0, size=N)
+if OP == 'mul':
+    r = x * y
+elif OP == 'mul_public_float':
+    r = x * 0.7071067811865476
+elif OP == 'mul_public_cfix':
+    r = x * cfix(0.7071067811865476)
+elif OP == 'dot':
+    r = x.dot(y)
+elif OP == 'matmul':
+    A = sfix.Matrix(8, 16); B = sfix.Matrix(16, 8)
+    A.assign_vector(sfix.get_random(0.5, 1.5, size=128)); B.assign_vector(sfix.get_random(0.5, 1.5, size=128))
+    r = A.direct_mul(B).get_vector()
+elif OP == 'div':
+    r = 1 / x
+elif OP == 'sqrt':
+    r = sqrt(x)
+elif OP == 'rsqrt_newton':
+    r = rsqrt_newton(x)
+elif OP == 'exp2':
+    r = exp2_fx(-x, True)
+elif OP == 'log':
+    r = log_fx(x, math.e)
+elif OP == 'softplus_sigmoid':
+    r = softplus_and_sigmoid(x - 1.75)[0]
+elif OP == 'softmax':                          # as used by bp_matched_matrix.mpc
+    L = sfix.Array(10)
+    L.assign_vector(sfix.get_random(-3, 3, size=10))
+    exps, shift = ml.exp_for_softmax(L)
+    r = ml.softmax_from_exp(exps)
+elif OP == 'relu_mask':
+    r = x * (x > 1.5)
+else:
+    raise ValueError(OP)
+print_ln('PROBE.done op=%s first=%s', OP, (r.get_vector() if hasattr(r, 'get_vector') else r).reveal())

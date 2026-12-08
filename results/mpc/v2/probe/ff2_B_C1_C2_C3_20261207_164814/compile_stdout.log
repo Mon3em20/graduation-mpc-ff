@@ -1,0 +1,72 @@
+Default bit length for compilation: 63
+Default security parameter for compilation: 40
+Compiling file Programs/Source/ff_v2.mpc
+Writing to Programs/Bytecode/ff_v2-probe2-B_C1_C2_C3-TruncPr(16384)_47_16-1.bc
+Writing to Programs/Bytecode/ff_v2-probe2-B_C1_C2_C3-LTZ(3840)_7-3.bc
+Writing to Programs/Bytecode/ff_v2-probe2-B_C1_C2_C3-LTZ(128)_7-5.bc
+Writing to Programs/Bytecode/ff_v2-probe2-B_C1_C2_C3-EQZ(2560)_6-6.bc
+Writing to Programs/Bytecode/ff_v2-probe2-B_C1_C2_C3-LTZ(32768)_32-8.bc
+Writing to Programs/Bytecode/ff_v2-probe2-B_C1_C2_C3-TruncPr(256)_47_16-10.bc
+Writing to Programs/Bytecode/ff_v2-probe2-B_C1_C2_C3-LTZ(128)_32-11.bc
+Writing to Programs/Bytecode/ff_v2-probe2-B_C1_C2_C3-TruncPr(128)_45_14-12.bc
+Writing to Programs/Bytecode/ff_v2-probe2-B_C1_C2_C3-exp2_fx(128)_31_16_True-14.bc
+Writing to Programs/Bytecode/ff_v2-probe2-B_C1_C2_C3-FPDiv(128)_31_16-16.bc
+Writing to Programs/Bytecode/ff_v2-probe2-B_C1_C2_C3-log2_fx(128)_31_16-18.bc
+Writing to Programs/Bytecode/ff_v2-probe2-B_C1_C2_C3-TruncPr(128)_46_15-20.bc
+Writing to Programs/Bytecode/ff_v2-probe2-B_C1_C2_C3-TruncPr(129)_47_16-22.bc
+Writing to Programs/Bytecode/ff_v2-probe2-B_C1_C2_C3-TruncPr(32768)_47_16-23.bc
+Writing to Programs/Bytecode/ff_v2-probe2-B_C1_C2_C3-TruncPr(100352)_47_16-24.bc
+Writing to Programs/Bytecode/ff_v2-probe2-B_C1_C2_C3-TruncPr(100352)_46_27-25.bc
+Writing to Programs/Bytecode/ff_v2-probe2-B_C1_C2_C3-TruncPr(128)_46_27-27.bc
+Writing to Programs/Bytecode/ff_v2-probe2-B_C1_C2_C3-LTZ(240)_7-28.bc
+Writing to Programs/Bytecode/ff_v2-probe2-B_C1_C2_C3-LTZ(8)_7-29.bc
+Writing to Programs/Bytecode/ff_v2-probe2-B_C1_C2_C3-EQZ(160)_6-30.bc
+Writing to Programs/Bytecode/ff_v2-probe2-B_C1_C2_C3-TruncPr(1024)_47_16-31.bc
+Writing to Programs/Bytecode/ff_v2-probe2-B_C1_C2_C3-LTZ(2048)_32-32.bc
+Writing to Programs/Bytecode/ff_v2-probe2-B_C1_C2_C3-TruncPr(16)_47_16-33.bc
+Writing to Programs/Bytecode/ff_v2-probe2-B_C1_C2_C3-LTZ(8)_32-34.bc
+Writing to Programs/Bytecode/ff_v2-probe2-B_C1_C2_C3-TruncPr(8)_45_14-35.bc
+Writing to Programs/Bytecode/ff_v2-probe2-B_C1_C2_C3-exp2_fx(8)_31_16_True-36.bc
+Writing to Programs/Bytecode/ff_v2-probe2-B_C1_C2_C3-FPDiv(8)_31_16-37.bc
+Writing to Programs/Bytecode/ff_v2-probe2-B_C1_C2_C3-log2_fx(8)_31_16-38.bc
+Writing to Programs/Bytecode/ff_v2-probe2-B_C1_C2_C3-TruncPr(8)_46_15-39.bc
+Writing to Programs/Bytecode/ff_v2-probe2-B_C1_C2_C3-TruncPr(9)_47_16-40.bc
+Writing to Programs/Bytecode/ff_v2-probe2-B_C1_C2_C3-TruncPr(2048)_47_16-41.bc
+Writing to Programs/Bytecode/ff_v2-probe2-B_C1_C2_C3-TruncPr(100352)_46_23-42.bc
+Writing to Programs/Bytecode/ff_v2-probe2-B_C1_C2_C3-TruncPr(128)_46_23-44.bc
+Writing to Programs/Bytecode/ff_v2-probe2-B_C1_C2_C3-TruncPr(6400)_47_16-45.bc
+Writing to Programs/Bytecode/ff_v2-probe2-B_C1_C2_C3-LTZ(64000)_32-46.bc
+Writing to Programs/Bytecode/ff_v2-probe2-B_C1_C2_C3-TruncPr(500)_47_16-47.bc
+Writing to Programs/Bytecode/ff_v2-probe2-B_C1_C2_C3-LTZ(250)_32-48.bc
+Writing to Programs/Bytecode/ff_v2-probe2-B_C1_C2_C3-LTZ(100)_32-49.bc
+Writing to Programs/Bytecode/ff_v2-probe2-B_C1_C2_C3-LTZ(50)_32-50.bc
+Writing to Programs/Bytecode/ff_v2-probe2-B_C1_C2_C3-EQZ(50)_6-51.bc
+Writing to Programs/Bytecode/ff_v2-probe2-B_C1_C2_C3-LTZ(1)_13-52.bc
+Writing to Programs/Schedules/ff_v2-probe2-B_C1_C2_C3.sch
+Writing to Programs/Bytecode/ff_v2-probe2-B_C1_C2_C3-0.bc
+Hash: bbac796c5bd9ae76dc8509e29dbdbae6ab17cb7a53cdde2efc54a69cd3358d8d
+Program requires at most:
+         inf integer inputs from player 0
+         inf integer probabilistic truncations
+         inf integer opens
+       31360 integer bits
+         inf integer triples
+         inf integer simple multiplications
+         inf integer 3-way splits
+         inf integer 3-way split rounds
+         inf bit triples
+         inf integer bit2As
+         inf integer bit2A rounds
+           1 matrix multiplications (8x784 * 784x128)
+         inf integer dot products
+           1 matrix multiplications (16x10 * 10x128)
+           3 matrix multiplications (128x784 * 784x128)
+         inf matrix multiplications (256x10 * 10x128)
+         inf integer cut randoms
+         inf bit opens
+         inf matrix multiplications (784x128 * 128x128)
+         inf matrix multiplications (10x256 * 256x128)
+         inf matrix multiplications (784x8 * 8x128)
+         inf matrix multiplications (10x16 * 16x128)
+         inf matrix multiplications (50x784 * 784x128)
+         inf virtual machine rounds

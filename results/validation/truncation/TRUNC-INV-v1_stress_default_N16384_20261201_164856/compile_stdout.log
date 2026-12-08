@@ -1,0 +1,46 @@
+Default bit length for compilation: 63
+Default security parameter for compilation: 40
+Compiling file Programs/Source/trunc_stress.mpc
+Writing to Programs/Bytecode/trunc_stress-16384-TruncPr(16384)_47_16-1.bc
+Writing to Programs/Bytecode/trunc_stress-16384-FPDiv(16384)_31_16-3.bc
+Writing to Programs/Bytecode/trunc_stress-16384-TruncPr(16384)_44_13-5.bc
+Writing to Programs/Bytecode/trunc_stress-16384-TruncPr(16384)_37_6-7.bc
+Writing to Programs/Bytecode/trunc_stress-16384-sqrt(16384)_31_16-9.bc
+Writing to Programs/Bytecode/trunc_stress-16384-TruncPr(16384)_32_1-11.bc
+Writing to Programs/Bytecode/trunc_stress-16384-TruncPr(16384)_46_15-13.bc
+Writing to Programs/Bytecode/trunc_stress-16384-TruncPr(16384)_31_0-15.bc
+Writing to Programs/Bytecode/trunc_stress-16384-LTZ(16384)_32-17.bc
+Writing to Programs/Bytecode/trunc_stress-16384-TruncPr(16384)_45_14-19.bc
+Writing to Programs/Bytecode/trunc_stress-16384-exp2_fx(16384)_31_16_True-21.bc
+Writing to Programs/Bytecode/trunc_stress-16384-log2_fx(16384)_31_16-23.bc
+Writing to Programs/Bytecode/trunc_stress-16384-LTZ(8192)_32-25.bc
+Writing to Programs/Bytecode/trunc_stress-16384-LTZ(4096)_32-26.bc
+Writing to Programs/Bytecode/trunc_stress-16384-LTZ(2048)_32-27.bc
+Writing to Programs/Bytecode/trunc_stress-16384-LTZ(1024)_32-28.bc
+Writing to Programs/Bytecode/trunc_stress-16384-LTZ(512)_32-29.bc
+Writing to Programs/Bytecode/trunc_stress-16384-LTZ(256)_32-30.bc
+Writing to Programs/Bytecode/trunc_stress-16384-LTZ(128)_32-31.bc
+Writing to Programs/Bytecode/trunc_stress-16384-FPDiv(128)_31_16-32.bc
+Writing to Programs/Bytecode/trunc_stress-16384-TruncPr(1)_47_16-33.bc
+Writing to Programs/Bytecode/trunc_stress-16384-sqrt(128)_31_16-34.bc
+Writing to Programs/Bytecode/trunc_stress-16384-TruncPr(128)_47_16-35.bc
+Writing to Programs/Bytecode/trunc_stress-16384-TruncPr(128)_32_1-36.bc
+Writing to Programs/Schedules/trunc_stress-16384.sch
+Writing to Programs/Bytecode/trunc_stress-16384-0.bc
+Hash: e0b568686f2b0fbff4c4e9d0c862b6e8c7d1295e72e44c928575089d503f3753
+Program requires at most:
+         inf integer cut randoms
+         inf integer 3-way splits
+         inf integer 3-way split rounds
+         inf bit triples
+         inf integer bit2As
+         inf integer bit2A rounds
+         inf integer probabilistic truncations
+      180224 integer bits
+         inf integer triples
+         inf integer simple multiplications
+         inf bit opens
+         inf integer opens
+         inf matrix multiplications (1x128 * 128x1)
+         inf integer dot products
+         inf virtual machine rounds

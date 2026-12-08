@@ -1,0 +1,30 @@
+SECURE-FF-CODESIGN-v1 verification, variant A, run results/mpc/ff/codesign/SECURE-FF-CODESIGN-v1/mini_A_run2_20261201_125227
+[PASS] H01 compile and run exit status 0 (necessary, not sufficient)
+[PASS] H02 completion marker FFM.done
+[PASS] H03 program hash: run == repository source == fresh generator output
+[PASS] H03b variant recorded in the run matches the requested variant
+[PASS] H04 bundle: seed 42, verification all-pass, derived-from hash == ff_matched.mpc
+[PASS] H05 input hashes: run record == bundle metadata == files on disk now
+[PASS] H06 learning rates and normalisation markers match the variant
+[PASS] H07 only approved FFM line types appear
+[PASS] H08 FFM.config equals the expected profile
+[PASS] H09 layer-epoch lines in order (2 x epochs; updates = epochs x batches per layer)
+[PASS] H10 weighted losses finite and positive
+[PASS] H11 validation lines: layer-2 epochs 1..E, total == validation size
+[PASS] H12 checkpoint selection == strict-improvement rule on the opened validation counts
+[PASS] H13 test total == test size and 0 <= correct <= total
+[PASS] H14 sampler failure count == 0
+[PASS] H15 Player-Data/Input-P*-0 untouched (existence, size, mtime)
+[PASS] H16 compile log: random bits == 80 x train x 2 x epochs (sampler runs on every label)
+[PASS] H17 no NaN/inf/exception/error text in any log
+[PASS] H18 all three party logs present and finished (MP-SPDZ `Time =` summary)
+[WARNING] W1 low-round-truncation notice (known, unresolved since M0)
+[PASS] B train_L1E1 within pre-registered band
+[PASS] B train_L1E2 within pre-registered band
+[PASS] B train_L2E1 within pre-registered band
+[PASS] B train_L2E2 within pre-registered band
+[PASS] B val_E1 within pre-registered band
+[PASS] B val_E2 within pre-registered band
+[PASS] B best_val_correct within pre-registered band
+[PASS] B test_correct within pre-registered band
+summary {"hard": {"PASS": 19}, "info": {"WARNING": 1}, "band": {"PASS": 8}}  VERDICT: PASS

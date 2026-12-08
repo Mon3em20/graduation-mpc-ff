@@ -1,0 +1,26 @@
+Default bit length for compilation: 63
+Default security parameter for compilation: 40
+Compiling file Programs/Source/ffob_fwd_l2_train_baseline.mpc
+Writing to Programs/Bytecode/ffob_fwd_l2_train_baseline-null-TruncPr(200704)_47_16-1.bc
+Writing to Programs/Bytecode/ffob_fwd_l2_train_baseline-null-TruncPr(116992)_46_15-3.bc
+Writing to Programs/Bytecode/ffob_fwd_l2_train_baseline-null-TruncPr(1)_47_16-5.bc
+Writing to Programs/Schedules/ffob_fwd_l2_train_baseline-null.sch
+Writing to Programs/Bytecode/ffob_fwd_l2_train_baseline-null-0.bc
+Hash: c7b19c8ab2ae4999c16732653b951946d8b41e3bca475c0c66ca7131f7a31954
+Program requires at most:
+      317696 integer cut randoms
+      317696 integer 3-way splits
+           5 integer 3-way split rounds
+      317696 integer bits
+    15919104 bit triples
+      635392 integer bit2As
+          10 integer bit2A rounds
+      317697 integer probabilistic truncations
+      317952 integer triples
+      317696 integer simple multiplications
+           1 matrix multiplications (1x256 * 256x1)
+           1 integer dot products
+           2 integer opens
+          15 virtual machine rounds
+Expected communication is 46.6349 MB online and 0 MB offline.
+compile_wall_s=0.38

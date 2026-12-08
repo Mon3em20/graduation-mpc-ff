@@ -1,0 +1,8 @@
+variant=rn
+date=2026-12-01T15:35:42Z
+mp_spdz_commit=113c4e47dd94bca9ecab029d2f0abe649bea5c52
+5bb7104fb1de62c19b8138ceaabe3fb75fafd83e3ca6bd04db6d1bb0c10794bd  /home/abdelmonem/graduation-mpc-ff/mpc/programs/validation/trunc_numeric.mpc
+ec4e43726109bff2f4386f31ed46a2c225687450441a06df221227bad3649d55  /home/abdelmonem/graduation-mpc-ff/scripts/validation/trunc_vectors.py
+d087d4ac79510f41daba559c847a518e9dec55530d2160c090e8b9a229e368b4  /home/abdelmonem/graduation-mpc-ff/mpc/programs/ff/ff_matched.mpc
+compile: env -u DEBUG python3 compile.py -M -E ring trunc_numeric rn
+run: env -u DEBUG Scripts/ring.sh trunc_numeric-rn

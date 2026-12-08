@@ -146,7 +146,8 @@ GROUPS = {
         mapping="goodness `h.dot(h)` per row (train_layer, evaluate)",
         kind="sfix", n="ROWS",
         setup="H = sfix.Matrix(ROWS, C)\nH.assign_vector(sfix.get_random(0, 1, size=N))",
-        op="G = sfix.Array(ROWS)\nfor i in range(ROWS):\n    h = H.get_vector(i * C, C)\n    G[i] = h.dot(h)\nRES = G.get_vector()"),
+        op="G = sfix.Array(ROWS)\nfor i in range(ROWS):\n    h = H.get_vector(i * C, C)\n    G[i] = h.dot(h)\nRES = G.get_vector()",
+        check_scale=-6),
     "softplus_sigmoid": dict(
         mapping="baseline `softplus_and_sigmoid(U)` on ROWS = 256 values (train_layer loss + gradient)",
         kind="sfix", n="ROWS",
@@ -276,7 +277,7 @@ else:
 
 # ---- sanity check on the synthetic result: identical shape/cost in both modes; two scalars are opened ----
 RV = RES if not hasattr(RES, 'get_vector') else RES.get_vector()
-{sumsq}
+{scale}{sumsq}
 print_ln('FFOB.check group={name} mode=' + MODE + ' n=%s sum=%s sumsq=%s', {n}, RV.sum().reveal(), SQ.reveal())
 print_ln('FFOB.done group={name} mode=' + MODE)
 '''
@@ -291,7 +292,10 @@ def build_group(name, g, src_hash, helpers, extra):
     template = template % g["n"]
     sumsq = "SQ = RV.dot(RV)" if g["kind"] == "sfix" else "SQ = (RV * RV).sum()"
     op_indented = "\n".join("    " + ln for ln in g["op"].splitlines())
-    body = BODY.format(setup=setup, name=name, op_indented=op_indented, template=template, n=g["n"], sumsq=sumsq)
+    cs = g.get("check_scale")
+    # values near 43 squared overflow sfix(16,31) (|x| < 2^15): the check, not the operator, is scaled by 2^cs in BOTH modes
+    scale = f"RV = RV * cfix({2.0 ** cs!r})   # check-only scaling (sum of squares would overflow sfix(16,31)); identical in both modes\n" if cs else ""
+    body = BODY.format(scale=scale, setup=setup, name=name, op_indented=op_indented, template=template, n=g["n"], sumsq=sumsq)
     # n is a compile-time python expression -> make it a literal in the message
     return head + helpers + extra + COMMON_TAIL + body
 

@@ -1,0 +1,459 @@
+"""PARITY-v2 Secure FF + co-design switches (MP-SPDZ v0.4.4, Rep3 Ring, sfix(16,31), compile with `-M -E ring`).
+
+Base = Variant B of SECURE-FF-CODESIGN-v1 (mpc/programs/ff/ff_codesign_fixednorm.mpc, left untouched): 784-128-128,
+public scale c = 1/sqrt(theta) folded into W2 (W2' = c W2, weight step lr c^2, bias step lr), theta = 2, local
+softplus loss, secure uniform negatives, ten-candidate all-layer inference, secret validation checkpoint selection.
+Input bundle: the unchanged SECURE-FF-MATCHED-v1 bundle (same stream format and order as B).
+
+PARITY-v2 engineering (identical treatment in mpc/programs/v2/bp_v2.mpc; same math as B up to rounding):
+  P1  per-row reductions vectorised: goodness (all rows in ONE dotprods), dZ = h * coef (one vector product),
+      inference scores (g1 + g2 in ONE dotprods per row: one truncation instead of two) and a 4-level argmax tree
+      (strict '>', lowest index wins ties -- the same result as the sequential scan of B).
+  P2  fused SGD step: one probabilistic truncation per parameter instead of two ((g * A) * 2^-s).
+  P3  checkpoint copies timed (timer 5) like Secure BP-v2.
+
+Co-design switches (compile-time, joined with '_' after 'B'; each is evaluated alone against B):
+  C1  shared-image layer 1 (EXACT, same function): the label only enters the first 10 inputs, so
+        X W1 = X_img W1 + onehot W1[0:10]  with X_img = image with features 0..9 set to 0.
+      Training: X_img W1 once per sample (not once per positive AND negative row); the label term is an
+      integer(0/1) x fixed-point product -> no truncation.  dW1 = X_img^T (dZ+ + dZ-) + onehot^T dZ (same sum).
+      Inference: candidates are public, so Z1(c) = X_img W1 + b1 + W1[c] is a local addition: ONE image product
+      per sample instead of ten.
+  C2  SymBa local loss  softplus(-alpha (g+ - g-)), alpha = 4, step size 0.01 (the 5-seed plaintext recipe FIN4:
+      82.0 +- 1.3 % test vs B's 73.7 +- 1.7 %): one nonlinearity per positive/negative PAIR instead of per row.
+  C3  depth 1: train and score layer 1 only (plaintext: layer-1-only scoring >= all-layer scoring in every
+      finalist); validation + secret selection after every layer-1 epoch; layer 2 is never trained or used.
+
+Compile-time arguments:  ff_v2 <profile: full|mini|probe> <variant: B | B_C1 | B_C2 | B_C3 | B_C1_C2 | ...>
+
+DISCLOSURE (unchanged from B): FFM.train weighted loss per trained layer-epoch, FFM.val per selection epoch,
+FFM.best, FFM.test, FFM.failures.  Labels, offsets, negatives, activations, goodness, scores, gradients and every
+parameter stay secret.
+"""
+import math
+from Compiler import util
+from Compiler.library import print_ln, for_range, start_timer, stop_timer
+from Compiler.mpc_math import log_fx, exp2_fx
+
+program.unlimited_compilation()
+sfix.set_precision(16, 31)
+print_float_precision(7)
+
+PROFILE = program.args[1] if len(program.args) > 1 else 'full'
+VARIANT = program.args[2] if len(program.args) > 2 else 'B'
+PROFILES = {                      # train, validation, test, batch, epochs per layer, inference chunk (samples)
+    'full': (5000, 1000, 1000, 128, 5, 50),
+    'mini': (20, 10, 10, 8, 2, 5),
+    'probe': (264, 100, 50, 128, 1, 50),
+    'probe2': (392, 100, 50, 128, 1, 50),  # COST PROBE with one more full batch: probe2 - probe = one batch   # COST PROBE: full shapes, 2 x 128 + 8 rows, 1 epoch per layer; reads the
+}                                          # full bundle's first records in the wrong roles -> accuracy meaningless
+assert PROFILE in PROFILES, 'unknown profile'
+FEAT = VARIANT.split('_')
+assert FEAT[0] == 'B' and set(FEAT[1:]) <= {'C1', 'C2', 'C3'} and len(set(FEAT)) == len(FEAT), 'bad variant'
+SHARED_L1, SYMBA, DEPTH1 = 'C1' in FEAT, 'C2' in FEAT, 'C3' in FEAT
+TRAIN, VALIDATION, TEST, FULL_BATCH, EPOCHS, CHUNK = PROFILES[PROFILE]
+FULL_BATCHES = TRAIN // FULL_BATCH
+FINAL_BATCH = TRAIN - FULL_BATCHES * FULL_BATCH
+assert FINAL_BATCH > 0 and FINAL_BATCH & (FINAL_BATCH - 1) == 0 and FULL_BATCH % FINAL_BATCH == 0
+assert VALIDATION % CHUNK == 0 and TEST % CHUNK == 0
+
+LOG2E = math.log(math.e, 2)
+C = 128
+THETA = 2.0
+IMG_PIXELS = 784
+FIXED_SCALE = THETA ** -0.5                  # c, public; folded into W2
+LR = 0.01 if SYMBA else 0.03                 # layer-1 weights, both biases
+LR_L2 = LR * FIXED_SCALE ** 2                # layer-2 weights (W2' = c W2)
+ALPHA = 4                                    # SymBa scale (public integer: no truncation)
+CAND_ROWS = 10 * CHUNK
+
+
+# ===== PARITY-v2 SHARED BEGIN =====
+def step_constants(step):
+    """step = lr/B  ->  (K, Q) with K = round(step * 2^Q) in [2^13, 2^14)."""
+    q = 13 - int(math.floor(math.log(step, 2)))
+    k = int(round(step * 2 ** q))
+    assert 2 ** 13 <= k < 2 ** 14 + 1, (step, q, k)
+    return k, q
+
+
+def fused_sgd(param, grad, step):
+    """param -= step * grad with ONE probabilistic truncation (P2).  grad: reduced sfix (scale 2^f)."""
+    k, q = step_constants(step)
+    raw = grad.get_vector().v * k
+    upd = raw.round(sfix.k + k.bit_length() + 1, q, nearest=False, signed=True)
+    param.assign_vector(param.get_vector() - sfix._new(upd))
+
+
+def columns(M, rows, cols):
+    """List of the `cols` column vectors (each `rows` long) of a row-major sfix Matrix (local memory only)."""
+    T = M.transpose()
+    return [T.get_vector(j * rows, rows) for j in range(cols)]
+
+
+def expand_rows(v, rows, cols):
+    """Row-major rows x cols vector whose row i is v[i] repeated (local memory only)."""
+    E = sfix.Matrix(rows, cols)
+    for i in range(rows):
+        E.assign_vector(v[i].expand_to_vector(cols), i * cols)
+    return E.get_vector()
+
+
+def row_sum_sq(col_list):
+    """sum_j x_ij^2 for every row i at once: ONE dotprods instruction (vector size = rows) and one truncation
+    per row with the same parameters as sfix.dot (k + f, f)."""
+    cs = [c.v for c in col_list]
+    raw = sint.dot_product(cs, cs)
+    return sfix._new(raw.round(sfix.k + sfix.f, sfix.f, nearest=sfix.round_nearest, signed=True))
+# ===== PARITY-v2 SHARED END =====
+
+
+# ----- verbatim from ff_codesign_fixednorm.mpc (validated) -------------------------------------------------------
+def softplus_and_sigmoid(u):
+    pos = u > 0
+    a = pos.if_else(u, -u)
+    e = exp2_fx(-a * LOG2E, True)          # e^{-|u|}; positional arg: sfix_cisc function
+    d = 1 + e
+    inv = 1 / d
+    return pos.if_else(u, 0) + log_fx(d, math.e), pos.if_else(inv, e * inv)
+
+
+def negative_from_offset(y, r, n):
+    """(y + r) mod 10 for secret y in 0..9, r in 1..9."""
+    s = y + r
+    return s - 10 * (1 - s.less_than(10, 6))
+
+
+def load_model():
+    W1 = sfix.Matrix(784, C)
+    b1 = sfix.Array(C)
+    W2 = sfix.Matrix(C, C)
+    b2 = sfix.Array(C)
+    for p in (W1, b1, W2, b2):
+        p.input_from(0, binary=False)
+    return W1, b1, W2, b2
+
+
+N_BITS, TRIES = 8, 10
+MOD9_WEIGHTS = [pow(2, i, 9) for i in range(N_BITS)]     # 2^i mod 9
+
+
+def candidate_from_bits(b):
+    accept = 1 - b[2] * b[3] * b[4] * b[5] * b[6] * b[7]
+    w = sum(MOD9_WEIGHTS[i] * b[i] for i in range(N_BITS))
+    w = w - 9 * (1 - w.less_than(9, 6)) - 9 * (1 - w.less_than(18, 6)) \
+        - 9 * (1 - w.less_than(27, 6))
+    return accept, w + 1
+
+
+def select_first_accepted(candidates, n):
+    none_yet = sint(1).expand_to_vector(n)
+    result = sint(0).expand_to_vector(n)
+    for accept, r in candidates:
+        first = accept * none_yet
+        result = result + first * r
+        none_yet = none_yet - first
+    return result + none_yet, none_yet
+
+
+def secure_offsets(n):
+    cands = [candidate_from_bits([sint.get_random_bit(size=n) for _ in range(N_BITS)])
+             for _ in range(TRIES)]
+    return select_first_accepted(cands, n)
+
+
+def onehot(label):
+    return [label.equal(j, bit_length=6) for j in range(10)]
+
+
+def embed_row(X, IMG, image_index, row, oh, idx):
+    X.assign_vector(IMG.get_vector(image_index * IMG_PIXELS, IMG_PIXELS), row * IMG_PIXELS)
+    for j in range(10):
+        X[row][j] = sfix._new(oh[j][idx] * 65536)     # 1.0 or 0.0 in sfix(16,31)
+
+
+sample_x = sfix.Array(IMG_PIXELS)
+
+
+def load_samples(IMG, LAB, rows, start):
+    @for_range(rows)
+    def _(r):
+        owner = (start + r) % 3
+        sample_x.input_from(owner, binary=False)
+        IMG.assign(sample_x, r * IMG_PIXELS)
+        LAB[r] = sint.get_input_from(owner)
+# ----- end verbatim -------------------------------------------------------------------------------------------------
+
+
+def add_bias(Z, b, rows, cols):
+    for r in range(rows):
+        Z.assign_vector(Z.get_vector(r * cols, cols) + b.get_vector(), r * cols)
+
+
+def relu(Z):
+    z = Z.get_vector()
+    return z * (z > 0)                                 # strict ReLU
+
+
+def zero_label_features(IMG, rows):
+    """X_img: copy of IMG with features 0..9 (where the label is embedded) set to 0 (local)."""
+    XI = sfix.Matrix(rows, IMG_PIXELS)
+    XI.assign_vector(IMG.get_vector())
+    zero = sfix(0).expand_to_vector(10)
+    for r in range(rows):
+        XI.assign_vector(zero, r * IMG_PIXELS)
+    return XI
+
+
+def onehot_matrix(ohs, n):
+    """rows: for each one-hot list in `ohs` (each = 10 secret 0/1 vectors of length n), n rows of 10 sint."""
+    OH = sint.Matrix(len(ohs) * n, 10)
+    for k, oh in enumerate(ohs):
+        T = sint.Matrix(10, n)
+        for j in range(10):
+            T.assign_vector(oh[j], j * n)
+        OH.assign_vector(T.transpose().get_vector(), k * n * 10)
+    return OH
+
+
+def label_term(OH, W1):
+    """onehot rows x W1[0:10]: integer x fixed-point, exact (no truncation); returns an sfix vector rows*C."""
+    WT = sint.Matrix(10, C)
+    WT.assign_vector(W1.get_vector(0, 10 * C).v)
+    return sfix._new(OH.direct_mul(WT))
+
+
+def layer1_preact(IMG, B, oh_pos, oh_neg, W1, b1):
+    """Pre-activations Z1 (2B x C, positives first) and a gradient function dZ -> dW1 (784*C vector)."""
+    ROWS = 2 * B
+    Z = sfix.Matrix(ROWS, C)
+    if SHARED_L1:
+        XI = zero_label_features(IMG, B)
+        zi = XI.direct_mul(W1)                         # B x C, once per sample
+        OH = onehot_matrix([oh_pos, oh_neg], B)
+        Z.assign_vector(label_term(OH, W1))
+        Z.assign_vector(Z.get_vector(0, B * C) + zi, 0)
+        Z.assign_vector(Z.get_vector(B * C, B * C) + zi, B * C)
+
+        def grad(dZ):
+            dsum = sfix.Matrix(B, C)
+            dsum.assign_vector(dZ.get_vector(0, B * C) + dZ.get_vector(B * C, B * C))
+            dW = sfix.Matrix(IMG_PIXELS, C)
+            dW.assign_vector(XI.direct_trans_mul(dsum))          # rows 0..9 are 0 (X_img has zeros there)
+            OHT = sint.Matrix(10, ROWS)
+            OHT.assign_vector(OH.transpose().get_vector())
+            DZR = sint.Matrix(ROWS, C)
+            DZR.assign_vector(dZ.get_vector().v)
+            lab = sfix._new(OHT.direct_mul(DZR))                 # exact label rows of dW1
+            dW.assign_vector(dW.get_vector(0, 10 * C) + lab, 0)
+            return dW
+    else:
+        X1 = sfix.Matrix(ROWS, IMG_PIXELS)
+        for i in range(B):
+            embed_row(X1, IMG, i, i, oh_pos, i)
+            embed_row(X1, IMG, i, B + i, oh_neg, i)
+        Z.assign_vector(X1.direct_mul(W1))
+
+        def grad(dZ):
+            dW = sfix.Matrix(IMG_PIXELS, C)
+            dW.assign_vector(X1.direct_trans_mul(dZ))
+            return dW
+    add_bias(Z, b1, ROWS, C)
+    return Z, grad
+
+
+def local_step(Z, grad, W, b, B, lr_w, lr_b):
+    """One local FF SGD step of a layer from its pre-activations Z (2B x C, positives first).  Returns the batch loss."""
+    ROWS = 2 * B
+    H = sfix.Matrix(ROWS, C)
+    H.assign_vector(relu(Z))
+    G = sfix.Array(ROWS)
+    G.assign_vector(row_sum_sq(columns(H, ROWS, C)))   # goodness BEFORE normalisation (P1)
+    coef = sfix.Array(ROWS)                            # dZ' = 2 h (dL/dg) * B  (1/B lives in the step)
+    if SYMBA:
+        u = (G.get_vector(B, B) - G.get_vector(0, B)) * ALPHA      # -alpha (g+ - g-): public integer, exact
+        sp, sg = softplus_and_sigmoid(u)
+        loss = sp.sum() * cfix(1.0 / B)                # mean over pairs
+        coef.assign_vector(sg * (-2 * ALPHA), 0)       # dL/dg+ = -alpha sigma(u) / B
+        coef.assign_vector(sg * (2 * ALPHA), B)        # dL/dg- = +alpha sigma(u) / B
+    else:
+        U = sfix.Array(ROWS)
+        U.assign_vector(THETA - G.get_vector(0, B), 0)
+        U.assign_vector(G.get_vector(B, B) - THETA, B)
+        sp, sg = softplus_and_sigmoid(U.get_vector())
+        SG = sfix.Array(ROWS)
+        SG.assign_vector(sg)
+        loss = sp.sum() * cfix(1.0 / B)                # mean positive + mean negative
+        coef.assign_vector(SG.get_vector(0, B) * (-2), 0)
+        coef.assign_vector(SG.get_vector(B, B) * 2, B)
+    dZ = sfix.Matrix(ROWS, C)
+    dZ.assign_vector(H.get_vector() * expand_rows(coef, ROWS, C))   # one vector product (P1)
+    db = dZ.get_vector(0, C)
+    for i in range(1, ROWS):
+        db = db + dZ.get_vector(i * C, C)
+    dbA = sfix.Array(C)
+    dbA.assign_vector(db)
+    fused_sgd(W, grad(dZ), lr_w / B)                   # P2
+    fused_sgd(b, dbA, lr_b / B)
+    return loss
+
+
+def train_batch(layer, B, start, params, losses, failures):
+    W1, b1, W2, b2 = params
+    IMG = sfix.Matrix(B, IMG_PIXELS)
+    labels = sint.Array(B)
+    load_samples(IMG, labels, B, start)
+    yv = labels.get_vector()
+    r, fail = secure_offsets(B)
+    yneg = negative_from_offset(yv, r, B)
+    oh_pos, oh_neg = onehot(yv), onehot(yneg)
+    Z1, grad1 = layer1_preact(IMG, B, oh_pos, oh_neg, W1, b1)
+    if layer == 1:
+        loss = local_step(Z1, grad1, W1, b1, B, LR, LR)
+    else:
+        H1 = sfix.Matrix(2 * B, C)                     # frozen layer 1; public scale folded into W2
+        H1.assign_vector(relu(Z1))
+        Z2 = sfix.Matrix(2 * B, C)
+        Z2.assign_vector(H1.direct_mul(W2))
+        add_bias(Z2, b2, 2 * B, C)
+
+        def grad2(dZ):
+            dW = sfix.Matrix(C, C)
+            dW.assign_vector(H1.direct_trans_mul(dZ))
+            return dW
+        loss = local_step(Z2, grad2, W2, b2, B, LR_L2, LR)
+    losses.update(losses + loss * (B // FINAL_BATCH))
+    failures.update(failures + fail.sum())
+
+
+def train_epoch(layer, epoch, params, timer_id):
+    losses = sfix(0)
+    failures = sint(0)
+    start_timer(timer_id)
+
+    @for_range(FULL_BATCHES)
+    def _(batch):
+        train_batch(layer, FULL_BATCH, batch * FULL_BATCH, params, losses, failures)
+
+    train_batch(layer, FINAL_BATCH, FULL_BATCHES * FULL_BATCH, params, losses, failures)
+    stop_timer(timer_id)
+    print_ln('FFM.train layer=%s epoch=%s weighted_loss=%s', layer, epoch + 1, losses.reveal())
+    return failures
+
+
+HEADS = []
+for c in range(10):
+    head = sfix.Array(10)
+    head.assign([1.0 if j == c else 0.0 for j in range(10)])
+    HEADS.append(head)
+
+
+def evaluate(XM, YM, count, params):
+    W1, b1, W2, b2 = params
+    correct = sint(0)
+
+    @for_range(count // CHUNK)
+    def _(chunk):
+        start = chunk * CHUNK
+        IMGC = sfix.Matrix(CHUNK, IMG_PIXELS)
+        IMGC.assign_vector(XM.get_vector(start * IMG_PIXELS, CHUNK * IMG_PIXELS))
+        labc = YM.get_vector(start, CHUNK)
+        Z1 = sfix.Matrix(CAND_ROWS, C)
+        if SHARED_L1:
+            zi = sfix.Matrix(CHUNK, C)
+            zi.assign_vector(zero_label_features(IMGC, CHUNK).direct_mul(W1))
+            add_bias(zi, b1, CHUNK, C)
+            for c in range(10):
+                Wc = W1.get_vector(c * C, C)           # row c of W1: public index, local addition
+                for i in range(CHUNK):
+                    Z1.assign_vector(zi.get_vector(i * C, C) + Wc, (c * CHUNK + i) * C)
+        else:
+            X = sfix.Matrix(CAND_ROWS, IMG_PIXELS)
+            for c in range(10):
+                for i in range(CHUNK):
+                    row = c * CHUNK + i
+                    X.assign_vector(IMGC.get_vector(i * IMG_PIXELS, IMG_PIXELS), row * IMG_PIXELS)
+                    X.assign_vector(HEADS[c].get_vector(), row * IMG_PIXELS)
+            Z1.assign_vector(X.direct_mul(W1))
+            add_bias(Z1, b1, CAND_ROWS, C)
+        H1 = sfix.Matrix(CAND_ROWS, C)
+        H1.assign_vector(relu(Z1))
+        cols = columns(H1, CAND_ROWS, C)
+        if not DEPTH1:
+            Z2 = sfix.Matrix(CAND_ROWS, C)
+            Z2.assign_vector(H1.direct_mul(W2))
+            add_bias(Z2, b2, CAND_ROWS, C)
+            H2 = sfix.Matrix(CAND_ROWS, C)
+            H2.assign_vector(relu(Z2))
+            cols = cols + columns(H2, CAND_ROWS, C)
+        S = row_sum_sq(cols)                           # g1 (+ g2) per candidate row, one truncation (P1)
+        cands = [(sint(c).expand_to_vector(CHUNK), S.get_vector(c * CHUNK, CHUNK)) for c in range(10)]
+
+        def op(a, b):                                  # a holds lower indices: strict '>' keeps a on ties
+            gt = b[1] > a[1]
+            return gt.if_else(b[0], a[0]), gt.if_else(b[1], a[1])
+        idx = util.tree_reduce(op, cands)[0]
+        correct.update(correct + idx.equal(labc, bit_length=6).sum())
+    return correct
+
+
+# =====================================================================================================================
+print_ln('FFM.config profile=%s variant=%s train=%s validation=%s test=%s batch=%s final_batch=%s epochs=%s chunk=%s'
+         % (PROFILE, VARIANT, TRAIN, VALIDATION, TEST, FULL_BATCH, FINAL_BATCH, EPOCHS, CHUNK))
+print_ln('FFM.config loss_units_per_sample=1/%s lr=%s lr_w2=%s symba=%s shared_l1=%s depth1=%s'
+         % (FINAL_BATCH, LR, LR_L2, SYMBA, SHARED_L1, DEPTH1))
+
+params = load_model()
+W1, b1, W2, b2 = params
+W2.assign_vector(W2.get_vector() * cfix(FIXED_SCALE))   # W2' = c W2 (once), as in B
+
+VAL_X, VAL_Y = sfix.Matrix(VALIDATION, IMG_PIXELS), sint.Array(VALIDATION)
+TEST_X, TEST_Y = sfix.Matrix(TEST, IMG_PIXELS), sint.Array(TEST)
+load_samples(VAL_X, VAL_Y, VALIDATION, 0)
+load_samples(TEST_X, TEST_Y, TEST, 0)
+
+failures_total = sint(0)
+SEL_W, SEL_B = (W1, b1) if DEPTH1 else (W2, b2)          # the layer whose epochs are selected
+W_best = sfix.Matrix(*([784, C] if DEPTH1 else [C, C]))
+b_best = sfix.Array(C)
+best = sint.Array(2)
+best[0] = sint(-1)
+best[1] = sint(0)
+
+
+def validate_and_select(epoch):
+    start_timer(3)
+    val_correct = evaluate(VAL_X, VAL_Y, VALIDATION, params)
+    stop_timer(3)
+    print_ln('FFM.val epoch=%s correct=%s total=%s', epoch + 1, val_correct.reveal(), VALIDATION)
+    start_timer(5)
+    improved = best[0].less_than(val_correct, 12)
+    nw = len(SEL_W.get_vector())
+    W_best.assign_vector(improved.expand_to_vector(nw).if_else(SEL_W.get_vector(), W_best.get_vector()))
+    b_best.assign_vector(improved.expand_to_vector(C).if_else(SEL_B.get_vector(), b_best.get_vector()))
+    best[0] = improved.if_else(val_correct, best[0])
+    best[1] = improved.if_else(sint(epoch + 1), best[1])
+    stop_timer(5)
+
+
+@for_range(EPOCHS)
+def _(epoch):
+    failures_total.update(failures_total + train_epoch(1, epoch, params, 1))
+    if DEPTH1:
+        validate_and_select(epoch)
+
+if not DEPTH1:
+    @for_range(EPOCHS)
+    def _(epoch):
+        failures_total.update(failures_total + train_epoch(2, epoch, params, 2))
+        validate_and_select(epoch)
+
+SEL_W.assign_vector(W_best.get_vector())
+SEL_B.assign_vector(b_best.get_vector())
+print_ln('FFM.best epoch=%s val_correct=%s', best[1].reveal(), best[0].reveal())
+start_timer(4)
+test_correct = evaluate(TEST_X, TEST_Y, TEST, params)
+stop_timer(4)
+print_ln('FFM.test correct=%s total=%s', test_correct.reveal(), TEST)
+print_ln('FFM.failures count=%s', failures_total.reveal())
+print_ln('FFM.done')

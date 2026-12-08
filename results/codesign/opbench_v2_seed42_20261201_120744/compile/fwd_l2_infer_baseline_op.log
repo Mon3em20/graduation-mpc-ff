@@ -1,0 +1,44 @@
+Default bit length for compilation: 63
+Default security parameter for compilation: 40
+Compiling file Programs/Source/ffob_fwd_l2_infer_baseline.mpc
+Writing to Programs/Bytecode/ffob_fwd_l2_infer_baseline-op-TruncPr(392000)_47_16-1.bc
+Writing to Programs/Bytecode/ffob_fwd_l2_infer_baseline-op-TruncPr(116992)_46_15-3.bc
+Writing to Programs/Bytecode/ffob_fwd_l2_infer_baseline-op-TruncPr(64000)_47_16-5.bc
+Writing to Programs/Bytecode/ffob_fwd_l2_infer_baseline-op-LTZ(64000)_32-6.bc
+Writing to Programs/Bytecode/ffob_fwd_l2_infer_baseline-op-LTZ(32000)_32-8.bc
+Writing to Programs/Bytecode/ffob_fwd_l2_infer_baseline-op-LTZ(16000)_32-9.bc
+Writing to Programs/Bytecode/ffob_fwd_l2_infer_baseline-op-LTZ(8000)_32-10.bc
+Writing to Programs/Bytecode/ffob_fwd_l2_infer_baseline-op-LTZ(4000)_32-11.bc
+Writing to Programs/Bytecode/ffob_fwd_l2_infer_baseline-op-LTZ(2000)_32-12.bc
+Writing to Programs/Bytecode/ffob_fwd_l2_infer_baseline-op-LTZ(1000)_32-13.bc
+Writing to Programs/Bytecode/ffob_fwd_l2_infer_baseline-op-LTZ(500)_32-14.bc
+Writing to Programs/Bytecode/ffob_fwd_l2_infer_baseline-op-FPDiv(500)_31_16-15.bc
+Writing to Programs/Bytecode/ffob_fwd_l2_infer_baseline-op-TruncPr(1)_47_16-17.bc
+Writing to Programs/Bytecode/ffob_fwd_l2_infer_baseline-op-sqrt(500)_31_16-18.bc
+Writing to Programs/Bytecode/ffob_fwd_l2_infer_baseline-op-TruncPr(500)_47_16-20.bc
+Writing to Programs/Bytecode/ffob_fwd_l2_infer_baseline-op-TruncPr(500)_32_1-21.bc
+Writing to Programs/Bytecode/ffob_fwd_l2_infer_baseline-op-TruncPr(128)_47_16-23.bc
+Writing to Programs/Bytecode/ffob_fwd_l2_infer_baseline-op-TruncPr(2)_47_16-24.bc
+Writing to Programs/Schedules/ffob_fwd_l2_infer_baseline-op.sch
+Writing to Programs/Bytecode/ffob_fwd_l2_infer_baseline-op-0.bc
+Hash: d30cfaacbf78b0733e1aca5f7e0e3f3f4ab2cb73ff766a70eb4a476eeab74f92
+Program requires at most:
+         inf integer cut randoms
+         inf integer 3-way splits
+         inf integer 3-way split rounds
+      508992 integer bits
+         inf bit triples
+         inf integer bit2As
+         inf integer bit2A rounds
+         inf integer probabilistic truncations
+         inf integer triples
+         inf integer simple multiplications
+           1 matrix multiplications (500x784 * 784x128)
+         inf integer dot products
+         inf bit opens
+         inf matrix multiplications (1x128 * 128x1)
+         inf matrix multiplications (500x128 * 128x128)
+         inf matrix multiplications (1x500 * 500x1)
+         inf integer opens
+         inf virtual machine rounds
+compile_wall_s=2.33

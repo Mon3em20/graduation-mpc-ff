@@ -1,0 +1,36 @@
+Trying to run 64-bit computation
+FFM.config profile=mini train=20 validation=10 test=10 batch=8 final_batch=4 epochs=2 chunk=5
+FFM.config loss_units_per_sample=1/4
+Starting timer 1 at 0 (0 MB, 0 rounds, 0 CPU seconds, 0 communication seconds) after 1.7077e-05
+Stopped timer 1 at 0.3312639 (10.16031 MB, 1341 rounds, 0.2707121 CPU seconds, 0.2254318 communication seconds)
+FFM.train layer=1 epoch=1 weighted_loss=10.76526
+Starting timer 1 at 0.3312639 (10.16031 MB, 1341 rounds, 0.2707121 CPU seconds, 0.2254318 communication seconds) after 0.000391227
+Stopped timer 1 at 0.6603524 (20.26941 MB, 2680 rounds, 0.5511707 CPU seconds, 0.4528756 communication seconds)
+FFM.train layer=1 epoch=2 weighted_loss=9.01889
+Starting timer 2 at 0 (0 MB, 0 rounds, 0 CPU seconds, 0 communication seconds) after 1.1255e-05
+Stopped timer 2 at 0.3906069 (2.846246 MB, 2833 rounds, 0.3501703 CPU seconds, 0.3521464 communication seconds)
+FFM.train layer=2 epoch=1 weighted_loss=10.29382
+Starting timer 3 at 0 (0 MB, 0 rounds, 0 CPU seconds, 0 communication seconds) after 7.237e-06
+Stopped timer 3 at 0.2630131 (2.596254 MB, 1940 rounds, 0.2434357 CPU seconds, 0.2218484 communication seconds)
+FFM.val epoch=1 correct=0 total=10
+Starting timer 2 at 0.3906069 (2.846246 MB, 2833 rounds, 0.3501703 CPU seconds, 0.3521464 communication seconds) after 0.265725
+Stopped timer 2 at 0.7645987 (5.692492 MB, 5666 rounds, 0.6950903 CPU seconds, 0.6886895 communication seconds)
+FFM.train layer=2 epoch=2 weighted_loss=10.06175
+Starting timer 3 at 0.2630131 (2.596254 MB, 1940 rounds, 0.2434357 CPU seconds, 0.2218484 communication seconds) after 0.3767483
+Stopped timer 3 at 0.601514 (5.192508 MB, 3880 rounds, 0.5486338 CPU seconds, 0.5004015 communication seconds)
+FFM.val epoch=2 correct=0 total=10
+FFM.best epoch=1 val_correct=0
+Starting timer 4 at 0 (0 MB, 0 rounds, 0 CPU seconds, 0 communication seconds) after 1.3068e-05
+Stopped timer 4 at 0.2903926 (2.596254 MB, 1940 rounds, 0.2634969 CPU seconds, 0.2453795 communication seconds)
+FFM.test correct=1 total=10
+FFM.failures count=0
+FFM.done
+The following benchmarks are including preprocessing (offline phase).
+Time = 2.37905 seconds 
+Time1 = 0.660352 seconds (20.2694 MB, 2680 rounds, 0.551171 CPU seconds, 0.452876 communication seconds)
+Time2 = 0.764599 seconds (5.69249 MB, 5666 rounds, 0.69509 CPU seconds, 0.688689 communication seconds)
+Time3 = 0.601514 seconds (5.19251 MB, 3880 rounds, 0.548634 CPU seconds, 0.500402 communication seconds)
+Time4 = 0.290393 seconds (2.59625 MB, 1940 rounds, 0.263497 CPU seconds, 0.245379 communication seconds)
+Data sent = 35.0012 MB in ~14344 rounds (party 0 only; use '-v' for more details)
+Global data sent = 121.934 MB (all parties)
+The computation domain is too small for low-round truncation; it would need to have at least 103 bits.

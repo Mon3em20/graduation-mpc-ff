@@ -1,0 +1,50 @@
+Default bit length for compilation: 63
+Default security parameter for compilation: 40
+Compiling file Programs/Source/trunc_numeric.mpc
+Writing to Programs/Bytecode/trunc_numeric-rn-Trunc(512)_48_16_True-1.bc
+Writing to Programs/Bytecode/trunc_numeric-rn-Trunc(256)_48_16_True-3.bc
+Writing to Programs/Bytecode/trunc_numeric-rn-Trunc(2048)_48_16_True-4.bc
+Writing to Programs/Bytecode/trunc_numeric-rn-Trunc(1024)_48_16_True-5.bc
+Writing to Programs/Bytecode/trunc_numeric-rn-Trunc(13)_48_16_True-6.bc
+Writing to Programs/Bytecode/trunc_numeric-rn-Trunc(1)_48_16_True-7.bc
+Writing to Programs/Bytecode/trunc_numeric-rn-FPDiv(256)_31_16-8.bc
+Writing to Programs/Bytecode/trunc_numeric-rn-sqrt(128)_31_16-10.bc
+Compiled 100000 lines at Tue Dec  1 16:35:18 2026
+Writing to Programs/Bytecode/trunc_numeric-rn-FPDiv(128)_31_16-12.bc
+Writing to Programs/Bytecode/trunc_numeric-rn-Trunc(128)_48_16_True-13.bc
+Writing to Programs/Bytecode/trunc_numeric-rn-Trunc(128)_33_1_True-14.bc
+Writing to Programs/Bytecode/trunc_numeric-rn-Trunc(128)_46_14_True-16.bc
+Writing to Programs/Bytecode/trunc_numeric-rn-exp2_fx(128)_31_16_True-18.bc
+Writing to Programs/Bytecode/trunc_numeric-rn-LTZ(128)_32-20.bc
+Writing to Programs/Bytecode/trunc_numeric-rn-log2_fx(128)_31_16-22.bc
+Writing to Programs/Bytecode/trunc_numeric-rn-Trunc(128)_47_15_True-24.bc
+Writing to Programs/Bytecode/trunc_numeric-rn-LTZ(1024)_32-26.bc
+Writing to Programs/Bytecode/trunc_numeric-rn-LTZ(512)_32-27.bc
+Writing to Programs/Bytecode/trunc_numeric-rn-LTZ(256)_32-28.bc
+Writing to Programs/Bytecode/trunc_numeric-rn-LTZ(64)_32-29.bc
+Writing to Programs/Bytecode/trunc_numeric-rn-LTZ(32)_32-30.bc
+Writing to Programs/Bytecode/trunc_numeric-rn-LTZ(16)_32-31.bc
+Writing to Programs/Bytecode/trunc_numeric-rn-LTZ(8)_32-32.bc
+Writing to Programs/Bytecode/trunc_numeric-rn-FPDiv(8)_31_16-33.bc
+Writing to Programs/Bytecode/trunc_numeric-rn-sqrt(8)_31_16-34.bc
+Writing to Programs/Bytecode/trunc_numeric-rn-Trunc(8)_48_16_True-35.bc
+Writing to Programs/Bytecode/trunc_numeric-rn-Trunc(8)_33_1_True-36.bc
+Writing to Programs/Schedules/trunc_numeric-rn.sch
+Writing to Programs/Bytecode/trunc_numeric-rn-0.bc
+Hash: 74593854d84398a4fa83bbbc3e1ac2f27accae858e9324423a7832eeab4d6363
+Program requires at most:
+         inf integer triples
+         inf integer simple multiplications
+         inf integer 3-way splits
+         inf integer 3-way split rounds
+         inf bit triples
+         inf integer bit2As
+         inf integer bit2A rounds
+         inf integer opens
+         inf matrix multiplications (1x128 * 128x1)
+         inf integer dot products
+           1 matrix multiplications (1x784 * 784x1)
+           1 matrix multiplications (16x64 * 64x16)
+         inf integer cut randoms
+         inf bit opens
+         inf virtual machine rounds

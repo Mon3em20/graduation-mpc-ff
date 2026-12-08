@@ -1,0 +1,198 @@
+{
+ "log": "/home/abdelmonem/graduation-mpc-ff/results/codesign/opbench_v2_seed42_20261201_goodness_dots_fix/logs/goodness_dots_null.rep1.log",
+ "run": {
+  "total_seconds": 0.0190788,
+  "party0_mb": 1.54218,
+  "party0_rounds": 26,
+  "global_mb": 4.89073,
+  "check": {
+   "group": "goodness_dots",
+   "mode": "null",
+   "n": 256,
+   "sum": 0.0,
+   "sumsq": 0.0
+  }
+ }
+}
+{
+ "log": "/home/abdelmonem/graduation-mpc-ff/results/codesign/opbench_v2_seed42_20261201_goodness_dots_fix/logs/goodness_dots_null.rep2.log",
+ "run": {
+  "total_seconds": 0.0147176,
+  "party0_mb": 1.54218,
+  "party0_rounds": 26,
+  "global_mb": 4.89073,
+  "check": {
+   "group": "goodness_dots",
+   "mode": "null",
+   "n": 256,
+   "sum": 0.0,
+   "sumsq": 0.0
+  }
+ }
+}
+{
+ "log": "/home/abdelmonem/graduation-mpc-ff/results/codesign/opbench_v2_seed42_20261201_goodness_dots_fix/logs/goodness_dots_null.rep3.log",
+ "run": {
+  "total_seconds": 0.0145095,
+  "party0_mb": 1.54218,
+  "party0_rounds": 26,
+  "global_mb": 4.89073,
+  "check": {
+   "group": "goodness_dots",
+   "mode": "null",
+   "n": 256,
+   "sum": 0.0,
+   "sumsq": 0.0
+  }
+ }
+}
+{
+ "log": "/home/abdelmonem/graduation-mpc-ff/results/codesign/opbench_v2_seed42_20261201_goodness_dots_fix/logs/goodness_dots_op.rep1.log",
+ "run": {
+  "timer1": {
+   "seconds": 0.0759185,
+   "mb": 0.004096,
+   "rounds": 768,
+   "cpu_seconds": 0.0716759,
+   "comm_seconds": 0.0736051
+  },
+  "total_seconds": 0.0942835,
+  "party0_mb": 1.54627,
+  "party0_rounds": 794,
+  "global_mb": 4.90506,
+  "check": {
+   "group": "goodness_dots",
+   "mode": "op",
+   "n": 256,
+   "sum": 171.6213,
+   "sumsq": 115.775
+  }
+ },
+ "sanity_checks": [
+  [
+   true,
+   "goodness_dots: mean square 0.452246 within [0.223611, 0.894444]"
+  ]
+ ]
+}
+{
+ "log": "/home/abdelmonem/graduation-mpc-ff/results/codesign/opbench_v2_seed42_20261201_goodness_dots_fix/logs/goodness_dots_op.rep2.log",
+ "run": {
+  "timer1": {
+   "seconds": 0.0884292,
+   "mb": 0.004096,
+   "rounds": 768,
+   "cpu_seconds": 0.0820551,
+   "comm_seconds": 0.0857346
+  },
+  "total_seconds": 0.107082,
+  "party0_mb": 1.54627,
+  "party0_rounds": 794,
+  "global_mb": 4.90506,
+  "check": {
+   "group": "goodness_dots",
+   "mode": "op",
+   "n": 256,
+   "sum": 171.0245,
+   "sumsq": 114.9001
+  }
+ },
+ "sanity_checks": [
+  [
+   true,
+   "goodness_dots: mean square 0.448829 within [0.223611, 0.894444]"
+  ]
+ ]
+}
+{
+ "log": "/home/abdelmonem/graduation-mpc-ff/results/codesign/opbench_v2_seed42_20261201_goodness_dots_fix/logs/goodness_dots_op.rep3.log",
+ "run": {
+  "timer1": {
+   "seconds": 0.0808099,
+   "mb": 0.004096,
+   "rounds": 768,
+   "cpu_seconds": 0.0747956,
+   "comm_seconds": 0.0783412
+  },
+  "total_seconds": 0.0981249,
+  "party0_mb": 1.54627,
+  "party0_rounds": 794,
+  "global_mb": 4.90506,
+  "check": {
+   "group": "goodness_dots",
+   "mode": "op",
+   "n": 256,
+   "sum": 169.5879,
+   "sumsq": 113.0659
+  }
+ },
+ "sanity_checks": [
+  [
+   true,
+   "goodness_dots: mean square 0.441664 within [0.223611, 0.894444]"
+  ]
+ ]
+}
+{
+ "log": "/home/abdelmonem/graduation-mpc-ff/results/codesign/opbench_v2_seed42_20261201_goodness_dots_fix/logs/selftest.rep1.log",
+ "run": {
+  "total_seconds": 0.0858965,
+  "party0_mb": 0.044372,
+  "party0_rounds": 782,
+  "global_mb": 0.140764
+ },
+ "selftest_checks": [
+  [
+   true,
+   "selftest fixed_scale_fold: max |err| 3.19e-05 (tol 0.003)"
+  ],
+  [
+   true,
+   "selftest goodness_dots: max |err| 4.56e-07 (tol 0.002)"
+  ],
+  [
+   true,
+   "selftest l2_normalize_rows: max |err| 1.65e-05 (tol 0.004)"
+  ],
+  [
+   true,
+   "selftest neg_onehot_baseline: max |err| 0 (tol 0)"
+  ],
+  [
+   true,
+   "selftest neg_onehot_public_shift: max |err| 0 (tol 0)"
+  ],
+  [
+   true,
+   "selftest negative_from_offset: max |err| 0 (tol 0)"
+  ],
+  [
+   true,
+   "selftest onehot: max |err| 0 (tol 0)"
+  ],
+  [
+   true,
+   "selftest relu: max |err| 5e-08 (tol 6.1e-05)"
+  ],
+  [
+   true,
+   "selftest rows_max_abs: max |err| 5e-08 (tol 6.1e-05)"
+  ],
+  [
+   true,
+   "selftest sigmoid_of_softplus_fn: max |err| 1.46e-05 (tol 0.006)"
+  ],
+  [
+   true,
+   "selftest sigmoid_only: max |err| 2.52e-05 (tol 0.006)"
+  ],
+  [
+   true,
+   "selftest softplus: max |err| 2.16e-05 (tol 0.006)"
+  ],
+  [
+   true,
+   "selftest weight_update_chain: max |err| 1.34e-05 (tol 0.0002)"
+  ]
+ ]
+}

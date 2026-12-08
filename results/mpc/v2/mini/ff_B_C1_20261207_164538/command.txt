@@ -1,0 +1,20 @@
+date: 2026-12-07T15:45:47Z
+program: ff_v2
+profile: mini
+arg: B_C1
+cwd: /home/abdelmonem/MP-SPDZ
+compile_command: env -u DEBUG python3 compile.py -M -E ring ff_v2 mini B_C1
+source: /home/abdelmonem/graduation-mpc-ff/mpc/programs/v2/ff_v2.mpc
+source_sha256: 4455b0617ba24fb2945964ad6b470043374a3030a5641968de017b07f237536f
+mp_spdz_commit: 113c4e47dd94bca9ecab029d2f0abe649bea5c52
+host: Linux 6.6.87.2-microsoft-standard-WSL2 x86_64
+repo_head: 0ead335ee9436e34a99cd352c238548d23a81a98
+run_command: env -u DEBUG prefix='/usr/bin/time -f %M -a -o rss_kb.txt' Scripts/ring.sh ff_v2-mini-B_C1 -IF /home/abdelmonem/graduation-mpc-ff/results/mpc/ff/matched/SECURE-FF-MATCHED-v1/rehearsal_mini_seed42/Input
+bundle: /home/abdelmonem/graduation-mpc-ff/results/mpc/ff/matched/SECURE-FF-MATCHED-v1/rehearsal_mini_seed42
+schedule: ff_v2-mini-B_C1
+5baadb2537c2ea619b8603556ba1d6dfb87f94048492bd62348ef16bc94bfc99  /home/abdelmonem/graduation-mpc-ff/results/mpc/ff/matched/SECURE-FF-MATCHED-v1/rehearsal_mini_seed42/Input-P0-0
+7468c8fd4dda7ccce28726e58cbdb28be02548180ff692844abb9ee4de8beff4  /home/abdelmonem/graduation-mpc-ff/results/mpc/ff/matched/SECURE-FF-MATCHED-v1/rehearsal_mini_seed42/Input-P1-0
+234dd22b66035a5373f70245825771d6f3985659ee0380b5997f1aa29b7f0450  /home/abdelmonem/graduation-mpc-ff/results/mpc/ff/matched/SECURE-FF-MATCHED-v1/rehearsal_mini_seed42/Input-P2-0
+compile_exit_status: 0
+fd574c275ecdd0ca58a3c54f99800f04d101ffed74df0972e2d10b662a876a3a  Programs/Schedules/ff_v2-mini-B_C1.sch
+run_exit_status: 0

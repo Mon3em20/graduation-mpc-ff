@@ -1,0 +1,44 @@
+{
+ "args": [
+  "-M",
+  "-E",
+  "ring",
+  "trunc_probe",
+  "log"
+ ],
+ "trunc_pr_calls": {
+  "46,15": 2,
+  "47,16": 14,
+  "62,32": 6,
+  "63,16": 2,
+  "63,30": 2,
+  "63,32": 8
+ },
+ "max_k": 63,
+ "callers": {
+  "47,16": {
+   "instructions_base.py:__init__ < instructions_base.py:maybe_vectorized_instruction < non_linear.py:trunc_pr": 7,
+   "instructions_base.py:__init__ < instructions_base.py:copy < instructions_base.py:new_instructions": 7
+  },
+  "63,30": {
+   "instructions_base.py:__init__ < instructions_base.py:maybe_vectorized_instruction < non_linear.py:trunc_pr": 1,
+   "instructions_base.py:__init__ < instructions_base.py:copy < instructions_base.py:new_instructions": 1
+  },
+  "63,16": {
+   "instructions_base.py:__init__ < instructions_base.py:maybe_vectorized_instruction < non_linear.py:trunc_pr": 1,
+   "instructions_base.py:__init__ < instructions_base.py:copy < instructions_base.py:new_instructions": 1
+  },
+  "63,32": {
+   "instructions_base.py:__init__ < instructions_base.py:maybe_vectorized_instruction < non_linear.py:trunc_pr": 4,
+   "instructions_base.py:__init__ < instructions_base.py:copy < instructions_base.py:new_instructions": 4
+  },
+  "62,32": {
+   "instructions_base.py:__init__ < instructions_base.py:maybe_vectorized_instruction < non_linear.py:trunc_pr": 3,
+   "instructions_base.py:__init__ < instructions_base.py:copy < instructions_base.py:new_instructions": 3
+  },
+  "46,15": {
+   "instructions_base.py:__init__ < instructions_base.py:maybe_vectorized_instruction < non_linear.py:trunc_pr": 1,
+   "instructions_base.py:__init__ < instructions_base.py:copy < instructions_base.py:new_instructions": 1
+  }
+ }
+}

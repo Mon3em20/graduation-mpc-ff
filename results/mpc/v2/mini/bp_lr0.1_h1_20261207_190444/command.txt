@@ -1,0 +1,20 @@
+date: 2026-12-07T18:04:48Z
+program: bp_v2
+profile: mini
+arg: lr0.1_h1
+cwd: /home/abdelmonem/MP-SPDZ
+compile_command: env -u DEBUG python3 compile.py -M -E ring bp_v2 mini lr0.1_h1
+source: /home/abdelmonem/graduation-mpc-ff/mpc/programs/v2/bp_v2.mpc
+source_sha256: 3db1cc9811a79cfe7e6470239e1f02ee6f4b919a1dfe35b173a8599bd2d07114
+mp_spdz_commit: 113c4e47dd94bca9ecab029d2f0abe649bea5c52
+host: Linux 6.6.87.2-microsoft-standard-WSL2 x86_64
+repo_head: 205441573cf3941e8492a6d06912e505a00abf9c
+run_command: env -u DEBUG prefix='/usr/bin/time -f %M -a -o rss_kb.txt' Scripts/ring.sh bp_v2-mini-lr0.1_h1 -IF /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/bundles/bp_h1_seed42_mini/Input
+bundle: /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/bundles/bp_h1_seed42_mini
+schedule: bp_v2-mini-lr0.1_h1
+16c02e03447f19d831ce97fa43a392310049bc1ef1ffa518a6380f36e52a3e49  /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/bundles/bp_h1_seed42_mini/Input-P0-0
+99c93c80c8c575c633bd6207241d9f133df1b42d7d960fad1c3ec9a03e7ea04e  /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/bundles/bp_h1_seed42_mini/Input-P1-0
+34f0af150ee8d3d75f18a424bd5f4559bab5bda11d1279a937c006fbeaba1b16  /home/abdelmonem/graduation-mpc-ff/results/mpc/v2/bundles/bp_h1_seed42_mini/Input-P2-0
+compile_exit_status: 0
+90f953971fb6b968312d81e113eb6f44fe3ed8a907c1eb58db63451bfb67e834  Programs/Schedules/bp_v2-mini-lr0.1_h1.sch
+run_exit_status: 0

@@ -1,0 +1,25 @@
+Default bit length for compilation: 63
+Default security parameter for compilation: 40
+Compiling file Programs/Source/ffob_l2norm_infer.mpc
+Writing to Programs/Bytecode/ffob_l2norm_infer-null-TruncPr(64000)_47_16-1.bc
+Writing to Programs/Bytecode/ffob_l2norm_infer-null-TruncPr(1)_47_16-3.bc
+Writing to Programs/Schedules/ffob_l2norm_infer-null.sch
+Writing to Programs/Bytecode/ffob_l2norm_infer-null-0.bc
+Hash: 1170f6307e8625ba2bef0f01de8e838c0186d2da76079abb552b405319e06160
+Program requires at most:
+       64000 integer cut randoms
+       64000 integer 3-way splits
+           1 integer 3-way split rounds
+     3584000 bit triples
+      128000 integer bit2As
+           2 integer bit2A rounds
+       64001 integer probabilistic truncations
+       64000 integer bits
+      128000 integer triples
+       64000 integer simple multiplications
+           1 matrix multiplications (1x64000 * 64000x1)
+           1 integer dot products
+           2 integer opens
+          12 virtual machine rounds
+Expected communication is 9.5361 MB online and 0 MB offline.
+compile_wall_s=0.33

@@ -1,0 +1,25 @@
+Default bit length for compilation: 63
+Default security parameter for compilation: 40
+Compiling file Programs/Source/trunc_probe.mpc
+Writing to Programs/Bytecode/trunc_probe-matmul-TruncPr(384)_47_16-1.bc
+Writing to Programs/Bytecode/trunc_probe-matmul-TruncPr(64)_47_16-3.bc
+Writing to Programs/Schedules/trunc_probe-matmul.sch
+Writing to Programs/Bytecode/trunc_probe-matmul-0.bc
+Hash: 7362e33ac60ae6bd1abd9a3f09858b54dbb6841f3b0eb4ca0d2caafa612c8774
+Program requires at most:
+         384 integer cut randoms
+         384 integer 3-way splits
+           4 integer 3-way split rounds
+         384 integer bits
+       21888 bit triples
+         768 integer bit2As
+           8 integer bit2A rounds
+         448 integer probabilistic truncations
+        1408 integer triples
+         384 integer simple multiplications
+           1 matrix multiplications (8x16 * 16x8)
+          64 integer dot products
+          64 integer opens
+          13 virtual machine rounds
+Expected communication is 0.06248 MB online and 0 MB offline.
+PROBE {"47,16": 3} max_k 47

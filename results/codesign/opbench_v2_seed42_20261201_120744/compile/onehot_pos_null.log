@@ -1,0 +1,13 @@
+Default bit length for compilation: 63
+Default security parameter for compilation: 40
+Compiling file Programs/Source/ffob_onehot_pos.mpc
+Writing to Programs/Schedules/ffob_onehot_pos-null.sch
+Writing to Programs/Bytecode/ffob_onehot_pos-null-0.bc
+Hash: 0536f988d38c766d34fd54293ecc4d2940a226a1435364c3281b14ce55cf8f73
+Program requires at most:
+        1280 integer triples
+        1280 integer simple multiplications
+           2 integer opens
+           2 virtual machine rounds
+Expected communication is 0.030768 MB online and 0 MB offline.
+compile_wall_s=0.47

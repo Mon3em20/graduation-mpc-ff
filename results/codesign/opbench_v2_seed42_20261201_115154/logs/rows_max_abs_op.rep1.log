@@ -1,0 +1,15 @@
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 0 ffob_rows_max_abs-op -pn 16475 -h localhost
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 1 ffob_rows_max_abs-op -pn 16475 -h localhost
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 2 ffob_rows_max_abs-op -pn 16475 -h localhost
+Trying to run 64-bit computation
+FFOB.config group=rows_max_abs mode=op
+Starting timer 1 at 0 (0 MB, 0 rounds, 0 CPU seconds, 0 communication seconds) after 3.6179e-05
+Stopped timer 1 at 0.01645914 (1.98288 MB, 72 rounds, 0.01630752 CPU seconds, 0.0105377 communication seconds)
+FFOB.check group=rows_max_abs mode=op n=256 sum=254.0987 sumsq=252.2253
+FFOB.done group=rows_max_abs mode=op
+The following benchmarks are including preprocessing (offline phase).
+Time = 0.0321735 seconds 
+Time1 = 0.0164591 seconds (1.98288 MB, 72 rounds, 0.0163075 CPU seconds, 0.0105377 communication seconds)
+Data sent = 3.52301 MB in ~96 rounds (party 0 only; use '-v' for more details)
+Global data sent = 10.8312 MB (all parties)
+The computation domain is too small for low-round truncation; it would need to have at least 87 bits.

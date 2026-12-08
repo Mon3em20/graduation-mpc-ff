@@ -98,3 +98,8 @@ python3 scripts/build_secure_ff_comparison_table.py --measured $RUN/secure_ff_me
 * Keep the whole `$RUN` directory and `verification.txt`; add the SHA-256 of `run_stdout.log` to your notes. For the thesis comparison use `$EV/comparison/comparison_manifest.json` (Track C fields `secure_ff_measured`) and `docs/reports/secure_ff_comparison_plan.md`.
 
 Further seeds (43–46): prepare and verify the bundle (B, C), then repeat E–F with `seed43` etc.; use `$EV/reference/tolerance_bands_seed43.json`. Fresh protocol randomness is used for the negatives in every run.
+
+
+## Addendum 2026-12-01: co-design variants A and B
+
+Variants A (`ff_codesign_base`, lr 0.03) and B (`ff_codesign_fixednorm`) have their own runner (`scripts/run_secure_ff_codesign.sh`), verifier (`scripts/verify/verify_secure_ff_codesign.py`) and bands; this document and the M0 tooling above are unchanged and still describe M0 only. Procedure, validation evidence and the manual full-run commands are in `docs/reports/secure_ff_codesign_readiness.md`.

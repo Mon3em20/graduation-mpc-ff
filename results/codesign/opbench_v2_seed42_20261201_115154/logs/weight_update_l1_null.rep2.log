@@ -1,0 +1,12 @@
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 0 ffob_weight_update_l1-null -pn 11888 -h localhost
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 1 ffob_weight_update_l1-null -pn 11888 -h localhost
+Running /home/abdelmonem/MP-SPDZ/Scripts/../replicated-ring-party.x 2 ffob_weight_update_l1-null -pn 11888 -h localhost
+Trying to run 64-bit computation
+FFOB.config group=weight_update_l1 mode=null
+FFOB.check group=weight_update_l1 mode=null n=100352 sum=0 sumsq=0
+FFOB.done group=weight_update_l1 mode=null
+The following benchmarks are including preprocessing (offline phase).
+Time = 0.0771206 seconds 
+Data sent = 9.2721 MB in ~64 rounds (party 0 only; use '-v' for more details)
+Global data sent = 29.4219 MB (all parties)
+The computation domain is too small for low-round truncation; it would need to have at least 87 bits.
